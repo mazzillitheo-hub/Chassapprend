@@ -1,0 +1,144 @@
+// Permis chasse : l'application de révision, dans une vue web, entièrement hors ligne.
+// Les pages sont dans le dossier www de l'appli et servies à l'adresse permis://localhost/,
+// pour que la progression (localStorage) soit enregistrée sur l'iPhone comme sur un vrai site.
+
+import SwiftUI
+import UIKit
+import WebKit
+
+@main
+struct PermisChasseApp: App {
+    var body: some Scene {
+        WindowGroup {
+            WebAppView()
+                .ignoresSafeArea(edges: .bottom)
+                .background(Color.white)
+                .preferredColorScheme(.light)
+        }
+    }
+}
+
+struct WebAppView: UIViewRepresentable {
+    func makeCoordinator() -> Coordinator {
+        Coordinator()
+    }
+
+    func makeUIView(context: Context) -> WKWebView {
+        let config = WKWebViewConfiguration()
+        config.websiteDataStore = WKWebsiteDataStore.default()
+        config.setURLSchemeHandler(context.coordinator.files, forURLScheme: LocalFiles.scheme)
+
+        let webView = WKWebView(frame: .zero, configuration: config)
+        webView.navigationDelegate = context.coordinator
+        webView.uiDelegate = context.coordinator
+        webView.isOpaque = false
+        webView.backgroundColor = UIColor.white
+        webView.scrollView.backgroundColor = UIColor.white
+        webView.scrollView.contentInsetAdjustmentBehavior = .never
+        webView.allowsBackForwardNavigationGestures = false
+        if #available(iOS 16.4, *) {
+            webView.isInspectable = true
+        }
+        if let url = URL(string: LocalFiles.scheme + "://localhost/index.html") {
+            webView.load(URLRequest(url: url))
+        }
+        return webView
+    }
+
+    func updateUIView(_ uiView: WKWebView, context: Context) {}
+
+    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
+        let files = LocalFiles()
+
+        // Les pages de l'appli restent dans l'appli ; les liens externes (crédits photo) s'ouvrent dans Safari.
+        func webView(_ webView: WKWebView,
+                     decidePolicyFor navigationAction: WKNavigationAction,
+                     decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+            guard let url = navigationAction.request.url, let scheme = url.scheme?.lowercased() else {
+                decisionHandler(.cancel)
+                return
+            }
+            if scheme == LocalFiles.scheme || scheme == "about" || scheme == "blob" || scheme == "data" {
+                decisionHandler(.allow)
+            } else {
+                UIApplication.shared.open(url)
+                decisionHandler(.cancel)
+            }
+        }
+
+        // Liens qui demandent une nouvelle fenêtre : ouverts dans Safari.
+        func webView(_ webView: WKWebView,
+                     createWebViewWith configuration: WKWebViewConfiguration,
+                     for navigationAction: WKNavigationAction,
+                     windowFeatures: WKWindowFeatures) -> WKWebView? {
+            if let url = navigationAction.request.url {
+                UIApplication.shared.open(url)
+            }
+            return nil
+        }
+
+        // Si iOS arrête la page pour libérer de la mémoire, on la recharge (la progression est enregistrée).
+        func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+            webView.reload()
+        }
+    }
+}
+
+/// Sert les fichiers du dossier www intégré à l'appli.
+final class LocalFiles: NSObject, WKURLSchemeHandler {
+    static let scheme = "permis"
+
+    private let root: URL = {
+        let base = Bundle.main.resourceURL ?? Bundle.main.bundleURL
+        return base.appendingPathComponent("www", isDirectory: true).standardizedFileURL
+    }()
+
+    func webView(_ webView: WKWebView, start urlSchemeTask: WKURLSchemeTask) {
+        guard let url = urlSchemeTask.request.url else {
+            urlSchemeTask.didFailWithError(URLError(.badURL))
+            return
+        }
+        var path = url.path
+        if path.isEmpty || path == "/" {
+            path = "/index.html"
+        }
+        let file = root.appendingPathComponent(String(path.dropFirst())).standardizedFileURL
+        let isInside = file.path.hasPrefix(root.path + "/")
+
+        if isInside, let data = try? Data(contentsOf: file) {
+            let headers = [
+                "Content-Type": LocalFiles.mimeType(for: file.pathExtension),
+                "Content-Length": String(data.count),
+                "Cache-Control": "no-cache"
+            ]
+            if let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: headers) {
+                urlSchemeTask.didReceive(response)
+            }
+            urlSchemeTask.didReceive(data)
+        } else {
+            if let response = HTTPURLResponse(url: url, statusCode: 404, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": "text/plain"]) {
+                urlSchemeTask.didReceive(response)
+            }
+            urlSchemeTask.didReceive(Data())
+        }
+        urlSchemeTask.didFinish()
+    }
+
+    func webView(_ webView: WKWebView, stop urlSchemeTask: WKURLSchemeTask) {}
+
+    static func mimeType(for ext: String) -> String {
+        switch ext.lowercased() {
+        case "html", "htm": return "text/html; charset=utf-8"
+        case "js": return "text/javascript; charset=utf-8"
+        case "css": return "text/css; charset=utf-8"
+        case "json": return "application/json; charset=utf-8"
+        case "svg": return "image/svg+xml"
+        case "webp": return "image/webp"
+        case "png": return "image/png"
+        case "jpg", "jpeg": return "image/jpeg"
+        case "woff2": return "font/woff2"
+        case "txt": return "text/plain; charset=utf-8"
+        default: return "application/octet-stream"
+        }
+    }
+}

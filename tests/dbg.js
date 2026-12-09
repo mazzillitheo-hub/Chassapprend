@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');const WWW='/home/claude/apkbuild/proj/assets/www';
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:412,height:841},isMobile:true,hasTouch:true});
+ await ctx.route('**/*',r=>{const u=new URL(r.request().url());if(u.host!=='appassets.androidplatform.net')return r.abort();const f=path.join(WWW,decodeURIComponent(u.pathname));if(!fs.existsSync(f))return r.fulfill({status:404,body:''});return r.fulfill({status:200,contentType:{'.html':'text/html','.js':'text/javascript','.css':'text/css'}[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)})});
+ const p=await ctx.newPage();await p.goto('https://appassets.androidplatform.net/index.html');await p.waitForTimeout(500);
+ const th=await p.$('[data-theme-open], .theme, [data-t]');console.log(await th.evaluate(e=>e.outerHTML.slice(0,200)));
+ await th.click();await p.waitForTimeout(200);
+ console.log(await p.evaluate(()=>{const a=document.querySelector('.lbar [data-home]'),q=document.querySelector('[data-quit]'),h=document.querySelector('[data-home]');return [a&&a.outerHTML.slice(0,120),q&&q.outerHTML.slice(0,120),h&&h.outerHTML.slice(0,120),document.querySelector('main').innerHTML.slice(0,300)]}));
+ console.log(await p.evaluate(()=>window.__back()));await p.waitForTimeout(200);
+ console.log(await p.evaluate(()=>document.querySelector('main').innerHTML.slice(0,300)));
+ await b.close()})();

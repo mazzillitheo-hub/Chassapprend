@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" font-family="Barlow, Arial, Helvetica, sans-serif">
+<rect width="400" height="300" fill="#efe6d6"/>
+<g transform="translate(200 128) scale(25)"><path d="M0.3,2.262 L0.3,-2.025 Q0.384,-2.9 1.336,-2.9 C1.982,-2.9 2.45,-1.492 2.45,0.486 C2.45,2.001 2.02,2.9 1.289,2.9 Q0.343,2.9 0.3,2.262 Z" fill="#4a3829"/><path d="M-0.3,2.262 L-0.3,-2.025 Q-0.384,-2.9 -1.336,-2.9 C-1.982,-2.9 -2.45,-1.492 -2.45,0.486 C-2.45,2.001 -2.02,2.9 -1.289,2.9 Q-0.343,2.9 -0.3,2.262 Z" fill="#4a3829"/><ellipse cx="-2.95" cy="3.95" rx="0.6" ry="0.92" transform="rotate(-16 -2.95 3.95)" fill="#4a3829"/><ellipse cx="2.95" cy="3.95" rx="0.6" ry="0.92" transform="rotate(16 2.95 3.95)" fill="#4a3829"/></g>
+<g stroke="#7a6652" stroke-width="1.6" fill="none"><line x1="298.75" y1="55.5" x2="298.75" y2="200.5"/><line x1="292.75" y1="55.5" x2="304.75" y2="55.5"/><line x1="292.75" y1="200.5" x2="304.75" y2="200.5"/></g>
+<text x="308.75" y="134" font-size="18" font-weight="700" fill="#4a3829">6 cm</text>
+</svg>

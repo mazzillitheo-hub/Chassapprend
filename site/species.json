@@ -1,0 +1,520 @@
+[
+ [
+  "sanglier",
+  "Sanglier",
+  "Sus scrofa",
+  "gibier",
+  "Grand gibier",
+  "Corps massif, tête en coin, pelage gris-brun à noir. Le mâle porte des défenses.",
+  {
+   "wp": "Sanglier"
+  }
+ ],
+ [
+  "marcassin",
+  "Marcassin",
+  "Sus scrofa (jeune)",
+  "gibier",
+  "Jeune sanglier",
+  "Pelage rayé de bandes claires (la livrée) jusqu’à environ 6 mois.",
+  {
+   "q": "Wild boar piglets"
+  }
+ ],
+ [
+  "cerf",
+  "Cerf élaphe",
+  "Cervus elaphus",
+  "gibier",
+  "Plan de chasse",
+  "Grand cervidé brun-roux ; bois ramifiés chez le mâle, crinière au cou en automne.",
+  {
+   "wp": "Cerf élaphe"
+  }
+ ],
+ [
+  "biche",
+  "Biche",
+  "Cervus elaphus (femelle)",
+  "gibier",
+  "Plan de chasse",
+  "Femelle du cerf : grande, sans bois, long cou.",
+  {
+   "q": "Cervus elaphus female hind"
+  }
+ ],
+ [
+  "brocard",
+  "Chevreuil (brocard)",
+  "Capreolus capreolus",
+  "gibier",
+  "Plan de chasse",
+  "Petit cervidé ; bois courts, souvent 3 pointes par bois ; museau noir, tache blanche sous le nez.",
+  {
+   "wp": "Chevreuil européen"
+  }
+ ],
+ [
+  "chevrette",
+  "Chevreuil (chevrette)",
+  "Capreolus capreolus (femelle)",
+  "gibier",
+  "Plan de chasse",
+  "Pas de bois ; de dos, miroir en cœur avec un pinceau de poils.",
+  {
+   "q": "Capreolus capreolus female doe"
+  }
+ ],
+ [
+  "daim",
+  "Daim",
+  "Dama dama",
+  "gibier",
+  "Plan de chasse",
+  "Pelage souvent tacheté, bois en palette chez le mâle, queue bordée de noir.",
+  {
+   "wp": "Daim européen"
+  }
+ ],
+ [
+  "mouflon",
+  "Mouflon",
+  "Ovis gmelini musimon",
+  "gibier",
+  "Plan de chasse",
+  "Mâle aux grandes cornes enroulées, selle claire sur le flanc.",
+  {
+   "wp": "Mouflon méditerranéen",
+   "q": "Ovis musimon ram"
+  }
+ ],
+ [
+  "chamois",
+  "Chamois",
+  "Rupicapra rupicapra",
+  "gibier",
+  "Plan de chasse",
+  "Petites cornes noires en crochet, face blanche barrée de noir.",
+  {
+   "wp": "Chamois"
+  }
+ ],
+ [
+  "bouquetin",
+  "Bouquetin des Alpes",
+  "Capra ibex",
+  "protege",
+  "Protégé",
+  "Grandes cornes noueuses arquées vers l’arrière.",
+  {
+   "wp": "Bouquetin des Alpes"
+  }
+ ],
+ [
+  "lievre",
+  "Lièvre d’Europe",
+  "Lepus europaeus",
+  "gibier",
+  "Petit gibier",
+  "Grand, longues oreilles à pointe noire, longues pattes arrière ; vit au gîte.",
+  {
+   "wp": "Lièvre d'Europe"
+  }
+ ],
+ [
+  "lapin",
+  "Lapin de garenne",
+  "Oryctolagus cuniculus",
+  "gibier",
+  "Petit gibier",
+  "Plus petit, oreilles plus courtes sans pointe noire ; vit en terriers.",
+  {
+   "wp": "Lapin de garenne"
+  }
+ ],
+ [
+  "faisan",
+  "Faisan (coq)",
+  "Phasianus colchicus",
+  "gibier",
+  "Petit gibier",
+  "Plumage cuivré, tête vert sombre, caroncules rouges, longue queue.",
+  {
+   "wp": "Faisan de Colchide"
+  }
+ ],
+ [
+  "faisane",
+  "Faisan (poule)",
+  "Phasianus colchicus (femelle)",
+  "gibier",
+  "Petit gibier",
+  "Plumage beige tacheté, mimétique ; queue plus courte que celle du coq.",
+  {
+   "q": "Phasianus colchicus female hen"
+  }
+ ],
+ [
+  "perdrixgrise",
+  "Perdrix grise",
+  "Perdix perdix",
+  "gibier",
+  "Petit gibier",
+  "Face orangée, poitrine grise, fer à cheval brun sur le ventre.",
+  {
+   "wp": "Perdrix grise"
+  }
+ ],
+ [
+  "perdrixrouge",
+  "Perdrix rouge",
+  "Alectoris rufa",
+  "gibier",
+  "Petit gibier",
+  "Bec et pattes rouges, gorge blanche cerclée d’un collier noir qui se défait en taches.",
+  {
+   "wp": "Perdrix rouge"
+  }
+ ],
+ [
+  "grandtetras",
+  "Grand tétras",
+  "Tetrao urogallus",
+  "protege",
+  "Protégé depuis 2026",
+  "Très grand galliforme noirâtre, sourcil rouge, queue en éventail.",
+  {
+   "wp": "Grand Tétras"
+  }
+ ],
+ [
+  "lagopede",
+  "Lagopède alpin",
+  "Lagopus muta",
+  "protege",
+  "Protégé depuis 2026",
+  "Galliforme de haute montagne aux pattes emplumées, blanc en hiver, marbré en été.",
+  {
+   "wp": "Lagopède alpin"
+  }
+ ],
+ [
+  "becasse",
+  "Bécasse des bois",
+  "Scolopax rusticola",
+  "gibier",
+  "Migrateur, PMA national",
+  "Plumage feuille morte, long bec droit, yeux placés haut ; vit en forêt.",
+  {
+   "wp": "Bécasse des bois"
+  }
+ ],
+ [
+  "becassine",
+  "Bécassine des marais",
+  "Gallinago gallinago",
+  "gibier",
+  "Gibier d’eau",
+  "Plus petite, rayures claires sur la tête et le dos, très long bec ; vit dans les marais.",
+  {
+   "wp": "Bécassine des marais"
+  }
+ ],
+ [
+  "ramier",
+  "Pigeon ramier",
+  "Columba palumbus",
+  "gibier",
+  "Gibier",
+  "Gros pigeon gris, tache blanche sur le côté du cou, barre blanche sur l’aile en vol.",
+  {
+   "wp": "Pigeon ramier"
+  }
+ ],
+ [
+  "tourterelle",
+  "Tourterelle des bois",
+  "Streptopelia turtur",
+  "gibier",
+  "Plafond national (ChassAdapt)",
+  "Petite, ailes rousses écaillées de noir, rayures noires et blanches sur le côté du cou.",
+  {
+   "wp": "Tourterelle des bois"
+  }
+ ],
+ [
+  "colvert",
+  "Canard colvert",
+  "Anas platyrhynchos",
+  "gibier",
+  "Gibier d’eau",
+  "Mâle : tête vert bouteille, collier blanc, bec jaune. Femelle brune tachetée.",
+  {
+   "wp": "Canard colvert"
+  }
+ ],
+ [
+  "sarcelle",
+  "Sarcelle d’hiver",
+  "Anas crecca",
+  "gibier",
+  "Gibier d’eau",
+  "Tout petit canard ; mâle à tête rousse barrée d’un bandeau vert.",
+  {
+   "wp": "Sarcelle d'hiver"
+  }
+ ],
+ [
+  "souchet",
+  "Canard souchet",
+  "Spatula clypeata",
+  "gibier",
+  "Gibier d’eau",
+  "Large bec en spatule ; mâle à tête verte, poitrine blanche, flancs roux.",
+  {
+   "wp": "Canard souchet"
+  }
+ ],
+ [
+  "milouin",
+  "Fuligule milouin",
+  "Aythya ferina",
+  "gibier",
+  "Plafond national (ChassAdapt)",
+  "Canard plongeur ; mâle à tête rousse, poitrine noire, dos gris clair.",
+  {
+   "wp": "Fuligule milouin"
+  }
+ ],
+ [
+  "foulque",
+  "Foulque macroule",
+  "Fulica atra",
+  "gibier",
+  "Gibier d’eau",
+  "Toute noire, bec et plaque frontale blancs.",
+  {
+   "wp": "Foulque macroule"
+  }
+ ],
+ [
+  "renard",
+  "Renard roux",
+  "Vulpes vulpes",
+  "gibier",
+  "Gibier, souvent ESOD",
+  "Pelage roux, gorge blanche, pattes noires, queue touffue.",
+  {
+   "wp": "Renard roux"
+  }
+ ],
+ [
+  "blaireau",
+  "Blaireau européen",
+  "Meles meles",
+  "gibier",
+  "Gibier",
+  "Corps trapu gris, tête blanche barrée de deux bandes noires.",
+  {
+   "wp": "Blaireau européen"
+  }
+ ],
+ [
+  "fouine",
+  "Fouine",
+  "Martes foina",
+  "gibier",
+  "Gibier, souvent ESOD",
+  "Bavette blanche et fourchue qui descend sur les pattes avant.",
+  {
+   "wp": "Fouine"
+  }
+ ],
+ [
+  "martre",
+  "Martre des pins",
+  "Martes martes",
+  "gibier",
+  "Gibier, souvent ESOD",
+  "Bavette jaune orangé, arrondie ; animal forestier.",
+  {
+   "wp": "Martre des pins"
+  }
+ ],
+ [
+  "ragondin",
+  "Ragondin",
+  "Myocastor coypus",
+  "gibier",
+  "ESOD (espèce envahissante)",
+  "Gros rongeur aquatique : incisives orange, moustaches blanches, queue ronde.",
+  {
+   "wp": "Ragondin"
+  }
+ ],
+ [
+  "corneille",
+  "Corneille noire",
+  "Corvus corone",
+  "gibier",
+  "Gibier, souvent ESOD",
+  "Entièrement noire, base du bec couverte de plumes.",
+  {
+   "wp": "Corneille noire"
+  }
+ ],
+ [
+  "freux",
+  "Corbeau freux",
+  "Corvus frugilegus",
+  "gibier",
+  "Gibier, souvent ESOD",
+  "Noir, base du bec nue et grisâtre chez l’adulte ; vit en colonies.",
+  {
+   "wp": "Corbeau freux"
+  }
+ ],
+ [
+  "pie",
+  "Pie bavarde",
+  "Pica pica",
+  "gibier",
+  "Gibier, souvent ESOD",
+  "Noir et blanc, longue queue aux reflets verts.",
+  {
+   "wp": "Pie bavarde"
+  }
+ ],
+ [
+  "geai",
+  "Geai des chênes",
+  "Garrulus glandarius",
+  "gibier",
+  "Gibier, souvent ESOD",
+  "Brun rosé, moustache noire, plaque bleue rayée de noir sur l’aile.",
+  {
+   "wp": "Geai des chênes"
+  }
+ ],
+ [
+  "buse",
+  "Buse variable",
+  "Buteo buteo",
+  "protege",
+  "Protégée (rapace)",
+  "Rapace trapu, brun très variable, ailes larges, queue courte.",
+  {
+   "wp": "Buse variable"
+  }
+ ],
+ [
+  "grandcorbeau",
+  "Grand corbeau",
+  "Corvus corax",
+  "protege",
+  "Protégé",
+  "Bien plus gros que la corneille, bec massif, gorge hérissée, queue en losange en vol.",
+  {
+   "wp": "Grand Corbeau"
+  }
+ ],
+ [
+  "herisson",
+  "Hérisson d’Europe",
+  "Erinaceus europaeus",
+  "protege",
+  "Protégé",
+  "Petit mammifère couvert de piquants.",
+  {
+   "wp": "Hérisson d'Europe"
+  }
+ ],
+ [
+  "ecureuil",
+  "Écureuil roux",
+  "Sciurus vulgaris",
+  "protege",
+  "Protégé",
+  "Pelage roux, longue queue en panache, pinceaux aux oreilles en hiver.",
+  {
+   "wp": "Écureuil roux"
+  }
+ ],
+ [
+  "loutre",
+  "Loutre d’Europe",
+  "Lutra lutra",
+  "protege",
+  "Protégée",
+  "Corps fuselé brun, gorge claire, queue épaisse à la base et effilée.",
+  {
+   "wp": "Loutre d'Europe"
+  }
+ ],
+ [
+  "cygne",
+  "Cygne tuberculé",
+  "Cygnus olor",
+  "protege",
+  "Protégé",
+  "Grand oiseau blanc, bec orange surmonté d’un bouton noir.",
+  {
+   "wp": "Cygne tuberculé"
+  }
+ ],
+ [
+  "heron",
+  "Héron cendré",
+  "Ardea cinerea",
+  "protege",
+  "Protégé",
+  "Grand échassier gris, long cou, bec en poignard.",
+  {
+   "wp": "Héron cendré"
+  }
+ ],
+ [
+  "loup",
+  "Loup gris",
+  "Canis lupus",
+  "protege",
+  "Protégé",
+  "Grand canidé gris-fauve, oreilles courtes, masque clair autour du museau.",
+  {
+   "q": "Canis lupus lupus wolf Europe"
+  }
+ ],
+ [
+  "lynx",
+  "Lynx boréal",
+  "Lynx lynx",
+  "protege",
+  "Protégé",
+  "Grand félin fauve tacheté, pinceaux noirs au bout des oreilles, queue très courte à bout noir.",
+  {
+   "wp": "Lynx boréal"
+  }
+ ],
+ [
+  "chatforestier",
+  "Chat forestier",
+  "Felis silvestris",
+  "protege",
+  "Protégé",
+  "Gros chat tigré, queue épaisse aux anneaux noirs nets, bout noir arrondi.",
+  {
+   "wp": "Chat forestier"
+  }
+ ],
+ [
+  "cigogne",
+  "Cigogne blanche",
+  "Ciconia ciconia",
+  "protege",
+  "Protégée",
+  "Grand échassier blanc aux ailes noires, bec et pattes rouges.",
+  {
+   "wp": "Cigogne blanche"
+  }
+ ]
+]

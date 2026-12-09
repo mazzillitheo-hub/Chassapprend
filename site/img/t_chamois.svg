@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" font-family="Barlow, Arial, Helvetica, sans-serif">
+<rect width="400" height="300" fill="#efe6d6"/>
+<g transform="translate(190 150) scale(34)"><path d="M0.2,2.145 L0.75,-2.551 Q0.853,-2.75 0.994,-2.75 C1.337,-2.75 2.05,-1.218 2.05,0.701 C2.05,1.843 1.68,2.75 1.051,2.75 Q0.237,2.75 0.2,2.145 Z" fill="#8f7862" stroke="#4a3829" stroke-width="0.42" stroke-linejoin="round"/><path d="M-0.2,2.145 L-0.75,-2.551 Q-0.853,-2.75 -0.994,-2.75 C-1.337,-2.75 -2.05,-1.218 -2.05,0.701 C-2.05,1.843 -1.68,2.75 -1.051,2.75 Q-0.237,2.75 -0.2,2.145 Z" fill="#8f7862" stroke="#4a3829" stroke-width="0.42" stroke-linejoin="round"/></g>
+<g stroke="#7a6652" stroke-width="1.6" fill="none"><line x1="298.8" y1="56.5" x2="298.8" y2="243.5"/><line x1="292.8" y1="56.5" x2="304.8" y2="56.5"/><line x1="292.8" y1="243.5" x2="304.8" y2="243.5"/></g>
+<text x="308.8" y="156" font-size="18" font-weight="700" fill="#4a3829">5,5 cm</text>
+</svg>

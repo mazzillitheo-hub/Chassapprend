@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" font-family="Barlow, Arial, Helvetica, sans-serif">
+<rect width="400" height="300" fill="#efe6d6"/>
+<g transform="translate(195 152) scale(27)"><ellipse cx="-2.75" cy="-0.55" rx="0.95" ry="1.18" transform="rotate(-28 -2.75 -0.55)" fill="#4a3829"/><ellipse cx="-0.95" cy="-2.55" rx="1" ry="1.25" transform="rotate(-8 -0.95 -2.55)" fill="#4a3829"/><ellipse cx="1.25" cy="-2.45" rx="1" ry="1.25" transform="rotate(8 1.25 -2.45)" fill="#4a3829"/><ellipse cx="2.95" cy="-0.2" rx="0.95" ry="1.15" transform="rotate(30 2.95 -0.2)" fill="#4a3829"/><path d="M0,0.62 C0.46,0.14 1.656,0.108 2.07,1.1 C2.438,1.9 2.392,2.86 1.978,3.34 C1.656,3.692 1.012,3.564 0.782,3.116 C0.552,3.692 -0.552,3.692 -0.782,3.116 C-1.012,3.564 -1.656,3.692 -1.978,3.34 C-2.392,2.86 -2.438,1.9 -2.07,1.1 C-1.656,0.108 -0.46,0.14 0,0.62 Z" fill="#4a3829"/></g>
+<g stroke="#7a6652" stroke-width="1.6" fill="none"><line x1="313.8" y1="48.05" x2="313.8" y2="255.95"/><line x1="307.8" y1="48.05" x2="319.8" y2="48.05"/><line x1="307.8" y1="255.95" x2="319.8" y2="255.95"/></g>
+<text x="323.8" y="158" font-size="18" font-weight="700" fill="#4a3829">8 cm</text>
+</svg>

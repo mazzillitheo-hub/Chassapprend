@@ -1,0 +1,46 @@
+PERMIS CHASSE SUR IPHONE : INSTALLATION DE TEST
+================================================
+
+Ce dossier est un projet Xcode prêt à l'emploi. L'appli contient toutes les
+leçons, les 419 questions, les photos et les schémas : elle marche sans réseau.
+Ta progression du 8 décembre est déjà dedans. Ensuite, elle est enregistrée sur
+l'iPhone, séparément du site et de l'appli Android.
+
+1. Installer Xcode (une seule fois)
+   - App Store du Mac > chercher « Xcode » > Obtenir (gratuit, environ 15 Go
+     d'espace avec les outils iPhone).
+   - Ouvrir Xcode une première fois. S'il propose des plateformes à installer,
+     cocher iOS et valider.
+
+2. Ajouter ton identifiant Apple dans Xcode (une seule fois)
+   - Menu Xcode > Réglages (Settings) > onglet Comptes (Accounts) > bouton +
+     > Apple ID > se connecter.
+
+3. Ouvrir le projet
+   - Double-cliquer sur PermisChasse.xcodeproj (dans ce dossier).
+   - Dans la colonne de gauche, cliquer sur « PermisChasse » tout en haut
+     (icône bleue), puis sur la cible PermisChasse, onglet
+     « Signing & Capabilities ».
+   - Team : choisir « Theo Mazzilli (Personal Team) ».
+     Si Xcode dit que l'identifiant « fr.theomazzilli.permischasse » est déjà
+     pris, ajouter quelque chose à la fin du Bundle Identifier
+     (par exemple fr.theomazzilli.permischasse2).
+
+4. Préparer l'iPhone (une seule fois)
+   - Le brancher au Mac avec un câble, déverrouiller, toucher « Se fier ».
+   - Sur l'iPhone : Réglages > Confidentialité et sécurité > Mode développeur
+     > activer, puis redémarrer et confirmer. (L'option apparaît une fois
+     l'iPhone branché et Xcode ouvert.)
+
+5. Installer l'appli
+   - En haut de la fenêtre Xcode, choisir ton iPhone dans la liste des
+     appareils, puis cliquer sur le bouton Lecture (triangle).
+   - La première fois, l'iPhone refuse d'ouvrir l'appli : Réglages > Général
+     > VPN et gestion de l'appareil > ton identifiant Apple > Faire confiance.
+     Puis relancer l'appli depuis l'écran d'accueil.
+
+Limite du compte Apple gratuit
+   - L'appli fonctionne 7 jours. Ensuite, rebrancher l'iPhone et cliquer de
+     nouveau sur Lecture dans Xcode : ta progression est conservée.
+   - Ne pas supprimer l'appli de l'iPhone : cela effacerait sa progression.
+   - Pour éviter cette limite, il faut un compte développeur Apple (99 € par an).

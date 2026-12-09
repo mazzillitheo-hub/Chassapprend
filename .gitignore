@@ -1,0 +1,5 @@
+android/projet/assets/www/
+ios/PermisChasse/PermisChasse/www/
+android/out/
+__pycache__/
+*.apk
