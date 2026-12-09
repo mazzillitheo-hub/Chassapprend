@@ -104,6 +104,11 @@ button,input,select{font:inherit;color:inherit}
 .lesson p{margin:0 0 10px}
 .lesson ul{margin:0 0 10px;padding-left:20px;display:grid;gap:6px}
 .lesson li::marker{color:var(--or)}
+.sytxt{display:block;width:100%;box-sizing:border-box;margin:8px 0 10px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card,#fff);color:inherit;font:13px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;resize:vertical}
+.sytxt:focus{outline:none;border-color:var(--green2)}
+.symsg{margin:10px 0 0;padding:10px 12px;border-radius:12px;font-weight:600}.symsg:empty{display:none}
+.symsg.ok{background:#e3f1e6;color:#1d4d2c}.symsg.err{background:#fbe3df;color:#8a2a17}.symsg.warn{background:#fff1d6;color:#6b4300}
+ol.systeps{margin:0 0 10px;padding-left:22px;display:grid;gap:6px}ol.systeps li::marker{color:var(--or);font-weight:700}
 .key{background:var(--or);color:var(--or-ink);border-radius:16px;padding:16px 18px;margin:26px 0;font-weight:600}
 .key b{display:block;font:800 22px "Barlow Condensed",system-ui;margin-bottom:4px}
 .fig{margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
@@ -484,6 +489,64 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 const SYNC={local:'Progression enregistrée dans ce navigateur.',connecting:'Connexion à ta sauvegarde en ligne…',cloud:'Progression enregistrée sur ton compte : elle te suit sur tous tes appareils et dans les prochaines versions.',offline:'Sauvegarde en ligne injoignable pour l’instant : ta progression reste sur cet appareil et sera envoyée dès que possible.'};
 function paintSync(){const el=document.getElementById('sync');if(el){el.className='sync '+sync;el.textContent=SYNC[sync]}}
 
+/* ---------- synchronisation par code : appli du téléphone <-> site ----------
+   Le code contient toute la progression (compressée). Coller un code FUSIONNE avec merge() : rien n’est perdu,
+   pour chaque question la réponse la plus récente gagne. Un code venant d’un appareil remis à zéro demande confirmation. */
+const B64={enc:u=>{let t='';for(let i=0;i<u.length;i+=0x8000)t+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},
+  dec:t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}};
+const zipIO=async(u,pack)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(pack?new CompressionStream('deflate-raw'):new DecompressionStream('deflate-raw'))).arrayBuffer());
+async function codeOf(){const raw=new TextEncoder().encode(canon(S));
+  if(typeof CompressionStream==='function'){try{return 'CHASSE3Z.'+B64.enc(await zipIO(raw,1))}catch(e){}}
+  return 'CHASSE3J.'+B64.enc(raw)}
+async function fromCode(txt){const m=String(txt||'').replace(/\s+/g,'').match(/CHASSE3([ZJ])\.([A-Za-z0-9_-]+)/);if(!m)throw new Error('format');
+  let u;try{u=B64.dec(m[2])}catch(e){throw new Error('format')}
+  if(m[1]==='Z'){if(typeof DecompressionStream!=='function')throw new Error('zip');try{u=await zipIO(u,0)}catch(e){throw new Error('cut')}}
+  let o;try{o=norm(JSON.parse(new TextDecoder().decode(u)))}catch(e){throw new Error('cut')}
+  if(!o)throw new Error('format');return o}
+const SY={code:'',msg:'',kind:'',pend:null};
+const iosBridge=n=>window.__IOS&&window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers[n];
+async function copyText(t){
+  const nb=iosBridge('copy');if(nb){nb.postMessage(t);return true}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);return true}}catch(e){}
+  try{const el=document.getElementById('sycode');if(el){el.value=t;el.focus();el.select();el.setSelectionRange(0,t.length);if(document.execCommand('copy'))return true}}catch(e){}
+  return false}
+function paintSy(){const el=document.getElementById('symsg');if(el){el.className='symsg '+SY.kind;el.textContent=SY.msg}
+  const c=document.getElementById('sycode');if(c&&SY.code)c.value=SY.code;
+  const f=document.getElementById('syforce');if(f)f.hidden=!SY.pend}
+function syFill(){SY.code='';codeOf().then(c=>{SY.code=c;paintSy()})}
+window.__pasted=t=>{const el=document.getElementById('syin');if(el&&typeof t==='string'){el.value=t;SY.msg=t?'':'Le presse-papiers est vide : copie d’abord le code sur l’autre appareil.';SY.kind=t?'':'err';paintSy()}};
+function syMerge(o){
+  const okB=count(()=>true,isOk),nB=Object.keys(S.p).length,before=canon(S);
+  S=merge(S,o);const changed=canon(S)!==before;if(changed){save();if(ref)schedule(0)}
+  const okA=count(()=>true,isOk),nA=Object.keys(S.p).length;SY.pend=null;
+  const el=document.getElementById('syin');if(el)el.value='';
+  SY.kind='ok';SY.msg=changed?`Fusion faite : ${okA}/${ALL.length} questions maîtrisées (avant : ${okB}) et ${nA} questions déjà vues (avant : ${nB}). Le code ci-dessus contient maintenant les deux progressions : copie-le et colle-le sur l’autre appareil pour qu’il soit à jour lui aussi.`:'Rien de nouveau : ce code ne contient rien de plus que ce qui est déjà ici. Si l’autre appareil est en retard, copie le code ci-dessus et colle-le là-bas.';
+  syFill();paintSy()}
+async function syImport(force){
+  if(force&&SY.pend)return syMerge(SY.pend);
+  const el=document.getElementById('syin');let o;
+  try{o=await fromCode(el?el.value:'')}catch(e){SY.pend=null;SY.kind='err';
+    SY.msg=e.message==='zip'?'Cet appareil ne sait pas lire ce code compressé : mets à jour le navigateur ou iOS.':e.message==='cut'?'Le code semble incomplet : copie-le à nouveau en entier.':'Ce code n’est pas reconnu. Il commence par CHASSE3 : copie-le en entier sur l’autre appareil.';return paintSy()}
+  if((o.rz||0)>(S.rz||0)){SY.pend=o;SY.kind='warn';
+    SY.msg=`Attention : ce code vient d’un appareil où la progression a été remise à zéro le ${new Date(o.rz).toLocaleDateString('fr-FR')}. Fusionner effacera ici tout ce qui date d’avant cette remise à zéro.`;return paintSy()}
+  syMerge(o)}
+function syncView(){
+  const app_=window.__IOS?'l’appli de l’iPhone':'l’appli du téléphone';
+  const here=window.__APK?app_:'le site',other=window.__APK?'le site (dans Claude)':'l’appli du téléphone';
+  return `<main class="band" style="padding-top:0"><div class="narrow lesson">
+  <div class="lbar"><button class="x" data-home aria-label="Retour à l’accueil">←</button><span class="crumb">Synchroniser</span></div>
+  <h2>Faire passer ta progression</h2>
+  <p>${esc(here.charAt(0).toUpperCase()+here.slice(1))} et ${esc(other)} gardent chacun leur progression. Pour les mettre d’accord, on passe un code de l’un à l’autre. Les deux progressions sont <b>fusionnées</b> : rien n’est perdu, et pour chaque question c’est ta réponse la plus récente qui compte.</p>
+  <ol class="systeps"><li>Ici : <b>Copier mon code</b>.</li><li>Dans ${esc(other)} : bouton « Synchroniser » en bas de l’accueil, colle le code, puis <b>Fusionner</b>.</li><li>Là-bas, copie le nouveau code et colle-le ici : les deux sont alors identiques.</li></ol>
+  <h3>1. Mon code</h3>
+  <textarea id="sycode" class="sytxt" rows="3" readonly aria-label="Mon code de progression">${esc(SY.code)}</textarea>
+  <div class="btns"><button class="btn" data-sy="copy">Copier mon code</button>${iosBridge('share')?'<button class="btn ghost" data-sy="share">Partager…</button>':''}</div>
+  <h3>2. Coller le code de l’autre appareil</h3>
+  <textarea id="syin" class="sytxt" rows="4" placeholder="Colle ici le code qui commence par CHASSE3…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Code à fusionner"></textarea>
+  <div class="btns">${iosBridge('paste')?'<button class="btn ghost" data-sy="paste">Coller</button>':''}<button class="btn or" data-sy="merge">Fusionner</button><button class="btn danger" id="syforce" data-sy="force" hidden>Fusionner quand même</button></div>
+  <p id="symsg" class="symsg ${SY.kind}">${esc(SY.msg)}</p>
+  </div></main>`}
+
 /* ---------- statistiques ---------- */
 const rec=id=>S.p[id];
 const isOk=q=>rec(q.id)&&rec(q.id).l===1;
@@ -645,7 +708,7 @@ function home(){
    <div class="th"><div class="plate"><span class="num">${i+1}</span><h3>${esc(t.n)}</h3></div><p>${esc(t.d)}</p>
     ${meter(o,k,n)}<div class="row"><span>${o}/${n} maîtrisées${k?` · ${k} à revoir`:''} · ${rd}/${t.subs.length} leçons lues</span>${t.id==='secu'?'<span class="tag">Éliminatoire</span>':''}</div>
     <div class="btns"><button class="btn" data-theme="${t.id}">Leçons</button><button class="btn ghost" data-run="theme10" data-t="${t.id}">Série de 10</button></div></div>`}).join('')}</div>
-  <div class="foot"><span id="sync" class="sync ${sync}">${SYNC[sync]}</span>${PRE.total?`<span id="pre" class="sync ${PRE.done>=PRE.total?'cloud':PRE.run?'connecting':'local'}">${PRETXT()}</span>`:''}${Object.keys(SP).length?'<span><button class="lnk" data-view="credits">Crédits photos (Wikimedia Commons)</button></span>':''}<span><button class="lnk" data-view="reset">Remettre ma progression à zéro</button></span><span>Questions rédigées d’après le programme officiel de l’examen (OFB) et la réglementation vérifiée en décembre 2026. Ce ne sont pas les questions officielles. Pour les règles propres à ton département (dates, espèces classées ESOD, plan de chasse), vérifie auprès de ta fédération.</span></div>
+  <div class="foot"><span id="sync" class="sync ${sync}">${SYNC[sync]}</span><span><button class="lnk" data-view="sync">Synchroniser avec ${window.__APK?'le site':'l’appli du téléphone'}</button></span>${PRE.total?`<span id="pre" class="sync ${PRE.done>=PRE.total?'cloud':PRE.run?'connecting':'local'}">${PRETXT()}</span>`:''}${Object.keys(SP).length?'<span><button class="lnk" data-view="credits">Crédits photos (Wikimedia Commons)</button></span>':''}<span><button class="lnk" data-view="reset">Remettre ma progression à zéro</button></span><span>Questions rédigées d’après le programme officiel de l’examen (OFB) et la réglementation vérifiée en décembre 2026. Ce ne sont pas les questions officielles. Pour les règles propres à ton département (dates, espèces classées ESOD, plan de chasse), vérifie auprès de ta fédération.</span></div>
  </div></main>`}
 
 /* remise à zéro, en deux étapes ; le bouton final change de place et n’est actif qu’après 1,2 s, pour qu’un double tap ne puisse pas tout effacer */
@@ -879,9 +942,10 @@ function result(){
 /* ---------- rendu et navigation ---------- */
 function render(){
   const v=view.v;
-  app.innerHTML=v==='theme'?theme(view.t):v==='lesson'?lesson(view.t,view.s):v==='bank'?bank():v==='exam'?examInfo():v==='credits'?credits():v==='journal'?journal():v==='reset'?resetView():v==='lexique'?lexique():v==='quiz'&&L?quiz():v==='result'&&L?result():home();
+  app.innerHTML=v==='theme'?theme(view.t):v==='lesson'?lesson(view.t,view.s):v==='bank'?bank():v==='exam'?examInfo():v==='credits'?credits():v==='journal'?journal():v==='reset'?resetView():v==='sync'?syncView():v==='lexique'?lexique():v==='quiz'&&L?quiz():v==='result'&&L?result():home();
   document.documentElement.classList.toggle('fitmode',!!app.querySelector('.fitwrap'));fitNow();
   if(v==='reset'&&view.step===2){if(!rzAt)rzAt=Date.now();setTimeout(()=>{const x=app.querySelector('[data-rz="2"]');if(x)x.disabled=false},Math.max(0,1200-(Date.now()-rzAt)))}
+  if(v==='sync'&&!SY.code)syFill();
   if(v==='quiz'){const el=document.getElementById('qtext');if(el)try{el.focus({preventScroll:true})}catch(e){}}}
 /* écran plein : si quelque chose déborde encore, on resserre par paliers (z1, z2, z3) */
 const fitOver=w=>{const c=w.querySelector('.fitcard');if(!c)return false;return [c,...c.querySelectorAll('.fr,.fbox,.fb,.portrait')].some(e=>e.scrollHeight>e.clientHeight)||w.scrollHeight>w.clientHeight+1};
@@ -904,7 +968,13 @@ app.addEventListener('click',e=>{
   if(d.rz==='1'){rzAt=Date.now();view={v:'reset',step:2};render();scrollTo(0,0);return}
   if(d.rz==='2'){if(view.step!==2||Date.now()-rzAt<1200)return;return resetAll()}
   if('dismiss' in d){migNote=false;rzNote=false;lsSet('chasse-v3-mig',1);return render()}
-  if(d.view)return nav({v:d.view});
+  if(d.sy){
+    if(d.sy==='copy'){(async()=>{const c=SY.code||await codeOf();SY.code=c;const ok=await copyText(c);SY.kind=ok?'ok':'err';SY.msg=ok?'Code copié. Colle-le maintenant dans « Synchroniser » sur l’autre appareil.':'La copie automatique n’a pas marché : sélectionne le code ci-dessus et copie-le à la main.';paintSy()})();return}
+    if(d.sy==='share'){const nb=iosBridge('share');if(nb)(async()=>{nb.postMessage(SY.code||await codeOf())})();return}
+    if(d.sy==='paste'){const nb=iosBridge('paste');if(nb)nb.postMessage('');return}
+    if(d.sy==='merge'){syImport(false);return}
+    if(d.sy==='force'){syImport(true);return}}
+  if(d.view){if(d.view==='sync'){SY.msg='';SY.kind='';SY.pend=null;SY.code=''}return nav({v:d.view})}
   if(d.theme)return nav({v:'theme',t:d.theme});
   if(d.lesson){const [t,s]=d.lesson.split('.');return nav({v:'lesson',t,s})}
   if(d.bt){bankF.t=d.bt;bankF.sub='';return render()}

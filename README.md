@@ -20,6 +20,7 @@ Elle fonctionne entièrement sans réseau, sur le web, sur Android et sur iPhone
 - **Des schémas d'empreintes** à l'échelle pour 18 animaux.
 - **Un lexique** de 167 mots techniques (banc national d'épreuve, souille, boutis, ACCA…). Ils sont expliqués directement dans les corrigés.
 - **Une progression** avec XP, jours de série, objectif du jour et questions maîtrisées. Elle est enregistrée sur l'appareil, et la remise à zéro demande une double confirmation.
+- **La synchronisation entre appareils** : bouton « Synchroniser » en bas de l'accueil. On copie un code sur un appareil (site, Android ou iPhone) et on le colle sur l'autre. Les deux progressions sont fusionnées sans rien perdre : pour chaque question, la réponse la plus récente compte.
 - **Un geste rapide** : deux touches pour répondre, une troisième pour continuer, sans bouger le doigt.
 
 ## Installer

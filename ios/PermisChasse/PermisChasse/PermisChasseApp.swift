@@ -27,8 +27,13 @@ struct WebAppView: UIViewRepresentable {
         let config = WKWebViewConfiguration()
         config.websiteDataStore = WKWebsiteDataStore.default()
         config.setURLSchemeHandler(context.coordinator.files, forURLScheme: LocalFiles.scheme)
+        // Passerelles pour « Synchroniser » : copier, coller et partager le code de progression.
+        for name in ["copy", "paste", "share"] {
+            config.userContentController.add(context.coordinator, name: name)
+        }
 
         let webView = WKWebView(frame: .zero, configuration: config)
+        context.coordinator.webView = webView
         webView.navigationDelegate = context.coordinator
         webView.uiDelegate = context.coordinator
         webView.isOpaque = false
@@ -47,8 +52,36 @@ struct WebAppView: UIViewRepresentable {
 
     func updateUIView(_ uiView: WKWebView, context: Context) {}
 
-    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate {
+    final class Coordinator: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
         let files = LocalFiles()
+        weak var webView: WKWebView?
+
+        // Messages envoyés par la page (écran « Synchroniser »).
+        func userContentController(_ userContentController: WKUserContentController,
+                                   didReceive message: WKScriptMessage) {
+            switch message.name {
+            case "copy":
+                if let text = message.body as? String {
+                    UIPasteboard.general.string = text
+                }
+            case "paste":
+                let text = UIPasteboard.general.string ?? ""
+                if let data = try? JSONSerialization.data(withJSONObject: [text]),
+                   let json = String(data: data, encoding: .utf8) {
+                    webView?.evaluateJavaScript("window.__pasted && window.__pasted(\(json)[0])")
+                }
+            case "share":
+                guard let text = message.body as? String, let webView = webView,
+                      var top = webView.window?.rootViewController else { return }
+                while let presented = top.presentedViewController { top = presented }
+                let sheet = UIActivityViewController(activityItems: [text], applicationActivities: nil)
+                sheet.popoverPresentationController?.sourceView = webView
+                sheet.popoverPresentationController?.sourceRect = CGRect(x: webView.bounds.midX, y: webView.bounds.maxY - 80, width: 1, height: 1)
+                top.present(sheet, animated: true)
+            default:
+                break
+            }
+        }
 
         // Les pages de l'appli restent dans l'appli ; les liens externes (crédits photo) s'ouvrent dans Safari.
         func webView(_ webView: WKWebView,
