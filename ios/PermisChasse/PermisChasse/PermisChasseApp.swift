@@ -10,11 +10,20 @@ import WebKit
 struct PermisChasseApp: App {
     var body: some Scene {
         WindowGroup {
+            // Clair ou sombre selon le réglage de l'iPhone : la page suit prefers-color-scheme.
             WebAppView()
                 .ignoresSafeArea(edges: .bottom)
-                .background(Color.white)
-                .preferredColorScheme(.light)
+                .background(Color(uiColor: .appBackground))
         }
+    }
+}
+
+extension UIColor {
+    /// Fond de l'appli avant l'affichage de la page : blanc en mode clair, vert très sombre en mode sombre (comme la page).
+    static let appBackground = UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 12 / 255, green: 22 / 255, blue: 17 / 255, alpha: 1)
+            : UIColor.white
     }
 }
 
@@ -40,8 +49,8 @@ struct WebAppView: UIViewRepresentable {
         webView.navigationDelegate = context.coordinator
         webView.uiDelegate = context.coordinator
         webView.isOpaque = false
-        webView.backgroundColor = UIColor.white
-        webView.scrollView.backgroundColor = UIColor.white
+        webView.backgroundColor = .appBackground
+        webView.scrollView.backgroundColor = .appBackground
         webView.scrollView.contentInsetAdjustmentBehavior = .never
         webView.allowsBackForwardNavigationGestures = false
         if #available(iOS 16.4, *) {

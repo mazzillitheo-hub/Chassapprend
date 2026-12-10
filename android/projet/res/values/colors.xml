@@ -3,4 +3,6 @@
     <color name="forest">#ff1d4d34</color>
     <color name="ic_bg">#ff1d4d34</color>
     <color name="white">#ffffffff</color>
+    <color name="night">#ff0c1611</color>
+    <color name="forest_night">#ff143424</color>
 </resources>

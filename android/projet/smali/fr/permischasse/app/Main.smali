@@ -17,7 +17,8 @@
     invoke-direct {v0, p0}, Landroid/webkit/WebView;-><init>(Landroid/content/Context;)V
     iput-object v0, p0, Lfr/permischasse/app/Main;->w:Landroid/webkit/WebView;
 
-    const v1, -0x1
+    # fond transparent : on voit le fond de la fenêtre (blanc ou sombre selon le réglage du téléphone) avant que la page s'affiche
+    const/4 v1, 0x0
     invoke-virtual {v0, v1}, Landroid/webkit/WebView;->setBackgroundColor(I)V
 
     invoke-virtual {v0}, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;

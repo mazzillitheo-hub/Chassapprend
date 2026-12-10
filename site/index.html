@@ -11,8 +11,10 @@
    COLOUR white ground, forest green #1d4d34, blaze orange #ff5f0f (dark ink on it), moss #7fae5b
    TYPE Barlow Condensed 800 display + Barlow text
    LAYOUT laptop: green band with title, stats, daily goal; quick-start row; theme grid. Phone: stacked, sticky quiz bar */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1611);--ink:light-dark(#14201a,#e9f0eb);--mute:light-dark(#55655c,#a3b8ab);--green:light-dark(#1d4d34,#143424);--green2:light-dark(#2c6a48,#2f7350);--moss:#7fae5b;--or:#ff5f0f;--or-ink:#1c0b02;--card:light-dark(#f3f6f2,#13231a);--line:light-dark(#d6e0d8,#28412f);--ok:light-dark(#2f8a3e,#5cc26c);--okbg:light-dark(#e3f4e3,#173a20);--ko:light-dark(#c4361c,#ff7a5c);--kobg:light-dark(#fde6df,#3a1b14);--link:light-dark(#2c6a48,#8fc46b);--red:#b8321a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* thème : clair par défaut, sombre quand l’appareil (ou la visionneuse, via data-theme) est réglé en sombre ; variables simples, lues aussi par les iPhone et Android anciens */
+:root{color-scheme:light;--bg:#ffffff;--ink:#14201a;--mute:#55655c;--green:#1d4d34;--green2:#2c6a48;--moss:#7fae5b;--or:#ff5f0f;--or-ink:#1c0b02;--card:#f3f6f2;--line:#d6e0d8;--ok:#2f8a3e;--okbg:#e3f4e3;--ko:#c4361c;--kobg:#fde6df;--link:#2c6a48;--red:#b8321a;--warnbg:#fff1d6;--warn:#6b4300;--okink:#1d4d2c;--koink:#8a2a17}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1611;--ink:#e9f0eb;--mute:#a3b8ab;--green:#143424;--green2:#2f7350;--card:#13231a;--line:#28412f;--ok:#5cc26c;--okbg:#173a20;--ko:#ff7a5c;--kobg:#3a1b14;--link:#8fc46b;--warnbg:#3a2c0e;--warn:#f3c94a;--okink:#9fe0a8;--koink:#ffb3a1}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1611;--ink:#e9f0eb;--mute:#a3b8ab;--green:#143424;--green2:#2f7350;--card:#13231a;--line:#28412f;--ok:#5cc26c;--okbg:#173a20;--ko:#ff7a5c;--kobg:#3a1b14;--link:#8fc46b;--warnbg:#3a2c0e;--warn:#f3c94a;--okink:#9fe0a8;--koink:#ffb3a1}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
@@ -40,7 +42,11 @@ button,input,select{font:inherit;color:inherit}
 .banner b{font:800 22px/1.1 "Barlow Condensed",system-ui}
 .banner p{margin:2px 0 0;color:var(--mute);font-size:15px}
 .banner.info{border-color:var(--moss)}
-.quick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:26px}.quick .qk{grid-column:span 2}.quick .qk.main,.quick .qk.todo{grid-column:span 3}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.hsec{margin-bottom:36px}.hsec .h2row{flex-direction:column;align-items:flex-start;gap:4px}.h2s{color:var(--mute);font-size:15px;max-width:70ch}
+.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tk{all:unset;box-sizing:border-box;cursor:pointer;border-radius:14px;padding:12px 14px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.tk b{font:800 20px/1.1 "Barlow Condensed",system-ui}.tk span{font-size:13.5px;line-height:1.35;color:var(--mute)}.tk:hover{border-color:var(--moss)}.tk:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .qk.todo{background:var(--green2);border-color:var(--green2);color:#fff}.qk.todo span{color:#fff;opacity:.92}
 .qk{all:unset;box-sizing:border-box;cursor:pointer;border-radius:16px;padding:16px 18px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
 .qk b{font:800 24px/1.05 "Barlow Condensed",system-ui}
@@ -68,26 +74,31 @@ button,input,select{font:inherit;color:inherit}
 .lexpanel .lh{display:block;font:800 20px/1.15 "Barlow Condensed",system-ui;margin-bottom:8px}
 .lexpanel p{margin:0 0 9px}.lexclose{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
 @media(max-width:520px){.lexchip .lcx{display:none}}
-.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.themes{display:flex;flex-wrap:wrap;gap:14px}.themes .th{flex:1 1 330px}
 .th{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
 .plate{display:flex;align-items:center;gap:12px}
 .num{flex:none;width:46px;height:46px;border-radius:50%;background:var(--green2);color:#fff;display:grid;place-items:center;font:800 22px "Barlow Condensed",system-ui}
 .th h3{font-size:26px}
 .th p{margin:0;color:var(--mute);font-size:15px}
 /* partie Nature, hors examen : un bloc à part en bas de l’accueil */
-.nat{margin-top:30px;border-radius:22px;background:#1f4d36;color:#f3efe2;padding:22px clamp(16px,3vw,28px);display:grid;gap:14px;position:relative;overflow:hidden}
+.nat{margin:0 0 36px;border-radius:22px;background:#1f4d36;color:#f3efe2;padding:22px clamp(16px,3vw,28px);display:grid;gap:14px;position:relative;overflow:hidden}
 .nat::after{content:"";position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#2f6b4c 0,#2f6b4c 55%,transparent 56%);opacity:.6;pointer-events:none}
 .nat>*{position:relative;z-index:1}.nat h2{font-size:clamp(30px,4vw,40px);color:#fff;margin:2px 0 4px}.nat p{margin:0;color:#d9e6d6;max-width:70ch}
 .nat .natk{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#f3c94a;color:#3a2a00;border-radius:6px;padding:2px 8px}
 .nat .row{color:#d9e6d6;font-size:14px}.nat .meter{background:rgba(255,255,255,.16)}
 .nat .btn.ghost{color:#fff;border-color:rgba(255,255,255,.4)}.nat .btn:not(.or):not(.ghost){background:#f3efe2;color:#1f4d36}
-.natsubs{display:flex;flex-wrap:wrap;gap:8px}.natsubs button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.natls{display:grid;gap:10px;border-top:1px solid rgba(255,255,255,.16);padding-top:14px}.natl{font:800 22px/1 "Barlow Condensed",system-ui;color:#fff}
+.natg{display:grid;gap:6px;align-content:start}@media(min-width:900px){.natls{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px}.natl{grid-column:1/-1}}.natgh{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#bcd4bf}
+.natsubs{display:flex;flex-wrap:wrap;gap:8px}.natsubs i{font-style:normal;color:#f3c94a}.natsubs button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
 .natsubs button.rd{background:rgba(243,201,74,.18);border-color:rgba(243,201,74,.55)}
 /* sons */
 .snd{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:6px 0 12px}
 .snd b{display:block}.snd span{color:var(--mute);font-size:14px}
 .play{flex:none;width:58px;height:58px;border-radius:50%;border:0;background:var(--green2);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .play.on{background:var(--or);color:var(--or-ink)}.play:active{transform:translateY(2px);box-shadow:none}
+.sndcmp{display:grid;gap:8px;margin:6px 0 12px}.sndcmp .snd{margin:0;padding:10px 12px}.snd.good{border-color:var(--ok);background:var(--okbg)}.snd.bad{border-color:var(--ko);background:var(--kobg)}
+.snd .lb{color:var(--ok);font-weight:800}.snd.bad .lb{color:var(--ko)}.sndno{margin:0;padding:8px 12px;color:var(--mute);font-size:14px;border:2px dashed var(--line);border-radius:14px}
+@media(min-width:640px){.sndcmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .sndlist{display:grid;gap:8px;margin:6px 0 14px}.sndlist .snd{margin:0;padding:10px 12px}.sndlist .play{width:46px;height:46px;font-size:19px}
 .sndlist .cr{display:block;font-size:12px;color:var(--mute);margin-top:2px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute);flex-wrap:wrap}
@@ -123,7 +134,7 @@ button,input,select{font:inherit;color:inherit}
 .sytxt{display:block;width:100%;box-sizing:border-box;margin:8px 0 10px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card,#fff);color:inherit;font:13px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;resize:vertical}
 .sytxt:focus{outline:none;border-color:var(--green2)}
 .symsg{margin:10px 0 0;padding:10px 12px;border-radius:12px;font-weight:600}.symsg:empty{display:none}
-.symsg.ok{background:#e3f1e6;color:#1d4d2c}.symsg.err{background:#fbe3df;color:#8a2a17}.symsg.warn{background:#fff1d6;color:#6b4300}
+.symsg.ok{background:var(--okbg);color:var(--okink)}.symsg.err{background:var(--kobg);color:var(--koink)}.symsg.warn{background:var(--warnbg);color:var(--warn)}
 ol.systeps{margin:0 0 10px;padding-left:22px;display:grid;gap:6px}ol.systeps li::marker{color:var(--or);font-weight:700}
 .key{background:var(--or);color:var(--or-ink);border-radius:16px;padding:16px 18px;margin:26px 0;font-weight:600}
 .key b{display:block;font:800 22px "Barlow Condensed",system-ui;margin-bottom:4px}
@@ -212,7 +223,7 @@ ol.systeps{margin:0 0 10px;padding-left:22px;display:grid;gap:6px}ol.systeps li:
 .crow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:10px}
 .crow img{width:96px;height:72px;object-fit:cover;border-radius:8px}
 .crow a{color:var(--link);overflow-wrap:anywhere}
-.logcard{border:1px solid var(--line);border-left:5px solid var(--moss);border-radius:12px;padding:8px 14px;margin:0 0 22px;background:var(--card)}
+.logcard{border:1px solid var(--line);border-left:5px solid var(--moss);border-radius:12px;padding:8px 14px;margin:0;background:var(--card)}
 .logcard summary{cursor:pointer;display:flex;align-items:baseline;gap:10px;list-style:none;padding:2px 0}.logcard summary b{flex:none}.logcard summary .lmeta{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.logcard summary::-webkit-details-marker{display:none}
 .logcard summary::after{content:"Voir";flex:none;margin-left:auto;font-size:13px;font-weight:700;color:var(--green2)}.logcard[open] summary::after{content:"Fermer"}
 .logcard summary b{font-size:15px}.logcard summary .lmeta{font-size:13.5px}
@@ -229,7 +240,7 @@ ol.systeps{margin:0 0 10px;padding-left:22px;display:grid;gap:6px}ol.systeps li:
 .spname{margin:12px 0 0;font-size:16px;color:var(--mute)}.spname b{color:var(--ink);font-size:18px}
 .tag.re{background:var(--green2)}
 .again{margin-top:8px!important;font-weight:600}
-.reco{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;border:1px solid var(--line);border-left:6px solid var(--or);border-radius:18px;padding:16px 18px;margin:-10px 0 26px;background:var(--card)}
+.reco{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;border:1px solid var(--line);border-left:6px solid var(--or);border-radius:18px;padding:16px 18px;margin:0 0 16px;background:var(--card)}
 .reco .ri{display:flex;align-items:center;gap:14px;flex:1 1 320px}
 .reco svg{flex:none;width:52px;height:52px}
 .reco b{display:block;font:800 24px/1.05 "Barlow Condensed",system-ui}
@@ -304,7 +315,8 @@ html.fitmode,html.fitmode body,html.fitmode #app,html.fitmode .fit{height:100%}
 .fc .fcb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4}
 .fc .fcb>b{font-size:17px}
 .lesson .fc .kp{gap:2px}
-@media(max-width:900px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick .qk,.quick .qk.main,.quick .qk.todo{grid-column:auto}.quick .qk.qrep{grid-column:1/-1}}
+@media(max-width:900px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .tk:last-child:nth-child(odd){grid-column:1/-1}.h2row{margin-bottom:10px}.h2row h2{font-size:30px}}
 @media(max-width:560px){.sub{grid-template-columns:1fr}.act{flex-direction:column-reverse;align-items:stretch}.act .btn{width:100%}.stat b{font-size:22px}.qk b{font-size:21px}.pr{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.pr .bar{grid-column:1/-1;grid-row:2}.filters{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -570,7 +582,7 @@ function syncView(){
   <div class="lbar"><button class="x" data-home aria-label="Retour à l’accueil">←</button><span class="crumb">Synchroniser</span></div>
   <h2>Faire passer ta progression</h2>
   <p>${esc(here.charAt(0).toUpperCase()+here.slice(1))} et ${esc(other)} gardent chacun leur progression. Pour les mettre d’accord, on passe un code de l’un à l’autre. Les deux progressions sont <b>fusionnées</b> : rien n’est perdu, et pour chaque question c’est ta réponse la plus récente qui compte.</p>
-  <ol class="systeps"><li>Ici : <b>Copier mon code</b>.</li><li>Dans ${esc(other)} : bouton « Synchroniser » en bas de l’accueil, colle le code, puis <b>Fusionner</b>.</li><li>Là-bas, copie le nouveau code et colle-le ici : les deux sont alors identiques.</li></ol>
+  <ol class="systeps"><li>Ici : <b>Copier mon code</b>.</li><li>Dans ${esc(other)} : « Synchroniser », dans les Outils en bas de l’accueil, colle le code, puis <b>Fusionner</b>.</li><li>Là-bas, copie le nouveau code et colle-le ici : les deux sont alors identiques.</li></ol>
   <h3>1. Mon code</h3>
   <textarea id="sycode" class="sytxt" rows="3" readonly aria-label="Mon code de progression">${esc(SY.code)}</textarea>
   <div class="btns"><button class="btn" data-sy="copy">Copier mon code</button>${iosBridge('share')?'<button class="btn ghost" data-sy="share">Partager…</button>':''}</div>
@@ -711,7 +723,18 @@ let TLBL=null;
 const wrongImg=(q,j)=>{if(j==null||j===q.a||!q.o[j])return null;const lab=q.o[j];
   if(q.sid==='traces'){if(!TLBL){TLBL={};ALL.forEach(x=>{if(x.sid==='traces'&&x.img&&hasImg(x.img))TLBL[x.o[x.a]]=x.img});Object.keys(SP).forEach(k=>{const e=SP[k];if(e.sch&&e.lab&&hasImg(k)&&!TLBL[e.lab])TLBL[e.lab]=k})}return TLBL[lab]||null}
   if(!LBL)mkLBL();
-  const a=LBL[lab];return a&&a.img&&hasImg(a.img)?a.img:null};
+  const a=LBL[lab];return a&&a.img&&hasImg(a.img)?a.img:spByName(lab)};
+/* noms comparés sans article, accents ni majuscules (« Un chevreuil » = « Chevreuil ») */
+const nzName=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,' ').replace(/^(une?|le|la|les|l) /,'').replace(/\s+/g,' ').trim();
+let SPN=null;
+const spByName=lab=>{if(!SPN){SPN={};const put=(n,k)=>{n=nzName(n);if(n&&!SPN[n])SPN[n]=k};Object.keys(SP).forEach(k=>{const e=SP[k];if(!e||e.sch||!e.n||!hasImg(k))return;put(e.n,k);const m=e.n.match(/^(.*?)\s*\((.+)\)$/);if(m){put(m[1],k);put(m[2],k)}})}
+  const m=String(lab).match(/^(.*?)\s*\((.+)\)$/);return SPN[nzName(lab)]||(m&&SPN[nzName(m[1])])||null};
+/* cris : le son de l’animal choisi par erreur, à écouter à côté du bon */
+let SNDBY=null;
+const sndOf=lab=>{if(!SNDBY){SNDBY={};Object.keys(SND).forEach(k=>{if(hasSnd(k)&&!SNDBY[nzName(SND[k].n)])SNDBY[nzName(SND[k].n)]=k});NALL.forEach(q=>{const n=nzName(q.o[q.a]);if(q.snd&&hasSnd(q.snd)&&!SNDBY[n])SNDBY[n]=q.snd})}return SNDBY[nzName(lab)]||null};
+const sndCmp=(q,j)=>{const wk=sndOf(q.o[j]);
+  const row=(k,cls,t)=>`<div class="snd ${cls}"><button class="play" data-play="${esc(k)}" aria-label="Écouter : ${esc(SND[k].n)}">▶</button><div><b><span class="lb">${t} :</span> ${esc(SND[k].n)}</b><span>${esc(nb(SND[k].d||''))}</span></div></div>`;
+  return `<div class="sndcmp">${row(q.snd,'good','Bonne réponse')}${wk&&wk!==q.snd?row(wk,'bad','Ta réponse'):`<p class="sndno">Pas d’enregistrement pour ${esc(nb(capF(q.o[j])))} dans l’appli.</p>`}</div>`};
 const capF=t=>t.replace(/^Une? (.)/,(m,c)=>c.toUpperCase());
 const duo=(q,wk,j)=>{const tr=q.sid==='traces',lab=q.o[j],a=!tr&&LBL?LBL[lab]:null,nw=a?spName(a):capF(lab),ng=tr?capF(q.o[q.a]):spName(q);
   const f=(k,cls,t,n,alt)=>{const p=curPh(k);return `<figure class="qimg ${cls}"><img${schC(k)} src="${esc(srcOf(p))}" alt="${esc(alt)}"><figcaption><span class="lb">${t} : <b>${esc(nb(n))}</b></span><span class="cr">${creditP(p)}</span></figcaption></figure>`};
@@ -737,14 +760,17 @@ const trees=()=>{let s=7,out='';const r=()=>(s=s*16807%2147483647)/2147483647;
 function natBlock(){if(!NT.length)return '';const t=NT[0],n=NALL.length,o=countN(()=>true,isOk),k=countN(()=>true,isKo),ns=NALL.filter(q=>q.snd).length,np=NALL.filter(q=>q.img).length,rd=t.subs.filter(s=>S.read['nature.'+s.id]).length;
   return `<section class="nat" aria-label="Nature, hors examen"><div><span class="natk">Hors examen</span><h2>Nature</h2><p>${esc(t.d)} ${n} questions, dont ${np} photos et ${ns} cris et chants. Elles ne comptent pas dans ta progression du permis.</p></div>
   ${meter(o,k,n)}<div class="row"><span>${o}/${n} maîtrisées${k?` · ${k} à revoir`:''} · ${rd}/${t.subs.length} leçons lues</span></div>
-  <div class="btns"><button class="btn or" data-run="nat10">Série de 10</button>${ns?'<button class="btn" data-run="natSnd">Cris et chants</button>':''}${np?'<button class="btn" data-run="natPh">Photos</button>':''}<button class="btn" data-run="natMix">Mélange avec le permis</button>${k?`<button class="btn ghost" data-run="natMiss">Mes erreurs (${k})</button>`:''}</div>
-  <div class="natsubs">${t.subs.map(s=>`<button class="${S.read['nature.'+s.id]?'rd':''}" data-lesson="nature.${s.id}">${esc(s.n)}</button>`).join('')}</div></section>`}
+  <div class="btns" aria-label="S’entraîner"><button class="btn or" data-run="nat10">Série de 10</button>${ns?'<button class="btn" data-run="natSnd">Cris et chants</button>':''}${np?'<button class="btn" data-run="natPh">Photos</button>':''}<button class="btn" data-run="natMix">Mélange avec le permis</button>${k?`<button class="btn ghost" data-run="natMiss">Mes erreurs (${k})</button>`:''}</div>
+  <div class="natls"><span class="natl">Leçons</span>${natGroups(t.subs).map(([g,ss])=>`<div class="natg"><span class="natgh">${esc(g)}</span><div class="natsubs">${ss.map(s=>`<button class="${S.read['nature.'+s.id]?'rd':''}" data-lesson="nature.${s.id}">${S.read['nature.'+s.id]?'<i aria-label="lue">✓</i> ':''}${esc(s.n)}</button>`).join('')}</div></div>`).join('')}</div></section>`}
+/* leçons Nature rangées par grand sujet ; une leçon ajoutée plus tard sans groupe va dans « Autres » */
+const NGRP=[['Plantes et champignons',['arbres','resineux','fleurs','toxiques','champignons']],['Animaux',['oiseaux','mammiferes','reptiles','insectes','sons']],['Milieux et saisons',['milieux']]];
+const natGroups=subs=>{const used=new Set(),out=NGRP.map(([g,ids])=>[g,ids.map(id=>subs.find(s=>s.id===id)).filter(Boolean)]);out.forEach(([,ss])=>ss.forEach(s=>used.add(s.id)));const rest=subs.filter(s=>!used.has(s.id));if(rest.length)out.push(['Autres',rest]);return out.filter(([,ss])=>ss.length)};
 function home(){
   const ok=count(()=>true,isOk),ko=count(()=>true,isKo),dc=dayCount();
   const se=S.sess&&!S.sess.done&&Array.isArray(S.sess.ids)&&S.sess.i<S.sess.ids.length?S.sess:null;
   const lastEx=S.ex.length?S.ex[S.ex.length-1]:null;
   return `<header class="band hero"><div class="wrap">
-  <div class="top"><div><h1>Permis de chasser</h1><p>${T.length} thèmes du programme officiel, ${T.reduce((n,t)=>n+t.subs.length,0)} leçons, ${ALL.length} questions. Lis la leçon, puis entraîne-toi : les questions ratées reviennent jusqu’à ce qu’elles soient acquises.</p></div>
+  <div class="top"><div><h1>Permis de chasser</h1><p>${T.length} thèmes du programme officiel, ${T.reduce((n,t)=>n+t.subs.length,0)} leçons, ${ALL.length} questions${NALL.length?', et une partie Nature en plus, hors examen':''}.</p></div>
   <div class="stats"><div class="stat"><b>${xp()}</b><span>XP</span></div><div class="stat"><b>${streakNow()} j</b><span>série</span></div><div class="stat"><b>${ok}/${ALL.length}</b><span>maîtrisées</span></div></div></div>
   <div class="goal"><span>Objectif du jour</span>${meter(Math.min(dc,GOAL),0,GOAL)}<b>${Math.min(dc,GOAL)}/${GOAL}${dc>=GOAL?' ✓':''}</b></div></div>
   <svg class="forest" viewBox="0 0 1240 102" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1010" cy="54" r="28" fill="#ff5f0f"/>${trees()}</svg></header>
@@ -752,22 +778,30 @@ function home(){
   ${rzNote?'<div class="banner info"><div><b>Progression remise à zéro</b><p>Tout repart de zéro : commence par une leçon ou une série de 10.</p></div><button class="btn ghost" data-dismiss>OK</button></div>':''}
   ${migNote?`<div class="banner info"><div><b>Ta progression a été reprise</b><p>Tes réponses des versions précédentes sont rattachées aux nouvelles questions : ${plural(ok,'question maîtrisée','questions maîtrisées')}, ${plural(ko,'à revoir','à revoir')}.</p></div><button class="btn ghost" data-dismiss>OK</button></div>`:''}
   ${se?`<div class="banner"><div><b>Reprendre : ${esc(se.title)}</b><p>${RMODES.includes(se.mode)?`${se.mode.startsWith('trace')?'Empreinte':'Animal'} ${Math.floor(se.i/2)+1} sur ${Math.ceil(se.ids.length/2)}`:`Question ${se.i+1} sur ${se.ids.length}`} · ${plural(se.good||0,'bonne réponse','bonnes réponses')} jusqu’ici</p></div><button class="btn or" data-resume>Reprendre</button></div>`:''}
+  <section class="hsec" aria-labelledby="h-rev"><div class="h2row"><h2 id="h-rev">Réviser</h2><span class="h2s">Une série par jour : les questions ratées reviennent jusqu’à ce qu’elles soient acquises.</span></div>
   <div class="quick">
    <button class="qk main" data-run="mix"><b>Série de 10</b><span>Tous thèmes : erreurs, révisions du jour et nouvelles questions</span></button>
    <button class="qk todo" data-run="todo" aria-disabled="${ok>=ALL.length}"><b>10 non maîtrisées</b><span>${ok>=ALL.length?'Tout est maîtrisé, bravo':`Parmi les ${ALL.length-ok} questions pas encore acquises`}</span></button>
-   <button class="qk" data-run="exam"><b>Examen blanc</b><span>${lastEx?`Dernier : ${lastEx.s}/10${lastEx.ok?'':' · éliminatoire ratée'}`:'10 questions, dont 1 éliminatoire'}</span></button>
    <button class="qk" data-run="miss" aria-disabled="${!ko}"><b>Mes erreurs</b><span>${ko?plural(ko,'question','questions')+' à retravailler':'Aucune pour l’instant'}</span></button>
-   <button class="qk qrep" data-view="bank"><b>Répertoire</b><span>Les ${ALL.length} questions, par thème, leçon ou mot-clé</span></button>
+   <button class="qk" data-run="exam"><b>Examen blanc</b><span>${lastEx?`Dernier : ${lastEx.s}/10${lastEx.ok?'':' · éliminatoire ratée'}`:'10 questions, dont 1 éliminatoire'}</span></button>
   </div>
   ${recoBlock()}
-  ${S.log.length?lastLog():''}
-  <div class="h2row"><h2>Les thèmes</h2><span class="h2l"><button class="lnk" data-view="lexique">Lexique</button><button class="lnk" data-view="exam">Comment se passe l’examen ?</button></span></div>
+  ${S.log.length?lastLog():''}</section>
+  <section class="hsec" aria-labelledby="h-app"><div class="h2row"><h2 id="h-app">Apprendre</h2><span class="h2s">Le programme officiel en ${T.length} thèmes : lis une leçon, puis teste-toi dessus.</span></div>
   <div class="themes">${T.map((t,i)=>{const f=q=>q.tid===t.id,n=count(f,()=>true),o=count(f,isOk),k=count(f,isKo),rd=t.subs.filter(s=>S.read[t.id+'.'+s.id]).length;return `
    <div class="th"><div class="plate"><span class="num">${i+1}</span><h3>${esc(t.n)}</h3></div><p>${esc(t.d)}</p>
     ${meter(o,k,n)}<div class="row"><span>${o}/${n} maîtrisées${k?` · ${k} à revoir`:''} · ${rd}/${t.subs.length} leçons lues</span>${t.id==='secu'?'<span class="tag">Éliminatoire</span>':''}</div>
-    <div class="btns"><button class="btn" data-theme="${t.id}">Leçons</button><button class="btn ghost" data-run="theme10" data-t="${t.id}">Série de 10</button></div></div>`}).join('')}</div>
+    <div class="btns"><button class="btn" data-theme="${t.id}">Leçons</button><button class="btn ghost" data-run="theme10" data-t="${t.id}">Série de 10</button></div></div>`}).join('')}</div></section>
   ${natBlock()}
-  <div class="foot"><span id="sync" class="sync ${sync}">${SYNC[sync]}</span><span><button class="lnk" data-view="sync">Synchroniser avec ${window.__APK?'le site':'l’appli du téléphone'}</button></span>${PRE.total?`<span id="pre" class="sync ${PRE.done>=PRE.total?'cloud':PRE.run?'connecting':'local'}">${PRETXT()}</span>`:''}${Object.keys(SP).length?'<span><button class="lnk" data-view="credits">Crédits photos et sons (Wikimedia Commons)</button></span>':''}<span><button class="lnk" data-view="reset">Remettre ma progression à zéro</button></span><span>Questions rédigées d’après le programme officiel de l’examen (OFB) et la réglementation vérifiée en décembre 2026. Ce ne sont pas les questions officielles. Pour les règles propres à ton département (dates, espèces classées ESOD, plan de chasse), vérifie auprès de ta fédération.</span></div>
+  <section class="hsec" aria-labelledby="h-out"><div class="h2row"><h2 id="h-out">Outils</h2></div>
+  <div class="tools">
+   <button class="tk" data-view="bank"><b>Répertoire</b><span>Les ${ALL.length} questions, par thème, leçon ou mot-clé</span></button>
+   <button class="tk" data-view="lexique"><b>Lexique</b><span>Les mots techniques expliqués</span></button>
+   <button class="tk" data-view="exam"><b>L’examen</b><span>Comment se passe l’épreuve, la note, l’éliminatoire</span></button>
+   <button class="tk" data-view="sync"><b>Synchroniser</b><span>Avec ${window.__APK?'le site':'l’appli du téléphone'}, par un code à copier</span></button>
+   ${Object.keys(SP).length?'<button class="tk" data-view="credits"><b>Crédits</b><span>Photos et sons de Wikimedia Commons</span></button>':''}
+  </div></section>
+  <div class="foot"><span id="sync" class="sync ${sync}">${SYNC[sync]}</span>${PRE.total?`<span id="pre" class="sync ${PRE.done>=PRE.total?'cloud':PRE.run?'connecting':'local'}">${PRETXT()}</span>`:''}<span><button class="lnk" data-view="reset">Remettre ma progression à zéro</button></span><span>Questions rédigées d’après le programme officiel de l’examen (OFB) et la réglementation vérifiée en décembre 2026. Ce ne sont pas les questions officielles. Pour les règles propres à ton département (dates, espèces classées ESOD, plan de chasse), vérifie auprès de ta fédération.</span></div>
  </div></main>`}
 
 /* remise à zéro, en deux étapes ; le bouton final change de place et n’est actif qu’après 1,2 s, pour qu’un double tap ne puisse pas tout effacer */
@@ -931,7 +965,7 @@ function quiz(){
   const ok=L.pick===q.a;
   const qtx=`<div class="q" id="qtext" tabindex="-1">${esc(nb(isB?(q.qn||q.q):qText(q)))}${vis&&retry?' <span class="tag re">2e essai</span>':''}</div>`;
   const opts=`<div class="opts${vis&&q.o.length===4?' two':''}" role="group" aria-label="Réponses">${ord.map((j,n)=>{let c='';if(fbk){if(j===q.a)c='good';else if(j===L.pick)c='bad';c+=' dis'}else if(j===L.pick)c='sel';return `<button class="opt ${c}" data-opt="${j}"${fbk?' data-cont':''} aria-pressed="${j===L.pick}"><span class="k">${'ABCD'[n]}</span><span>${esc(nb(q.o[j]))}</span></button>`}).join('')}</div>`;
-  const fbh=fbk?`<div class="fb ${ok?'good':'bad'}" data-cont><h3>${ok?'Exact !':'Pas tout à fait.'}</h3><p>${ok?'':`Réponse : ${esc(nb(q.o[q.a]))}. `}${esc(nb(expl(q)))}</p>${vis?'':ficheBox(q)+(ok?'':wrongFiche(q,L.pick,'fiche'))+lexBox(q,L.pick)}${again}</div>`:'';
+  const fbh=fbk?`<div class="fb ${ok?'good':'bad'}" data-cont><h3>${ok?'Exact !':'Pas tout à fait.'}</h3><p>${ok?'':`Réponse : ${esc(nb(q.o[q.a]))}. `}${esc(nb(expl(q)))}</p>${!ok&&q.snd&&hasSnd(q.snd)&&L.pick!=null&&sndOf(q.o[L.pick])?'<p class="again">Écoute les deux cris en haut, l’un après l’autre, pour bien faire la différence.</p>':''}${vis?'':ficheBox(q)+(ok?'':wrongFiche(q,L.pick,'fiche'))+lexBox(q,L.pick)}${again}</div>`:'';
   /* corrigé d’une question à image : les mots à connaître s’ouvrent depuis la barre du haut, jamais sous le doigt qui vient de répondre */
   const lx=fbk&&vis?lexFor(q,L.pick,(q.k||[]).join(' ')+' '+((L.pick!=null&&L.pick!==q.a&&q.sid==='traces'&&(window.KTX_TRACES||{})[q.o[L.pick]])||[]).join(' ')):[];
   const lexOpen=lx.length&&L.lexOpen===L.i;
@@ -939,7 +973,7 @@ function quiz(){
   const sheet=lexOpen?`<div class="lexsheet" role="dialog" aria-label="Les mots à connaître"><div class="lexpanel"><b class="lh">Les mots à connaître</b>${lexItems(lx)}<span class="lexclose">Touche pour fermer</span></div></div>`:'';
   const btn=`<button class="btn ${fbk&&!ok?'or':''}" data-next ${L.pick==null?'disabled':''}>${label}</button>`;
   if(!vis)return `<main class="band" style="padding-top:0"${fbk?' data-cont':''}><div class="narrow">${lbar}
-  <div class="qcard"><div class="qmeta">${meta}</div>${q.snd&&hasSnd(q.snd)?sndBox(q.snd,!fbk):''}${qtx}${opts}<div role="status" aria-live="polite">${fbh}</div></div>
+  <div class="qcard"><div class="qmeta">${meta}</div>${q.snd&&hasSnd(q.snd)?(fbk&&!ok&&L.pick!=null?sndCmp(q,L.pick):sndBox(q.snd,!fbk)):''}${qtx}${opts}<div role="status" aria-live="polite">${fbh}</div></div>
   <div class="act">${L.persist?'<button class="lnk" data-quit>Faire une pause, je reprendrai plus tard</button>':'<span></span>'}${btn}</div>
  </div></main>`;
   /* questions avec photo ou portrait : tout tient dans l’écran, sans défilement ; l’image prend la place qui reste */

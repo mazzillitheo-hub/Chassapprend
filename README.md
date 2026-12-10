@@ -20,8 +20,11 @@ Elle fonctionne entièrement sans réseau, sur le web, sur Android et sur iPhone
 - **Des schémas d'empreintes** à l'échelle pour 18 animaux.
 - **Un lexique** de 186 mots techniques (banc national d'épreuve, souille, boutis, ACCA, marcescence…). Ils sont expliqués directement dans les corrigés.
 - **Une progression** avec XP, jours de série, objectif du jour et questions maîtrisées. Elle est enregistrée sur l'appareil, et la remise à zéro demande une double confirmation.
-- **La synchronisation entre appareils** : bouton « Synchroniser » en bas de l'accueil. On copie un code sur un appareil (site, Android ou iPhone) et on le colle sur l'autre. Les deux progressions sont fusionnées sans rien perdre : pour chaque question, la réponse la plus récente compte.
+- **Un accueil en quatre parties** : Réviser (séries, erreurs, examen blanc, reconnaissance), Apprendre (les 5 thèmes), Nature, puis Outils (répertoire, lexique, l'examen expliqué, synchronisation, crédits).
+- **La synchronisation entre appareils** : tuile « Synchroniser » dans les Outils de l'accueil. On copie un code sur un appareil (site, Android ou iPhone) et on le colle sur l'autre. Les deux progressions sont fusionnées sans rien perdre : pour chaque question, la réponse la plus récente compte.
 - **Une partie Nature**, en bas de l'accueil, hors programme de l'examen : 11 leçons et 252 questions sur les arbres, les plantes (toxiques, comestibles, protégées), les champignons, la petite faune et les milieux. Elle compte 80 espèces avec 3 photos chacune et 33 cris et chants à reconnaître à l'oreille. On peut faire des séries Nature seule, à l'oreille, en photos, ou mêlées aux questions du permis. Sa progression est comptée à part, sans toucher aux 419 questions de l'examen.
+- **Comparer après une erreur** : sur une photo ratée, la photo de l'animal choisi s'affiche à côté de la bonne ; sur un cri raté, les deux cris sont à écouter l'un après l'autre.
+- **Un thème clair ou sombre** qui suit le réglage du téléphone ou de l'ordinateur, sur le site, Android et iPhone.
 - **Un geste rapide** : deux touches pour répondre, une troisième pour continuer, sans bouger le doigt.
 
 ## Installer
