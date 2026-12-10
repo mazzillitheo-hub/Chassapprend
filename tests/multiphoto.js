@@ -25,7 +25,7 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  /* coupure réseau pour les photos */ await ctx.route('**/img/**',r=>r.abort('internetdisconnected'));
  /* série reconnaissance : les photos varient d'une série à l'autre */
  const seen={};
- for(let run=0;run<6;run++){await p.click('.reco [data-run=reco]');
+ for(let run=0;run<6;run++){await p.click('.mode [data-run=reco]');
    for(let k=0;k<12;k++){if(await p.$('.result'))break;await p.waitForTimeout(40);
      const im=await p.$eval('.qimg img',i=>[i.dataset.k,i.src,i.complete&&i.naturalWidth>0]).catch(()=>null);
      if(im){(seen[im[0]]=seen[im[0]]||new Set()).add(im[1]);if(!im[2]||!im[1].startsWith('blob:'))ok(false,'photo non chargée ou pas locale '+im[0]+' '+im[1].slice(0,30))}

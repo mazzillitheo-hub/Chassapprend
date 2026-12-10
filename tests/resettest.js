@@ -33,10 +33,10 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  await p.click('[data-view=reset]');await p.waitForTimeout(150);
  const box=await (await p.$('[data-rz="1"]')).boundingBox();const cx=box.x+box.width/2,cy=box.y+box.height/2;
  await p.mouse.click(cx,cy);await p.waitForTimeout(80);await p.mouse.click(cx,cy);await p.waitForTimeout(80);await p.mouse.click(cx,cy);await p.waitForTimeout(200);
- const t2=await p.textContent('main');ok(/Dernière confirmation/.test(t2)&&!(await p.$('.reco')),'triple tap au même endroit : on reste à l’étape 2, rien d’effacé');
+ const t2=await p.textContent('main');ok(/Dernière confirmation/.test(t2)&&!(await p.$('.today')),'triple tap au même endroit : on reste à l’étape 2, rien d’effacé');
  ok(await p.$eval('[data-rz="2"]',e=>e.disabled),'étape 2 : le bouton final est inactif pendant 1,2 s');
  await p.screenshot({path:B+`/shots/rz2-${MODE}.png`});
- if(MODE==='apk'){ok(await p.evaluate(()=>window.__back())===true&&!!(await p.$('.reco')),'retour Android à l’étape 2 : accueil, rien d’effacé');ok(/415\/419/.test(await stat()),'progression intacte');await p.click('[data-view=reset]');await p.click('[data-rz="1"]')}
+ if(MODE==='apk'){ok(await p.evaluate(()=>window.__back())===true&&!!(await p.$('.today')),'retour Android à l’étape 2 : accueil, rien d’effacé');ok(/415\/419/.test(await stat()),'progression intacte');await p.click('[data-view=reset]');await p.click('[data-rz="1"]')}
  await p.waitForTimeout(1300);ok(!(await p.$eval('[data-rz="2"]',e=>e.disabled)),'après 1,2 s : le bouton final devient actif');
  await p.click('[data-rz="2"]');await p.waitForTimeout(400);
  const s1=await stat();ok(/^0 \| 0 j \| 0\/419$/.test(s1),'après : '+s1);
@@ -46,7 +46,7 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  ok(ls.rz&&ls.p===0&&ls.log===0&&ls.ex===0&&!ls.sess,'stockage local vidé : '+JSON.stringify(ls));
  if(MODE==='web'){await p.waitForTimeout(600);const r=await p.evaluate(()=>({rz:window.__store.rz>0,p:Object.keys(window.__store.p).length,w:window.__writes}));ok(r.rz&&r.p===0,'compte en ligne vidé : '+JSON.stringify(r))}
  /* on rejoue : une réponse après la remise à zéro est bien gardée */
- await p.click('.reco [data-run=reco]');await p.waitForTimeout(250);await p.click('.opt >> nth=0');await p.waitForTimeout(80);await p.click('.opt >> nth=0');await p.waitForTimeout(400);
+ await p.click('.mode [data-run=reco]');await p.waitForTimeout(250);await p.click('.opt >> nth=0');await p.waitForTimeout(80);await p.click('.opt >> nth=0');await p.waitForTimeout(400);
  await p.click('[data-quit]').catch(()=>{});await p.waitForTimeout(300);
  /* relance : ni le compte, ni la sauvegarde v2, ni la progression intégrée à l'APK ne reviennent */
  await p.reload();await p.waitForTimeout(900);

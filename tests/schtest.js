@@ -14,7 +14,7 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  await p.goto('http://app.test/');await p.waitForTimeout(600);
  const tap2=async sel=>{await p.click(sel);await p.waitForTimeout(70);await p.click(sel);await p.waitForTimeout(250)};
  /* 1. série « Empreintes » : schémas affichés */
- await p.click('.reco [data-run=trace]');await p.waitForTimeout(400);
+ await p.click('.mode [data-run=trace]');await p.waitForTimeout(400);
  const im=await p.$eval('.qimg img',i=>({src:i.getAttribute('src')||'',k:i.dataset.k,sch:i.classList.contains('sch'),w:i.naturalWidth,alt:i.alt}));
  ok(/\.svg|blob:/.test(im.src)&&im.sch&&im.w>0&&/Schéma/.test(im.alt),'empreinte affichée en schéma : '+JSON.stringify(im));
  ok(/Schéma à l’échelle/.test(await p.textContent('.qimg .cr')),'légende « schéma à l’échelle »');

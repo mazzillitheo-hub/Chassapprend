@@ -20,7 +20,7 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  await p.screenshot({path:SHOT+'/ios-1-accueil.png'});
  ok(await p.evaluate(()=>window.__back())===false,'retour à l’accueil : l’appli se ferme');
  /* série de reconnaissance : photos affichées */
- await p.click('.reco [data-run=reco]');await p.waitForTimeout(300);
+ await p.click('.mode [data-run=reco]');await p.waitForTimeout(300);
  const im=await p.evaluate(()=>[...document.querySelectorAll('img')].filter(i=>i.offsetParent).map(i=>i.complete&&i.naturalWidth>0));
  ok(im.length>0&&im.every(Boolean),'photo de la série affichée ('+im.length+')');
  await p.screenshot({path:SHOT+'/ios-2-reco.png'});
@@ -28,19 +28,19 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  await p.waitForTimeout(200);ok(/Appuie encore/.test(await p.textContent('#apk-toast')),'message « appuie encore » affiché');
  await p.screenshot({path:SHOT+'/ios-3-retour.png'});
  await p.evaluate(()=>window.__back());await p.waitForTimeout(300);
- ok(!(await p.$('.lbar [data-quit]'))&&!!(await p.$('.reco')),'2e retour : retour à l’accueil');
+ ok(!(await p.$('.lbar [data-quit]'))&&!!(await p.$('.today')),'2e retour : retour à l’accueil');
  /* un thème : retour = accueil */
  const th=await p.$('[data-theme]:not([data-run])');
- if(th){await th.click();await p.waitForTimeout(200);const r=await p.evaluate(()=>window.__back());await p.waitForTimeout(200);ok(r===true&&!!(await p.$('.reco')),'retour depuis un thème : accueil')}
+ if(th){await th.click();await p.waitForTimeout(200);const r=await p.evaluate(()=>window.__back());await p.waitForTimeout(200);ok(r===true&&!!(await p.$('.today')),'retour depuis un thème : accueil')}
  /* série d'empreintes : schémas SVG servis par l'appli */
- await p.click('.reco [data-run=trace]');await p.waitForTimeout(300);
+ await p.click('.mode [data-run=trace]');await p.waitForTimeout(300);
  const sv=await p.$eval('.qimg img',i=>({src:i.getAttribute('src'),w:i.naturalWidth}));ok(/\.svg$/.test(sv.src)&&sv.w>0,'schéma d’empreinte affiché dans l’appli : '+JSON.stringify(sv));
  await p.click('.opt >> nth=0');await p.waitForTimeout(80);await p.click('.opt >> nth=0');await p.waitForTimeout(400);
  if(await p.$('.lexchip')){await p.click('.lexchip');await p.waitForTimeout(200);ok(await p.evaluate(()=>window.__back())===true&&!(await p.$('.lexsheet'))&&!!(await p.$('.lbar [data-quit]')),'retour Android : ferme d’abord le panneau des mots')}
  await p.evaluate(()=>{window.__back();window.__back()});await p.waitForTimeout(300);
  /* une réponse en double tap, puis relance de l'appli */
  const n0=await p.evaluate(()=>JSON.parse(localStorage.getItem('chasse-v3')).day.n);
- await p.click('.reco [data-run=reco]');await p.waitForTimeout(250);
+ await p.click('.mode [data-run=reco]');await p.waitForTimeout(250);
  await p.click('.opt >> nth=0');await p.waitForTimeout(80);await p.click('.opt >> nth=0');await p.waitForTimeout(700);
  ok(!!(await p.$('.fb, .fbk, [data-next]')),'double tap : réponse validée');await p.screenshot({path:SHOT+'/ios-4-correction.png'});
  ok(errs.length===0,'aucune erreur JS'+(errs.length?' : '+errs.slice(0,3).join(' | '):''));

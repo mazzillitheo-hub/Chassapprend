@@ -43,8 +43,13 @@ button,input,select{font:inherit;color:inherit}
 .banner p{margin:2px 0 0;color:var(--mute);font-size:15px}
 .banner.info{border-color:var(--moss)}
 .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.today{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;margin-bottom:12px}.today .qk{padding:18px 20px;gap:6px;min-height:132px}.today .qk b{font-size:28px}.today .qk>span:last-child{font-size:15px}
+.qk .qe{font-size:12px!important;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}.mode>b{font:800 24px/1.05 "Barlow Condensed",system-ui}.mode>span{font-size:14.5px;color:var(--mute);flex:1}.mode .lnk{align-self:flex-start;font-size:14px}.mode .btns{flex-wrap:nowrap;align-items:center}.mode .btns .btn{flex:0 1 auto;padding-inline:14px;font-size:15px;white-space:nowrap}
+.natrow{display:grid;gap:6px}
 .hsec{margin-bottom:36px}.hsec .h2row{flex-direction:column;align-items:flex-start;gap:4px}.h2s{color:var(--mute);font-size:15px;max-width:70ch}
-.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .tk{all:unset;box-sizing:border-box;cursor:pointer;border-radius:14px;padding:12px 14px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
 .tk b{font:800 20px/1.1 "Barlow Condensed",system-ui}.tk span{font-size:13.5px;line-height:1.35;color:var(--mute)}.tk:hover{border-color:var(--moss)}.tk:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 .qk.todo{background:var(--green2);border-color:var(--green2);color:#fff}.qk.todo span{color:#fff;opacity:.92}
@@ -76,7 +81,7 @@ button,input,select{font:inherit;color:inherit}
 @media(max-width:520px){.lexchip .lcx{display:none}}
 .themes{display:flex;flex-wrap:wrap;gap:14px}.themes .th{flex:1 1 330px}
 .th{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
-.plate{display:flex;align-items:center;gap:12px}
+.plate{display:flex;align-items:center;gap:12px}.plate .tag{margin-left:auto}
 .num{flex:none;width:46px;height:46px;border-radius:50%;background:var(--green2);color:#fff;display:grid;place-items:center;font:800 22px "Barlow Condensed",system-ui}
 .th h3{font-size:26px}
 .th p{margin:0;color:var(--mute);font-size:15px}
@@ -240,12 +245,6 @@ ol.systeps{margin:0 0 10px;padding-left:22px;display:grid;gap:6px}ol.systeps li:
 .spname{margin:12px 0 0;font-size:16px;color:var(--mute)}.spname b{color:var(--ink);font-size:18px}
 .tag.re{background:var(--green2)}
 .again{margin-top:8px!important;font-weight:600}
-.reco{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;border:1px solid var(--line);border-left:6px solid var(--or);border-radius:18px;padding:16px 18px;margin:0 0 16px;background:var(--card)}
-.reco .ri{display:flex;align-items:center;gap:14px;flex:1 1 320px}
-.reco svg{flex:none;width:52px;height:52px}
-.reco b{display:block;font:800 24px/1.05 "Barlow Condensed",system-ui}
-.reco span{font-size:14px;color:var(--mute)}
-@media(max-width:600px){.reco .btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:8px}.reco .btns .btn{padding-inline:6px;text-align:center;justify-content:center}.reco .btns .lnk{grid-column:1/-1;justify-self:start}}
 .bank .bd{font-weight:400;color:var(--mute)}
 .fit{padding-top:0;padding-bottom:0}
 /* écran plein : la hauteur suit html/body (100 %), qui tiennent compte des marges réservées aux commandes de Claude, au lieu de 100vh */
@@ -315,8 +314,8 @@ html.fitmode,html.fitmode body,html.fitmode #app,html.fitmode .fit{height:100%}
 .fc .fcb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.4}
 .fc .fcb>b{font-size:17px}
 .lesson .fc .kp{gap:2px}
-@media(max-width:900px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .tk:last-child:nth-child(odd){grid-column:1/-1}.h2row{margin-bottom:10px}.h2row h2{font-size:30px}}
+@media(max-width:900px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.modes{grid-template-columns:minmax(0,1fr)}.mode .btns{margin-top:2px}}
+@media(max-width:600px){.today{grid-template-columns:minmax(0,1fr)}.today .qk{min-height:0}.today .qk b{font-size:25px}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .tk:last-child:nth-child(odd){grid-column:1/-1}.h2row{margin-bottom:10px}.h2row h2{font-size:30px}}
 @media(max-width:560px){.sub{grid-template-columns:1fr}.act{flex-direction:column-reverse;align-items:stretch}.act .btn{width:100%}.stat b{font-size:22px}.qk b{font-size:21px}.pr{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.pr .bar{grid-column:1/-1;grid-row:2}.filters{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -758,17 +757,19 @@ const trees=()=>{let s=7,out='';const r=()=>(s=s*16807%2147483647)/2147483647;
   [['#2c6a48',.55,70],['#245a3c',.75,84],['#163b28',1,100]].forEach(([c,sc,base])=>{for(let x=-20;x<1240;x+=22+r()*26){const h=(30+r()*44)*sc,w=h*.42;out+=`<path d="M${x.toFixed(1)} ${base} L${(x+w/2).toFixed(1)} ${(base-h).toFixed(1)} L${(x+w).toFixed(1)} ${base}Z" fill="${c}"/>`}out+=`<rect x="0" y="${base-1}" width="1240" height="${102-base}" fill="${c}"/>`});return out};
 
 function natBlock(){if(!NT.length)return '';const t=NT[0],n=NALL.length,o=countN(()=>true,isOk),k=countN(()=>true,isKo),ns=NALL.filter(q=>q.snd).length,np=NALL.filter(q=>q.img).length,rd=t.subs.filter(s=>S.read['nature.'+s.id]).length;
-  return `<section class="nat" aria-label="Nature, hors examen"><div><span class="natk">Hors examen</span><h2>Nature</h2><p>${esc(t.d)} ${n} questions, dont ${np} photos et ${ns} cris et chants. Elles ne comptent pas dans ta progression du permis.</p></div>
+  const gs=natGroups(t.subs),nx=nextLesson([{id:t.id,subs:gs.flatMap(([,ss])=>ss)}]);
+  return `<section class="nat" aria-labelledby="h-nat"><div><span class="natk">Hors examen</span><h2 id="h-nat">Nature</h2><p>Arbres, plantes, champignons, petite faune, milieux, et les cris à reconnaître à l’oreille : ${n} questions, dont ${np} photos et ${ns} cris. Elles ne comptent pas dans ta progression du permis.</p></div>
   ${meter(o,k,n)}<div class="row"><span>${o}/${n} maîtrisées${k?` · ${k} à revoir`:''} · ${rd}/${t.subs.length} leçons lues</span></div>
-  <div class="btns" aria-label="S’entraîner"><button class="btn or" data-run="nat10">Série de 10</button>${ns?'<button class="btn" data-run="natSnd">Cris et chants</button>':''}${np?'<button class="btn" data-run="natPh">Photos</button>':''}<button class="btn" data-run="natMix">Mélange avec le permis</button>${k?`<button class="btn ghost" data-run="natMiss">Mes erreurs (${k})</button>`:''}</div>
-  <div class="natls"><span class="natl">Leçons</span>${natGroups(t.subs).map(([g,ss])=>`<div class="natg"><span class="natgh">${esc(g)}</span><div class="natsubs">${ss.map(s=>`<button class="${S.read['nature.'+s.id]?'rd':''}" data-lesson="nature.${s.id}">${S.read['nature.'+s.id]?'<i aria-label="lue">✓</i> ':''}${esc(s.n)}</button>`).join('')}</div></div>`).join('')}</div></section>`}
+  <div class="natrow"><span class="natl">Continuer</span><div class="btns"><button class="btn or" data-run="nat10">Série de 10</button>${nx?`<button class="btn" data-lesson="nature.${nx.s.id}">Leçon suivante : ${esc(nx.s.n)}</button>`:''}</div></div>
+  <div class="natrow"><span class="natl">S’entraîner</span><div class="btns">${ns?'<button class="btn" data-run="natSnd">Cris et chants</button>':''}${np?'<button class="btn" data-run="natPh">Photos</button>':''}<button class="btn" data-run="natMix">Mélangé au permis</button>${k?`<button class="btn ghost" data-run="natMiss">Mes erreurs (${k})</button>`:''}</div></div>
+  <div class="natls"><span class="natl">Les ${t.subs.length} leçons</span>${gs.map(([g,ss])=>`<div class="natg"><span class="natgh">${esc(g)}</span><div class="natsubs">${ss.map(s=>`<button class="${S.read['nature.'+s.id]?'rd':''}" data-lesson="nature.${s.id}">${S.read['nature.'+s.id]?'<i aria-label="lue">✓</i> ':''}${esc(s.n)}</button>`).join('')}</div></div>`).join('')}</div></section>`}
 /* leçons Nature rangées par grand sujet ; une leçon ajoutée plus tard sans groupe va dans « Autres » */
 const NGRP=[['Plantes et champignons',['arbres','resineux','fleurs','toxiques','champignons']],['Animaux',['oiseaux','mammiferes','reptiles','insectes','sons']],['Milieux et saisons',['milieux']]];
 const natGroups=subs=>{const used=new Set(),out=NGRP.map(([g,ids])=>[g,ids.map(id=>subs.find(s=>s.id===id)).filter(Boolean)]);out.forEach(([,ss])=>ss.forEach(s=>used.add(s.id)));const rest=subs.filter(s=>!used.has(s.id));if(rest.length)out.push(['Autres',rest]);return out.filter(([,ss])=>ss.length)};
 function home(){
   const ok=count(()=>true,isOk),ko=count(()=>true,isKo),dc=dayCount();
   const se=S.sess&&!S.sess.done&&Array.isArray(S.sess.ids)&&S.sess.i<S.sess.ids.length?S.sess:null;
-  const lastEx=S.ex.length?S.ex[S.ex.length-1]:null;
+  const lastEx=S.ex.length?S.ex[S.ex.length-1]:null,nxL=nextLesson(T);
   return `<header class="band hero"><div class="wrap">
   <div class="top"><div><h1>Permis de chasser</h1><p>${T.length} thèmes du programme officiel, ${T.reduce((n,t)=>n+t.subs.length,0)} leçons, ${ALL.length} questions${NALL.length?', et une partie Nature en plus, hors examen':''}.</p></div>
   <div class="stats"><div class="stat"><b>${xp()}</b><span>XP</span></div><div class="stat"><b>${streakNow()} j</b><span>série</span></div><div class="stat"><b>${ok}/${ALL.length}</b><span>maîtrisées</span></div></div></div>
@@ -778,26 +779,31 @@ function home(){
   ${rzNote?'<div class="banner info"><div><b>Progression remise à zéro</b><p>Tout repart de zéro : commence par une leçon ou une série de 10.</p></div><button class="btn ghost" data-dismiss>OK</button></div>':''}
   ${migNote?`<div class="banner info"><div><b>Ta progression a été reprise</b><p>Tes réponses des versions précédentes sont rattachées aux nouvelles questions : ${plural(ok,'question maîtrisée','questions maîtrisées')}, ${plural(ko,'à revoir','à revoir')}.</p></div><button class="btn ghost" data-dismiss>OK</button></div>`:''}
   ${se?`<div class="banner"><div><b>Reprendre : ${esc(se.title)}</b><p>${RMODES.includes(se.mode)?`${se.mode.startsWith('trace')?'Empreinte':'Animal'} ${Math.floor(se.i/2)+1} sur ${Math.ceil(se.ids.length/2)}`:`Question ${se.i+1} sur ${se.ids.length}`} · ${plural(se.good||0,'bonne réponse','bonnes réponses')} jusqu’ici</p></div><button class="btn or" data-resume>Reprendre</button></div>`:''}
-  <section class="hsec" aria-labelledby="h-rev"><div class="h2row"><h2 id="h-rev">Réviser</h2><span class="h2s">Une série par jour : les questions ratées reviennent jusqu’à ce qu’elles soient acquises.</span></div>
-  <div class="quick">
-   <button class="qk main" data-run="mix"><b>Série de 10</b><span>Tous thèmes : erreurs, révisions du jour et nouvelles questions</span></button>
-   <button class="qk todo" data-run="todo" aria-disabled="${ok>=ALL.length}"><b>10 non maîtrisées</b><span>${ok>=ALL.length?'Tout est maîtrisé, bravo':`Parmi les ${ALL.length-ok} questions pas encore acquises`}</span></button>
-   <button class="qk" data-run="miss" aria-disabled="${!ko}"><b>Mes erreurs</b><span>${ko?plural(ko,'question','questions')+' à retravailler':'Aucune pour l’instant'}</span></button>
-   <button class="qk" data-run="exam"><b>Examen blanc</b><span>${lastEx?`Dernier : ${lastEx.s}/10${lastEx.ok?'':' · éliminatoire ratée'}`:'10 questions, dont 1 éliminatoire'}</span></button>
+  <section class="hsec" aria-labelledby="h-auj"><div class="h2row"><h2 id="h-auj">Aujourd’hui</h2><span class="h2s">${dc>=GOAL?'Objectif du jour atteint : tout ce que tu fais en plus consolide.':`Encore ${GOAL-Math.min(dc,GOAL)} réponses pour l’objectif du jour.`}</span></div>
+  <div class="today">
+   <button class="qk main" data-run="mix"><span class="qe">Série du jour</span><b>10 questions sur tout le programme</b><span>${planTxt(plan(ALL))}</span></button>
+   ${nxL?`<button class="qk todo" data-lesson="${nxL.t.id}.${nxL.s.id}"><span class="qe">Leçon suivante</span><b>${esc(nxL.s.n)}</b><span>Thème ${ORDER.indexOf(nxL.t.id)+1} · ${esc(nxL.t.n)} · leçon ${nxL.i+1} sur ${nxL.t.subs.length}</span></button>`
+     :`<button class="qk todo" data-run="exam"><span class="qe">Toutes les leçons sont lues</span><b>Examen blanc</b><span>${lastEx?`Dernier : ${lastEx.s}/10${lastEx.ok?'':' · éliminatoire ratée'}`:'10 questions, dont 1 éliminatoire, comme le jour J'}</span></button>`}
   </div>
-  ${recoBlock()}
   ${S.log.length?lastLog():''}</section>
-  <section class="hsec" aria-labelledby="h-app"><div class="h2row"><h2 id="h-app">Apprendre</h2><span class="h2s">Le programme officiel en ${T.length} thèmes : lis une leçon, puis teste-toi dessus.</span></div>
-  <div class="themes">${T.map((t,i)=>{const f=q=>q.tid===t.id,n=count(f,()=>true),o=count(f,isOk),k=count(f,isKo),rd=t.subs.filter(s=>S.read[t.id+'.'+s.id]).length;return `
-   <div class="th"><div class="plate"><span class="num">${i+1}</span><h3>${esc(t.n)}</h3></div><p>${esc(t.d)}</p>
-    ${meter(o,k,n)}<div class="row"><span>${o}/${n} maîtrisées${k?` · ${k} à revoir`:''} · ${rd}/${t.subs.length} leçons lues</span>${t.id==='secu'?'<span class="tag">Éliminatoire</span>':''}</div>
-    <div class="btns"><button class="btn" data-theme="${t.id}">Leçons</button><button class="btn ghost" data-run="theme10" data-t="${t.id}">Série de 10</button></div></div>`}).join('')}</div></section>
+  <section class="hsec" aria-labelledby="h-prog"><div class="h2row"><h2 id="h-prog">Le programme</h2><span class="h2s">${T.length} thèmes, ${T.reduce((n,t)=>n+t.subs.length,0)} leçons, dans l’ordre de l’examen. Lis une leçon, puis teste-toi dessus.</span></div>
+  <div class="themes">${T.map((t,i)=>{const f=q=>q.tid===t.id,n=count(f,()=>true),o=count(f,isOk),k=count(f,isKo),rd=t.subs.filter(s=>S.read[t.id+'.'+s.id]).length,nx=t.subs.find(s=>!S.read[t.id+'.'+s.id]);return `
+   <div class="th"><div class="plate"><span class="num">${i+1}</span><h3>${esc(t.n)}</h3>${t.id==='secu'?'<span class="tag">Éliminatoire</span>':''}</div><p>${esc(t.d)}</p>
+    ${meter(o,k,n)}<div class="row"><span>${rd}/${t.subs.length} leçons lues · ${o}/${n} maîtrisées${k?` · ${k} à revoir`:''}</span></div>
+    <div class="btns">${nx?`<button class="btn" data-lesson="${t.id}.${nx.id}">${rd?'Leçon suivante':'Commencer'}</button>`:`<button class="btn" data-run="theme10" data-t="${t.id}">Série de 10</button>`}<button class="btn ghost" data-theme="${t.id}">Les ${t.subs.length} leçons</button></div></div>`}).join('')}</div></section>
+  <section class="hsec" aria-labelledby="h-ent"><div class="h2row"><h2 id="h-ent">S’entraîner</h2><span class="h2s">Des séries ciblées, en plus de la série du jour.</span></div>
+  <div class="modes">
+   <div class="mode"><b>Tes points faibles</b><span>${ko?`${plural(ko,'question ratée','questions ratées')} à corriger, `:'Aucune erreur pour l’instant, '}${ALL.length-ok} pas encore acquises.</span>
+    <div class="btns"><button class="btn" data-run="miss" ${ko?'':'disabled'}>Mes erreurs${ko?` (${ko})`:''}</button><button class="btn ghost" data-run="todo" ${ok>=ALL.length?'disabled':''}>10 non maîtrisées</button></div></div>
+   ${recoMode()}
+   <div class="mode"><b>Examen blanc</b><span>10 questions, dont 1 éliminatoire, notées comme le jour J.${S.ex.length?` Derniers : ${S.ex.slice(-3).map(e=>e.s+'/10').join(', ')}.`:''}</span>
+    <div class="btns"><button class="btn" data-run="exam">Lancer</button><button class="lnk" data-view="exam">Comment se passe l’examen ?</button></div></div>
+  </div></section>
   ${natBlock()}
   <section class="hsec" aria-labelledby="h-out"><div class="h2row"><h2 id="h-out">Outils</h2></div>
   <div class="tools">
    <button class="tk" data-view="bank"><b>Répertoire</b><span>Les ${ALL.length} questions, par thème, leçon ou mot-clé</span></button>
    <button class="tk" data-view="lexique"><b>Lexique</b><span>Les mots techniques expliqués</span></button>
-   <button class="tk" data-view="exam"><b>L’examen</b><span>Comment se passe l’épreuve, la note, l’éliminatoire</span></button>
    <button class="tk" data-view="sync"><b>Synchroniser</b><span>Avec ${window.__APK?'le site':'l’appli du téléphone'}, par un code à copier</span></button>
    ${Object.keys(SP).length?'<button class="tk" data-view="credits"><b>Crédits</b><span>Photos et sons de Wikimedia Commons</span></button>':''}
   </div></section>
@@ -824,13 +830,14 @@ function resetAll(){
   S=Object.assign(blank(),{rz:Date.now()});L=null;prev={v:'home'};migNote=false;rzAt=0;rzNote=true;
   lsSet(LS,S);lsSet('chasse-v3-mig',1);clearTimeout(timer);flush();go({v:'home'})}
 
-function recoBlock(){if(!RECO.length)return '';
-  const nph=phCount(),ok=RECO.filter(e=>isOk(e.a)&&isOk(e.b)).length,okT=TRACE.filter(e=>isOk(e.a)&&isOk(e.b)).length;
-  const how=nph===RECO.length?'Une photo':nph?'Une photo ou un portrait-robot':'Un portrait-robot en attendant les photos';
-  /* trois choix : les animaux, les empreintes, ou les deux mélangés (10 au hasard) ; « tous les animaux » reste en lien discret */
-  return `<div class="reco"><div class="ri"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="26" style="fill:var(--green2)"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><rect x="10" y="22" width="13" height="16" rx="5"/><rect x="29" y="22" width="13" height="16" rx="5"/><path d="M13 22V15h7v7M32 22V15h7v7M23 27h6"/></g></svg>
-   <div><b>Reconnaissance</b><span>10 au hasard : quel animal ou quelle empreinte ? puis peut-on le chasser ? · ${ok}/${RECO.length} animaux${TRACE.length?` et ${okT}/${TRACE.length} empreintes`:''} maîtrisés</span></div></div>
-   <div class="btns"><button class="btn or" data-run="reco">Animaux</button>${TRACE.length?'<button class="btn" data-run="trace">Empreintes</button><button class="btn" data-run="recoMix">Les deux</button>':''}<button class="lnk" data-run="recoAll">Tous les animaux (${RECO.length})</button></div></div>`}
+/* prochaine leçon non lue, dans l’ordre du programme */
+const nextLesson=ts=>{for(const t of ts){const i=t.subs.findIndex(s=>!S.read[t.id+'.'+s.id]);if(i>=0)return {t,s:t.subs[i],i}}return null};
+/* ce que contiendra la série du jour : d’abord les erreurs, puis les révisions prévues, puis du nouveau */
+const plan=pool=>{const r={e:0,d:0,n:0};pool.forEach(q=>{const c=qcls(q).c;if(c==='err')r.e++;else if(c==='due')r.d++;else if(c==='neu')r.n++});return r};
+const planTxt=r=>{const p=[];if(r.e)p.push(plural(r.e,'erreur à corriger','erreurs à corriger'));if(r.d)p.push(plural(r.d,'révision prévue','révisions prévues')+' aujourd’hui');if(!p.length)return r.n?'Des questions nouvelles, tirées au hasard dans les 5 thèmes.':'Tout est acquis et rien n’est à revoir aujourd’hui : une série d’entretien.';return 'D’abord '+p.join(', puis ')+(r.n?', puis du nouveau.':'.')};
+function recoMode(){if(!RECO.length)return '';const ok=RECO.filter(e=>isOk(e.a)&&isOk(e.b)).length,okT=TRACE.filter(e=>isOk(e.a)&&isOk(e.b)).length;
+  return `<div class="mode"><b>Reconnaître les animaux</b><span>Quel animal ou quelle empreinte, puis peut-on le chasser ? ${ok}/${RECO.length} animaux${TRACE.length?` et ${okT}/${TRACE.length} empreintes`:''} maîtrisés.</span>
+   <div class="btns"><button class="btn" data-run="reco">Animaux</button>${TRACE.length?'<button class="btn ghost" data-run="trace">Empreintes</button><button class="btn ghost" data-run="recoMix">Les deux</button>':''}</div><button class="lnk" data-run="recoAll">Tous les animaux (${RECO.length})</button></div>`}
 
 const fdate=d=>{const p=String(d).split('-').map(Number);if(p.length!==3||!p[0])return esc(d);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})};
 const logEntry=e=>`<p class="lmeta">${fdate(e.d)} · ${esc(e.titre)}</p><p>${esc(e.txt)}</p>${e.rev.length?`<p class="lrev-h">À revoir</p><ul class="lrev">${e.rev.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}`;
