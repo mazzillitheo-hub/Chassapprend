@@ -26,6 +26,9 @@ struct WebAppView: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
         config.websiteDataStore = WKWebsiteDataStore.default()
+        // Cris et chants : les sons se lancent dès qu’on touche ▶ (ou à l’affichage de la question).
+        config.mediaTypesRequiringUserActionForPlayback = []
+        config.allowsInlineMediaPlayback = true
         config.setURLSchemeHandler(context.coordinator.files, forURLScheme: LocalFiles.scheme)
         // Passerelles pour « Synchroniser » : copier, coller et partager le code de progression.
         for name in ["copy", "paste", "share"] {
@@ -170,6 +173,7 @@ final class LocalFiles: NSObject, WKURLSchemeHandler {
         case "png": return "image/png"
         case "jpg", "jpeg": return "image/jpeg"
         case "woff2": return "font/woff2"
+        case "mp3": return "audio/mpeg"
         case "txt": return "text/plain; charset=utf-8"
         default: return "application/octet-stream"
         }

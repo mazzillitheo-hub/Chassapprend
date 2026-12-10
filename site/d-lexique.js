@@ -126,7 +126,7 @@ window.LEXIQUE=[
 ['Gagnage','gagnages?','Lieu où le gibier vient se nourrir : prairie, culture, clairière.'],
 /* ---------- empreintes ---------- */
 ['Pinces et gardes','pinces|gardes|ergots?','Les pinces sont les deux grands doigts en forme de sabot sur lesquels marche un ongulé. Les gardes (ou ergots) sont les deux petits doigts placés plus haut, derrière : ceux du sanglier marquent presque toujours, ceux des cervidés rarement.'],
-['Pelote','pelotes?','Coussinet de peau nue sous la patte (sous chaque doigt et au milieu) qui marque dans l’empreinte des carnivores.'],
+['Pelote','pelotes?(?! de réjection)','Coussinet de peau nue sous la patte (sous chaque doigt et au milieu) qui marque dans l’empreinte des carnivores.'],
 ['Palmure','palmures?|(?<!bois )palmés?','Membrane de peau entre les doigts, qui aide à nager : loutre, ragondin, castor, canards.'],
 /* ---------- petit gibier, oiseaux, prédateurs ---------- */
 ['Gîte','gîte','Simple creux dans l’herbe ou la terre où le lièvre se repose le jour : il ne creuse pas de terrier.'],
@@ -176,5 +176,25 @@ window.LEXIQUE=[
 ['Venaison','venaison','La viande de gibier.'],
 ['Trichine','trichin\\w*','Ver parasite microscopique présent dans la viande de sanglier ; il donne à l’homme la trichinellose. Une analyse en laboratoire le détecte ; elle est obligatoire si la viande est donnée ou cédée.'],
 ['PPA','ppa','Peste porcine africaine : maladie virale mortelle pour les sangliers et les porcs, sans danger pour l’homme. Tout sanglier trouvé mort doit être signalé.','peste porcine'],
-['SAGIR','sagir','Réseau de surveillance des maladies de la faune sauvage (OFB et fédérations) : on lui signale tout animal sauvage trouvé mort ou malade.']
+['SAGIR','sagir','Réseau de surveillance des maladies de la faune sauvage (OFB et fédérations) : on lui signale tout animal sauvage trouvé mort ou malade.'],
+/* ---------- partie Nature ---------- */
+['Caduc','caduc','Se dit d’un arbre qui perd ses feuilles en hiver. Le contraire : persistant.'],
+['Marcescence','marcescen\\w*','Feuilles mortes qui restent accrochées tout l’hiver, chez les jeunes hêtres, charmes et chênes.'],
+['Samare','samares?','Fruit sec muni d’une aile, qui s’envole avec le vent : frêne, érable, orme.'],
+['Folioles','folioles?','Petites feuilles qui forment ensemble une feuille composée, comme chez le frêne ou le robinier.'],
+['Arbre pionnier','pionniers?','Arbre qui s’installe le premier sur un terrain nu ou une coupe : bouleau, saule, tremble.'],
+['Arille','arilles?','Enveloppe charnue, souvent colorée, autour d’une graine, comme la petite coupe rouge de l’if.'],
+['Ombellifère','ombellifères?','Plante dont les fleurs sont groupées en ombrelles (carotte, persil, ciguë, berce). Famille où l’on confond facilement comestibles et mortelles.'],
+['Volve','volves?','Sac qui entoure la base du pied de certains champignons, souvent caché dans la terre ; typique des amanites, dont les mortelles.'],
+['Mycologue','mycologu\\w*','Spécialiste des champignons. Les associations de mycologie et les pharmaciens vérifient les cueillettes.'],
+['Pelote de réjection','pelotes? de réjection','Boule de poils et d’os que les rapaces recrachent ; on y lit ce qu’ils ont mangé.'],
+['Écholocation','écholocation','Repérage par l’écho : la chauve-souris émet des ultrasons et écoute ce qui lui revient pour situer obstacles et proies.'],
+['Autotomie','autotomie','Abandon volontaire d’une partie du corps pour s’échapper : le lézard lâche sa queue, qui repousse plus courte.'],
+['Lisière','lisières?','Zone de transition entre la forêt et un milieu ouvert (champ, prairie), très riche en espèces.'],
+['Taillis','taillis','Bois d’arbres qui repoussent en plusieurs tiges depuis des souches coupées.'],
+['Futaie','futaies?','Forêt de grands arbres issus de graines, au tronc unique et droit.'],
+['Tourbière','tourbières?','Zone humide acide où les plantes mortes s’accumulent sans pourrir et forment la tourbe.'],
+['Espèce exotique envahissante','exotiques? envahissantes?','Espèce venue d’ailleurs par l’homme, qui prolifère au détriment des espèces locales : frelon asiatique, ragondin, renouée du Japon.'],
+['Mellifère','mellifères?','Se dit d’une plante dont les abeilles tirent du nectar pour faire du miel.'],
+['Maladie de Lyme','(?:maladie de )?lyme','Infection transmise par une piqûre de tique ; signe d’alerte : une plaque rouge qui s’étend autour de la piqûre. Elle se soigne avec des antibiotiques.']
 ];

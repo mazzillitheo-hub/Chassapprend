@@ -18,9 +18,10 @@ Elle fonctionne entièrement sans réseau, sur le web, sur Android et sur iPhone
 - **Des examens blancs** comme le vrai : 10 questions, dont une éliminatoire.
 - **La reconnaissance des animaux** sur 47 espèces, avec au moins 5 photos différentes par animal. L'appli en tire une au hasard à chaque série, pour apprendre à reconnaître l'animal et pas une photo. On y trouve aussi le sexe et l'âge (brocard, chevrette, faisane, marcassin…) et le statut de chaque espèce : chassable, protégée ou ESOD.
 - **Des schémas d'empreintes** à l'échelle pour 18 animaux.
-- **Un lexique** de 167 mots techniques (banc national d'épreuve, souille, boutis, ACCA…). Ils sont expliqués directement dans les corrigés.
+- **Un lexique** de 186 mots techniques (banc national d'épreuve, souille, boutis, ACCA, marcescence…). Ils sont expliqués directement dans les corrigés.
 - **Une progression** avec XP, jours de série, objectif du jour et questions maîtrisées. Elle est enregistrée sur l'appareil, et la remise à zéro demande une double confirmation.
 - **La synchronisation entre appareils** : bouton « Synchroniser » en bas de l'accueil. On copie un code sur un appareil (site, Android ou iPhone) et on le colle sur l'autre. Les deux progressions sont fusionnées sans rien perdre : pour chaque question, la réponse la plus récente compte.
+- **Une partie Nature**, en bas de l'accueil, hors programme de l'examen : 11 leçons et 252 questions sur les arbres, les plantes (toxiques, comestibles, protégées), les champignons, la petite faune et les milieux. Elle compte 80 espèces avec 3 photos chacune et 33 cris et chants à reconnaître à l'oreille. On peut faire des séries Nature seule, à l'oreille, en photos, ou mêlées aux questions du permis. Sa progression est comptée à part, sans toucher aux 419 questions de l'examen.
 - **Un geste rapide** : deux touches pour répondre, une troisième pour continuer, sans bouger le doigt.
 
 ## Installer
@@ -34,10 +35,12 @@ Elle fonctionne entièrement sans réseau, sur le web, sur Android et sur iPhone
 ## Organisation du dépôt
 
 ```
-site/        L'appli : index.html, questions (d-*.js), espèces et photos (d-especes*.js, img/)
+site/        L'appli : index.html, questions (d-*.js), espèces et photos (d-especes*.js, img/),
+             partie Nature (d-nature*.js, img/n_*, sons dans snd/)
 android/     Projet Android (apktool) : WebView qui charge site/ depuis les fichiers de l'appli
 ios/         Projet Xcode (SwiftUI + WKWebView), même principe
 photos/      Scripts de sélection et de téléchargement des photos (Wikimedia Commons)
+nature/      Mêmes scripts pour les photos et les sons de la partie Nature
 tests/       Tests Playwright sur écran de téléphone, sans réseau
 docs/        Captures d'écran de ce README
 ```
@@ -62,9 +65,11 @@ Les tests se lancent avec Node et Playwright, par exemple `node tests/multiphoto
 
 ## Photos et crédits
 
-Les 236 photos viennent de [Wikimedia Commons](https://commons.wikimedia.org), sous licences libres (CC BY, CC BY-SA, CC0 ou domaine public). Les schémas d'empreintes ont été dessinés pour l'appli.
+Les 476 photos (236 pour le permis, 240 pour la partie Nature) et les 33 sons viennent de [Wikimedia Commons](https://commons.wikimedia.org), sous licences libres (CC BY, CC BY-SA, CC0 ou domaine public). Beaucoup de sons y ont été déposés depuis la base xeno-canto ; ils ont été raccourcis et normalisés pour l'appli. Les schémas d'empreintes ont été dessinés pour l'appli.
 
-L'auteur, la licence et le lien de chaque photo sont dans l'appli, page « Crédits photos », et dans `site/d-especes.js` et `site/d-especes-plus.js`.
+L'auteur, la licence et le lien de chaque photo et de chaque son sont dans l'appli, page « Crédits photos et sons », et dans `site/d-especes.js`, `site/d-especes-plus.js`, `site/d-nature-photos.js` et `site/d-nature-sons.js`.
+
+Sur le site publié, les 33 sons sont regroupés dans un seul fichier (`nature/sons/snd_pack.py`), car une version d'artifact est limitée à 512 fichiers. Les applis Android et iPhone gardent un fichier par son.
 
 ## Avertissement
 

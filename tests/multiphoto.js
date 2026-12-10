@@ -11,7 +11,7 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
    return r.fulfill({status:200,contentType:types[path.extname(f)]||'application/octet-stream',body})});
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('http://app.test/');
  const t0=Date.now();await p.waitForFunction(()=>/\b(\d+)\/\1\b/.test(document.getElementById('pre')?.textContent||''),null,{timeout:120000}).catch(()=>{});
- const pre=await p.textContent('#pre');ok(/254\/254/.test(pre),'préchargement : '+pre+' en '+(Date.now()-t0)+' ms');
+ const pre=await p.textContent('#pre');ok(/\b(\d+)\/\1\b/.test(pre)&&+pre.match(/(\d+)\//)[1]>490,'préchargement : '+pre+' en '+(Date.now()-t0)+' ms');
  /* leçon photos : vignettes + échange */
  await p.click('[data-theme=faune]');await p.click('[data-lesson="faune.photos"]').catch(async()=>{});
  await p.waitForTimeout(300);

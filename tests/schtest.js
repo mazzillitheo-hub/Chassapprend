@@ -50,6 +50,6 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  await p.goto('http://app.test/');await p.waitForTimeout(500);await p.click('[data-view=lexique]');await p.waitForTimeout(200);
  const nlex=await p.$$eval('.lexall p',a=>a.length);ok(nlex>150,'page Lexique : '+nlex+' mots');await p.screenshot({path:SH+`/s7-page-lexique-${W}.png`});
  /* 5. crédits : uniquement les photos */
- await p.click('.lbar [data-home]');await p.click('[data-view=credits]');await p.waitForTimeout(200);const ncr=await p.$$eval('.crow',a=>a.length);ok(ncr===236,'crédits : '+ncr+' photos (sans les schémas)');
+ await p.click('.lbar [data-home]');await p.click('[data-view=credits]');await p.waitForTimeout(200);const ncr=await p.$$eval('.crow',a=>a.length);ok(ncr>=236+240,'crédits : '+ncr+' photos (sans les schémas)');
  ok(errs.length===0,'aucune erreur JS'+(errs.length?' : '+errs.join(' | '):''));
  await b.close();console.log(fails?fails+' échec(s)':'tout est bon');process.exit(fails?1:0)})();

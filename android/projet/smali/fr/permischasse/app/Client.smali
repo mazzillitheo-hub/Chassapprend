@@ -75,6 +75,13 @@
     const-string v0, "image/svg+xml"
     return-object v0
     :i
+    const-string v0, ".mp3"
+    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+    move-result v0
+    if-eqz v0, :j
+    const-string v0, "audio/mpeg"
+    return-object v0
+    :j
     const-string v0, "application/octet-stream"
     return-object v0
 .end method

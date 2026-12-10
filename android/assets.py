@@ -21,7 +21,7 @@ def rep(old,new,count=1):
 rep('<link rel="preconnect" href="https://fonts.googleapis.com">\n','')
 rep('<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">','<link rel="stylesheet" href="fonts/fonts.css">')
 rep("async function preload(){\n  if(PRE.busy)return;","async function preload(){\n  if(window.__APK){PRE.done=PRE.total;PRE.run=false;paintPre();return}\n  if(PRE.busy)return;")
-rep("`Images préchargées : ${PRE.done}/${PRE.total}, tout fonctionne sans réseau.`","(window.__APK?`Les ${PRE.total} photos et schémas sont dans l’application, tout fonctionne sans réseau.`:`Images préchargées : ${PRE.done}/${PRE.total}, tout fonctionne sans réseau.`)")
+rep("`Photos et sons préchargés : ${PRE.done}/${PRE.total}, tout fonctionne sans réseau.`","(window.__APK?`Les ${PRE.total} photos, schémas et sons sont dans l’application, tout fonctionne sans réseau.`:`Photos et sons préchargés : ${PRE.done}/${PRE.total}, tout fonctionne sans réseau.`)")
 rep("local:'Progression enregistrée dans ce navigateur.'","local:window.__APK?'Progression enregistrée sur ce téléphone.':'Progression enregistrée dans ce navigateur.'")
 rep("let S=merge(merge(blank(),LEG),norm(lsGet(LS)));","let S=merge(merge(merge(blank(),LEG),norm(window.__SEED||null)),norm(lsGet(LS)));")
 seed=json.load(open(B+'/seed.json'))

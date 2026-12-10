@@ -13,7 +13,7 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  ok(await p.evaluate(()=>document.fonts.check('800 30px "Barlow Condensed"')&&document.fonts.check('400 16px "Barlow"')),'polices Barlow chargées depuis l’appli');
  const fam=await p.evaluate(()=>[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family+' '+f.weight).join(', '));console.log('   polices chargées : '+fam);
  ok(outside.length===0,'aucune requête hors de l’appli ('+[...new Set(outside)].join(', ')+')');
- const pre=await p.textContent('#pre').catch(()=>'');ok(/Les 254 photos et schémas sont dans l’application/.test(pre),'pied de page photos : '+pre);
+ const pre=await p.textContent('#pre').catch(()=>'');ok(/Les (\d+) photos, schémas et sons sont dans l’application/.test(pre)&&+pre.match(/Les (\d+)/)[1]>490,'pied de page photos : '+pre);
  const sy=await p.textContent('#sync').catch(()=>'');ok(/sur ce téléphone/.test(sy),'pied de page sauvegarde : '+sy);
  const st=await p.evaluate(()=>{try{const s=JSON.parse(localStorage.getItem('chasse-v3'));return {p:Object.keys(s.p).length,log:s.log.length,streak:s.streak}}catch(e){return null}});
  ok(st&&st.p===416&&st.log===3,'progression reprise : '+JSON.stringify(st));

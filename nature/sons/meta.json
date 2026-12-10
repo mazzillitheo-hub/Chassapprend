@@ -1,0 +1,254 @@
+{
+"cerf": [
+"Cerf élaphe",
+"Cervus elaphus",
+"gibier",
+"Le brame : long beuglement rauque et puissant du cerf, de mi-septembre à mi-octobre, surtout à l’aube, au crépuscule et la nuit."
+],
+"chevreuil": [
+"Chevreuil",
+"Capreolus capreolus",
+"gibier",
+"Grognement rauque d’un brocard. Le chevreuil inquiet « aboie » aussi : un cri bref et rauque, répété, qu’on prend souvent pour un chien."
+],
+"sanglier": [
+"Sanglier",
+"Sus scrofa",
+"gibier",
+"Grognements sourds et couinements de la compagnie qui fouille le sol."
+],
+"faisan": [
+"Faisan de Colchide",
+"Phasianus colchicus",
+"gibier",
+"Le coq lance un « kok-kok » sonore et rauque, souvent suivi d’un bref battement d’ailes."
+],
+"perdrix": [
+"Perdrix grise",
+"Perdix perdix",
+"gibier",
+"Cri grinçant « kirr-ik » répété, surtout au crépuscule, dans les champs."
+],
+"caille": [
+"Caille des blés",
+"Coturnix coturnix",
+"gibier",
+"Trois notes vives répétées, « paye-tes-dettes », dans les blés et les prairies, de jour comme de nuit."
+],
+"colvert": [
+"Canard colvert",
+"Anas platyrhynchos",
+"gibier",
+"Le « coin-coin » des canards, c’est la cane : une série de cancans sonores qui descend."
+],
+"oie": [
+"Oie cendrée",
+"Anser anser",
+"gibier",
+"Cacardements sonores, nasillards, souvent en vol et en groupe."
+],
+"becasse": [
+"Bécasse des bois",
+"Scolopax rusticola",
+"gibier",
+"À la croule, au crépuscule du printemps, le mâle survole les bois en grognant sourdement puis en lançant un « tsiwik » aigu."
+],
+"ramier": [
+"Pigeon ramier",
+"Columba palumbus",
+"gibier",
+"Roucoulement en cinq notes, « hou-HOU-hou, hou-hou », répété."
+],
+"tourterelle": [
+"Tourterelle des bois",
+"Streptopelia turtur",
+"gibier",
+"Ronronnement doux et grave, « tourr-tourr », en été dans les haies."
+],
+"renard": [
+"Renard roux",
+"Vulpes vulpes",
+"pred",
+"Aboiements brefs et rauques, et cris perçants la nuit, surtout l’hiver pendant le rut."
+],
+"loup": [
+"Loup gris",
+"Canis lupus",
+"pred",
+"Hurlement long et modulé, souvent à plusieurs, la nuit."
+],
+"corneille": [
+"Corneille noire",
+"Corvus corone",
+"pred",
+"Croassement rauque « kraa », répété trois ou quatre fois."
+],
+"pie": [
+"Pie bavarde",
+"Pica pica",
+"pred",
+"Jacassement sec et rapide, comme une crécelle : « tchak-tchak-tchak »."
+],
+"geai": [
+"Geai des chênes",
+"Garrulus glandarius",
+"pred",
+"Cri éraillé et criard : la sentinelle de la forêt donne l’alerte quand on approche."
+],
+"grandcorbeau": [
+"Grand corbeau",
+"Corvus corax",
+"pred",
+"Croassement grave, sonore et roulé, « krok », bien plus profond que celui de la corneille."
+],
+"buse": [
+"Buse variable",
+"Buteo buteo",
+"pred",
+"Miaulement plaintif « hiiéé », lancé en vol au-dessus des bois."
+],
+"hulotte": [
+"Chouette hulotte",
+"Strix aluco",
+"nuit",
+"Le mâle : « hou… hou-hou-hou-hou » chevrotant ; la femelle répond par un « kiwitt » aigu."
+],
+"effraie": [
+"Effraie des clochers",
+"Tyto alba",
+"nuit",
+"Chuintement soufflé et rauque, comme un long râle, la nuit près des granges et des clochers."
+],
+"cheveche": [
+"Chevêche d’Athéna",
+"Athene noctua",
+"nuit",
+"Petite chouette des vergers et des vieux murs : son chant est un « gouhk » plaintif et montant, répété, souvent au crépuscule."
+],
+"moyenduc": [
+"Hibou moyen-duc",
+"Asio otus",
+"nuit",
+"Le mâle lance un « hou » grave et sourd, régulier, toutes les deux ou trois secondes, à la fin de l’hiver."
+],
+"petitduc": [
+"Petit-duc scops",
+"Otus scops",
+"nuit",
+"Une seule note flûtée « tiou », répétée régulièrement toute la nuit, en été dans le Sud."
+],
+"coucou": [
+"Coucou gris",
+"Cuculus canorus",
+"bois",
+"Le célèbre « cou-cou » du mâle, d’avril à juin."
+],
+"picvert": [
+"Pic vert",
+"Picus viridis",
+"bois",
+"Un rire sonore et descendant, « plu-plu-plu-plu »."
+],
+"picepeiche": [
+"Pic épeiche",
+"Dendrocopos major",
+"bois",
+"Le tambourinage : une rafale très rapide de coups de bec sur une branche, au printemps."
+],
+"merle": [
+"Merle noir",
+"Turdus merula",
+"bois",
+"Chant flûté, lent et mélodieux, du haut d’un toit ou d’un arbre, surtout au crépuscule."
+],
+"grive": [
+"Grive musicienne",
+"Turdus philomelos",
+"bois",
+"Phrases claires et variées, chacune répétée deux ou trois fois."
+],
+"rossignol": [
+"Rossignol philomèle",
+"Luscinia megarhynchos",
+"bois",
+"Chant puissant et très varié, aussi la nuit, en mai-juin, caché dans les buissons."
+],
+"alouette": [
+"Alouette des champs",
+"Alauda arvensis",
+"bois",
+"Chant interminable et pétillant, lancé en vol, très haut au-dessus des champs."
+],
+"rougegorge": [
+"Rouge-gorge",
+"Erithacus rubecula",
+"bois",
+"Chant fluide et perlé, un peu mélancolique, même en hiver."
+],
+"mesange": [
+"Mésange charbonnière",
+"Parus major",
+"bois",
+"Deux notes répétées, « ti-tu, ti-tu », comme une pompe à vélo."
+],
+"pinson": [
+"Pinson des arbres",
+"Fringilla coelebs",
+"bois",
+"Courte phrase qui dégringole en accélérant et se termine par une fioriture."
+],
+"loriot": [
+"Loriot d’Europe",
+"Oriolus oriolus",
+"bois",
+"Sifflement flûté « dudel-io », dans la cime des arbres, en été."
+],
+"grue": [
+"Grue cendrée",
+"Grus grus",
+"bois",
+"Trompettes sonores « krou-krou », lancées en vol par les grands V migrateurs."
+],
+"hirondelle": [
+"Hirondelle rustique",
+"Hirundo rustica",
+"bois",
+"Gazouillis rapide et volubile, entrecoupé d’un trille grinçant."
+],
+"rainette": [
+"Rainette verte",
+"Hyla arborea",
+"petit",
+"Chœur puissant et rapide « crè-crè-crè », la nuit au printemps près des mares."
+],
+"grenouille": [
+"Grenouille verte",
+"Pelophylax",
+"petit",
+"Coassements bruyants et rieurs des grenouilles vertes, en chœur en mai-juin."
+],
+"crapaud": [
+"Crapaud commun",
+"Bufo bufo",
+"petit",
+"Petits « quouac » doux et répétés, assez discrets, à la fin de l’hiver dans les mares."
+],
+"grillon": [
+"Grillon champêtre",
+"Gryllus campestris",
+"petit",
+"Stridulation « cri-cri » continue, au printemps, devant son terrier dans l’herbe."
+],
+"cigale": [
+"Cigale",
+"Cicadidae",
+"petit",
+"Stridulation intense et continue en plein été, dans le Sud."
+],
+"herisson": [
+"Hérisson d’Europe",
+"Erinaceus europaeus",
+"petit",
+"Souffles, reniflements et halètements bruyants, la nuit au jardin ou quand on le dérange."
+]
+}

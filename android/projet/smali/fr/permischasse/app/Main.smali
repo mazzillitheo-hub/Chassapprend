@@ -31,6 +31,7 @@
     invoke-virtual {v1, v2}, Landroid/webkit/WebSettings;->setAllowContentAccess(Z)V
     invoke-virtual {v1, v2}, Landroid/webkit/WebSettings;->setSupportZoom(Z)V
     invoke-virtual {v1, v2}, Landroid/webkit/WebSettings;->setSupportMultipleWindows(Z)V
+    invoke-virtual {v1, v2}, Landroid/webkit/WebSettings;->setMediaPlaybackRequiresUserGesture(Z)V
 
     new-instance v2, Lfr/permischasse/app/Client;
     invoke-direct {v2, p0}, Lfr/permischasse/app/Client;-><init>(Lfr/permischasse/app/Main;)V

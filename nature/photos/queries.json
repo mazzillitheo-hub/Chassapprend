@@ -1,0 +1,402 @@
+{
+"n_chene": [
+"Quercus robur leaves acorns",
+"Quercus robur leaf incategory:Quality_images",
+"Quercus robur tree"
+],
+"n_hetre": [
+"Fagus sylvatica leaves",
+"Fagus sylvatica incategory:Quality_images",
+"Fagus sylvatica beechnuts"
+],
+"n_charme": [
+"Carpinus betulus leaves",
+"Carpinus betulus fruits",
+"Carpinus betulus bark"
+],
+"n_chataignier": [
+"Castanea sativa leaves",
+"Castanea sativa fruit bur",
+"Castanea sativa incategory:Quality_images"
+],
+"n_frene": [
+"Fraxinus excelsior leaves",
+"Fraxinus excelsior black buds",
+"Fraxinus excelsior samaras"
+],
+"n_bouleau": [
+"Betula pendula bark",
+"Betula pendula leaves",
+"Betula pendula incategory:Quality_images"
+],
+"n_erable": [
+"Acer pseudoplatanus leaves",
+"Acer pseudoplatanus samaras",
+"Acer pseudoplatanus incategory:Quality_images"
+],
+"n_tilleul": [
+"Tilia cordata leaves",
+"Tilia cordata flowers bracts",
+"Tilia platyphyllos leaves"
+],
+"n_aulne": [
+"Alnus glutinosa leaves",
+"Alnus glutinosa cones catkins",
+"Alnus glutinosa incategory:Quality_images"
+],
+"n_robinier": [
+"Robinia pseudoacacia leaves",
+"Robinia pseudoacacia flowers",
+"Robinia pseudoacacia thorns"
+],
+"n_pin": [
+"Pinus sylvestris bark",
+"Pinus sylvestris needles cone",
+"Pinus sylvestris incategory:Quality_images"
+],
+"n_epicea": [
+"Picea abies cones",
+"Picea abies branch needles",
+"Picea abies incategory:Quality_images"
+],
+"n_sapin": [
+"Abies alba needles",
+"Abies alba cones upright",
+"Abies alba incategory:Quality_images"
+],
+"n_meleze": [
+"Larix decidua autumn",
+"Larix decidua needles cones",
+"Larix decidua incategory:Quality_images"
+],
+"n_if": [
+"Taxus baccata arils",
+"Taxus baccata branch",
+"Taxus baccata incategory:Quality_images"
+],
+"n_houx": [
+"Ilex aquifolium berries",
+"Ilex aquifolium leaves",
+"Ilex aquifolium incategory:Quality_images"
+],
+"n_aubepine": [
+"Crataegus monogyna flowers",
+"Crataegus monogyna berries haws",
+"Crataegus monogyna leaves"
+],
+"n_sureau": [
+"Sambucus nigra flowers",
+"Sambucus nigra berries",
+"Sambucus nigra incategory:Quality_images"
+],
+"n_noisetier": [
+"Corylus avellana catkins",
+"Corylus avellana nuts hazelnuts",
+"Corylus avellana leaves"
+],
+"n_prunellier": [
+"Prunus spinosa flowers",
+"Prunus spinosa sloes fruits",
+"Prunus spinosa thorns"
+],
+"n_coquelicot": [
+"Papaver rhoeas",
+"Papaver rhoeas incategory:Quality_images",
+"Papaver rhoeas field"
+],
+"n_bleuet": [
+"Centaurea cyanus",
+"Centaurea cyanus incategory:Quality_images",
+"Centaurea cyanus field"
+],
+"n_jacinthe": [
+"Hyacinthoides non-scripta",
+"Hyacinthoides non-scripta woodland",
+"Hyacinthoides non-scripta incategory:Quality_images"
+],
+"n_anemone": [
+"Anemone nemorosa",
+"Anemone nemorosa incategory:Quality_images",
+"Anemone nemorosa forest"
+],
+"n_primevere": [
+"Primula veris",
+"Primula veris incategory:Quality_images",
+"Primula vulgaris"
+],
+"n_ortie": [
+"Urtica dioica",
+"Urtica dioica leaves",
+"Urtica dioica incategory:Quality_images"
+],
+"n_fougere": [
+"Pteridium aquilinum",
+"Pteridium aquilinum frond",
+"Pteridium aquilinum incategory:Quality_images"
+],
+"n_bruyere": [
+"Calluna vulgaris",
+"Calluna vulgaris incategory:Quality_images",
+"Calluna vulgaris heathland"
+],
+"n_ajonc": [
+"Ulex europaeus",
+"Ulex europaeus flowers",
+"Ulex europaeus incategory:Quality_images"
+],
+"n_pissenlit": [
+"Taraxacum officinale flower",
+"Taraxacum officinale seed head",
+"Taraxacum officinale leaves"
+],
+"n_aildesours": [
+"Allium ursinum",
+"Allium ursinum leaves",
+"Allium ursinum incategory:Quality_images"
+],
+"n_muguet": [
+"Convallaria majalis",
+"Convallaria majalis incategory:Quality_images",
+"Convallaria majalis berries"
+],
+"n_colchique": [
+"Colchicum autumnale",
+"Colchicum autumnale incategory:Quality_images",
+"Colchicum autumnale meadow"
+],
+"n_arum": [
+"Arum maculatum",
+"Arum maculatum berries",
+"Arum maculatum leaves"
+],
+"n_belladone": [
+"Atropa belladonna",
+"Atropa belladonna berries",
+"Atropa belladonna flower"
+],
+"n_cigue": [
+"Conium maculatum",
+"Conium maculatum stem spots",
+"Conium maculatum flowers"
+],
+"n_berce": [
+"Heracleum mantegazzianum",
+"Heracleum mantegazzianum incategory:Quality_images",
+"Heracleum mantegazzianum stem"
+],
+"n_digitale": [
+"Digitalis purpurea",
+"Digitalis purpurea incategory:Quality_images",
+"Digitalis purpurea flowers"
+],
+"n_cepe": [
+"Boletus edulis",
+"Boletus edulis incategory:Quality_images",
+"Boletus edulis forest"
+],
+"n_girolle": [
+"Cantharellus cibarius",
+"Cantharellus cibarius incategory:Quality_images",
+"Cantharellus cibarius gills"
+],
+"n_morille": [
+"Morchella esculenta",
+"Morchella incategory:Quality_images",
+"Morchella esculenta forest"
+],
+"n_trompette": [
+"Craterellus cornucopioides",
+"Craterellus cornucopioides incategory:Quality_images",
+"Craterellus cornucopioides forest"
+],
+"n_coulemelle": [
+"Macrolepiota procera",
+"Macrolepiota procera incategory:Quality_images",
+"Macrolepiota procera ring"
+],
+"n_piedmouton": [
+"Hydnum repandum",
+"Hydnum repandum spines",
+"Hydnum repandum incategory:Quality_images"
+],
+"n_phalloide": [
+"Amanita phalloides",
+"Amanita phalloides incategory:Quality_images",
+"Amanita phalloides volva"
+],
+"n_tuemouche": [
+"Amanita muscaria",
+"Amanita muscaria incategory:Quality_images",
+"Amanita muscaria forest"
+],
+"n_panthere": [
+"Amanita pantherina",
+"Amanita pantherina incategory:Quality_images",
+"Amanita pantherina forest"
+],
+"n_olivier": [
+"Omphalotus olearius",
+"Omphalotus olearius incategory:Quality_images",
+"Omphalotus olearius gills"
+],
+"n_rougegorge": [
+"Erithacus rubecula incategory:Quality_images",
+"Erithacus rubecula",
+"Erithacus rubecula branch"
+],
+"n_mesange": [
+"Parus major incategory:Quality_images",
+"Parus major",
+"Parus major branch"
+],
+"n_merle": [
+"Turdus merula male incategory:Quality_images",
+"Turdus merula female",
+"Turdus merula"
+],
+"n_picepeiche": [
+"Dendrocopos major incategory:Quality_images",
+"Dendrocopos major",
+"Dendrocopos major tree"
+],
+"n_picvert": [
+"Picus viridis incategory:Quality_images",
+"Picus viridis",
+"Picus viridis ground"
+],
+"n_hulotte": [
+"Strix aluco incategory:Quality_images",
+"Strix aluco",
+"Strix aluco tree"
+],
+"n_effraie": [
+"Tyto alba incategory:Quality_images",
+"Tyto alba flight",
+"Tyto alba"
+],
+"n_crecerelle": [
+"Falco tinnunculus incategory:Quality_images",
+"Falco tinnunculus hovering",
+"Falco tinnunculus male"
+],
+"n_martinpecheur": [
+"Alcedo atthis incategory:Quality_images",
+"Alcedo atthis",
+"Alcedo atthis branch"
+],
+"n_grue": [
+"Grus grus incategory:Quality_images",
+"Grus grus flight",
+"Grus grus flock"
+],
+"n_vipere": [
+"Vipera aspis",
+"Vipera aspis incategory:Quality_images",
+"Vipera berus"
+],
+"n_couleuvre": [
+"Natrix helvetica",
+"Natrix natrix incategory:Quality_images",
+"Natrix helvetica collar"
+],
+"n_orvet": [
+"Anguis fragilis",
+"Anguis fragilis incategory:Quality_images",
+"Anguis fragilis grass"
+],
+"n_lezardmurailles": [
+"Podarcis muralis",
+"Podarcis muralis incategory:Quality_images",
+"Podarcis muralis wall"
+],
+"n_lezardvert": [
+"Lacerta bilineata",
+"Lacerta bilineata male",
+"Lacerta bilineata incategory:Quality_images"
+],
+"n_salamandre": [
+"Salamandra salamandra",
+"Salamandra salamandra incategory:Quality_images",
+"Salamandra salamandra terrestris"
+],
+"n_crapaud": [
+"Bufo bufo",
+"Bufo bufo incategory:Quality_images",
+"Bufo spinosus"
+],
+"n_grenouille": [
+"Rana temporaria",
+"Rana temporaria incategory:Quality_images",
+"Rana temporaria grass"
+],
+"n_frelonasiatique": [
+"Vespa velutina",
+"Vespa velutina nigrithorax",
+"Vespa velutina incategory:Quality_images"
+],
+"n_frelon": [
+"Vespa crabro",
+"Vespa crabro incategory:Quality_images",
+"Vespa crabro worker"
+],
+"n_abeille": [
+"Apis mellifera flower",
+"Apis mellifera incategory:Quality_images",
+"Apis mellifera worker"
+],
+"n_bourdon": [
+"Bombus terrestris",
+"Bombus terrestris incategory:Quality_images",
+"Bombus terrestris flower"
+],
+"n_tique": [
+"Ixodes ricinus",
+"Ixodes ricinus female",
+"Ixodes ricinus incategory:Quality_images"
+],
+"n_processionnaire": [
+"Thaumetopoea pityocampa caterpillars procession",
+"Thaumetopoea pityocampa nest pine",
+"Thaumetopoea pityocampa"
+],
+"n_lucane": [
+"Lucanus cervus male",
+"Lucanus cervus incategory:Quality_images",
+"Lucanus cervus"
+],
+"n_coccinelle": [
+"Coccinella septempunctata",
+"Coccinella septempunctata incategory:Quality_images",
+"Coccinella septempunctata leaf"
+],
+"n_pipistrelle": [
+"Pipistrellus pipistrellus",
+"Pipistrellus incategory:Quality_images",
+"Pipistrellus pipistrellus flight"
+],
+"n_taupe": [
+"Talpa europaea",
+"Talpa europaea incategory:Quality_images",
+"Talpa europaea molehill"
+],
+"n_lerot": [
+"Eliomys quercinus",
+"Eliomys quercinus incategory:Quality_images",
+"Eliomys quercinus garden dormouse"
+],
+"n_hermine": [
+"Mustela erminea winter",
+"Mustela erminea summer",
+"Mustela erminea incategory:Quality_images"
+],
+"n_castor": [
+"Castor fiber",
+"Castor fiber incategory:Quality_images",
+"Castor fiber swimming"
+],
+"n_marmotte": [
+"Marmota marmota",
+"Marmota marmota incategory:Quality_images",
+"Marmota marmota Alps"
+]
+}
