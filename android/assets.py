@@ -33,13 +33,16 @@ window.__SEED=%s;
   function toast(m){try{var el=document.getElementById('apk-toast');if(!el){el=document.createElement('div');el.id='apk-toast';
     el.style.cssText='position:fixed;left:50%%;bottom:calc(112px + env(safe-area-inset-bottom,0px));transform:translateX(-50%%);z-index:9999;max-width:86vw;padding:10px 16px;border-radius:12px;background:#143826;color:#fff;font:600 15px/1.3 Barlow,system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);text-align:center;pointer-events:none;transition:opacity .2s';
     document.body.appendChild(el)}el.textContent=m;el.style.opacity='1';clearTimeout(tt);tt=setTimeout(function(){el.style.opacity='0'},2300)}catch(e){}}
-  /* bouton retour d'Android : ferme d'abord le panneau « mots à connaître » ; pendant une série, deux appuis pour la quitter ; ailleurs, retour à l'accueil ; à l'accueil, l'appli se ferme */
+  /* bouton retour d'Android : ferme d'abord le panneau « mots à connaître » ; pendant une série, deux appuis pour la quitter ;
+     sur une page secondaire (leçon, crédits…), sa flèche ← ; sur un onglet, retour à l'Accueil ; à l'accueil, l'appli se ferme */
   window.__back=function(){try{
     var sh=document.querySelector('.lexsheet');if(sh){sh.click();return true}
     var q=document.querySelector('.lbar [data-quit]');
     if(q){var n=Date.now();if(n-last<2500){last=0;q.click();return true}last=n;toast('Appuie encore sur retour pour quitter la série');return true}
-    var b=document.querySelector('.lbar [data-home]')||document.querySelector('[data-quit]')||document.querySelector('[data-home]');
-    if(b){b.click();return true}
+    var x=document.querySelector('.lbar .x');if(x){x.click();return true}
+    var on=document.querySelector('.tabbar [data-tab].on');
+    if(on&&on.getAttribute('data-tab')!=='home'){var h=document.querySelector('.tabbar [data-tab=home]');if(h){h.click();return true}}
+    var r=document.querySelector('[data-quit]')||document.querySelector('[data-home]');if(r){r.click();return true}
   }catch(e){}return false};
 })();
 </script>

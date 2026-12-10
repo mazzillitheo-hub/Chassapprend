@@ -17,14 +17,14 @@ const stB={v:3,rz:0,xb:0,streak:1,last:'2026-12-07',day:{d:'2026-12-07',n:2},p:{
    const p=await ctx.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));await p.goto('https://'+host+'/');await p.waitForTimeout(300);return p}
  const st=p=>p.evaluate(()=>JSON.parse(localStorage.getItem('chasse-v3')));
  const A=await dev('a.test',stA),B=await dev('b.test',stB);
- ok(!!(await A.$('[data-view=sync]')),'lien « Synchroniser » en bas de l’accueil : '+await A.textContent('[data-view=sync]'));
+ await A.click('[data-tab=more]');ok(!!(await A.$('[data-view=sync]')),'« Synchroniser » dans l’onglet Plus : '+await A.textContent('[data-view=sync]'));
  await A.click('[data-view=sync]');await A.waitForFunction(()=>/^CHASSE3Z\./.test(document.getElementById('sycode').value));
  await A.click('[data-sy=copy]');await A.waitForTimeout(200);
  const codeA=await A.evaluate(()=>navigator.clipboard.readText());ok(/^CHASSE3Z\.[A-Za-z0-9_-]+$/.test(codeA),'code copié dans le presse-papiers ('+codeA.length+' caractères)');
  ok(/Code copié/.test(await A.textContent('#symsg')),'message « Code copié »');
  await A.screenshot({path:SH+'/sync-1.png'});
  /* B : colle le code de A, avec des espaces et retours à la ligne comme après un copier-coller */
- await B.click('[data-view=sync]');await B.fill('#syin','  '+codeA.slice(0,40)+'\n'+codeA.slice(40)+'  ');await B.click('[data-sy=merge]');await B.waitForTimeout(300);
+ await B.click('[data-tab=more]');await B.click('[data-view=sync]');await B.fill('#syin','  '+codeA.slice(0,40)+'\n'+codeA.slice(40)+'  ');await B.click('[data-sy=merge]');await B.waitForTimeout(300);
  const sb=await st(B);
  ok(sb.p['secu-tir-01'].b===3&&sb.p['lois-temps-01'].t===T0+9&&!!sb.p['faune-grand-01']&&sb.read['secu.manip']===T0,'fusion sur B : la réponse la plus récente gagne pour chaque question, rien n’est perdu');
  ok(sb.streak===2&&sb.last==='2026-12-08','série de jours : la plus récente est gardée');
@@ -42,7 +42,7 @@ const stB={v:3,rz:0,xb:0,streak:1,last:'2026-12-07',day:{d:'2026-12-07',n:2},p:{
  ok(canon(await st(A))===canon(await st(B)),'les codes refusés n’ont rien changé');
  /* code venant d'un appareil remis à zéro : confirmation demandée */
  const rzT=T0+100;await B.evaluate(rz=>{const s=JSON.parse(localStorage.getItem('chasse-v3'));s.rz=rz;s.p={'armes-types-01':{b:1,n:1,k:1,l:1,t:rz+5,d:'2026-12-09'}};localStorage.setItem('chasse-v3',JSON.stringify(s))},rzT);
- await B.reload();await B.waitForTimeout(300);await B.click('[data-view=sync]');await B.waitForFunction(()=>document.getElementById('sycode').value.length>20);const codeRz=await B.$eval('#sycode',e=>e.value);
+ await B.reload();await B.waitForTimeout(300);await B.click('[data-tab=more]');await B.click('[data-view=sync]');await B.waitForFunction(()=>document.getElementById('sycode').value.length>20);const codeRz=await B.$eval('#sycode',e=>e.value);
  await A.fill('#syin',codeRz);await A.click('[data-sy=merge]');await A.waitForTimeout(200);
  ok(/remise à zéro/.test(await A.textContent('#symsg'))&&await A.isVisible('#syforce')&&Object.keys((await st(A)).p).length===3,'code d’un appareil remis à zéro : avertissement, rien n’est encore effacé');
  await A.screenshot({path:SH+'/sync-3.png',fullPage:true});

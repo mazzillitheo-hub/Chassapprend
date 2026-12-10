@@ -3,6 +3,7 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
 const WWW=process.env.WWW||'/home/claude/apkbuild/src/site',SH='/home/claude/apkbuild/shots';
 const live=fs.readFileSync('/root/.claude/projects/-home-claude/147d1132-5572-558d-a433-54683563667f/tool-results/artifact-670aaaf8-1796659915-bee3.html','utf8');const head=live.slice(0,live.indexOf('<body>')+6);
 const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.png':'image/png','.mp3':'audio/mpeg'};
+const T_=async(p,t)=>{const b=await p.$('[data-tab='+t+']');if(b){await b.click();await p.waitForTimeout(150)}};
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});let fails=0;const ok=(c,m)=>{console.log((c?'OK  ':'ÉCHEC ')+m);if(!c)fails++};
  for(const cs of ['light','dark']){
  const ctx=await b.newContext({viewport:{width:412,height:841},isMobile:true,hasTouch:true,colorScheme:cs});
@@ -14,7 +15,7 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  const bg=await p.evaluate(()=>getComputedStyle(document.body).backgroundColor);
  ok(cs==='dark'?bg==='rgb(12, 22, 17)':bg==='rgb(255, 255, 255)','fond '+cs+' : '+bg);
  // cri raté
- await p.click('.nat [data-run=natSnd]');await p.waitForTimeout(300);
+ await T_(p,'train');await p.click('.natm [data-run=natSnd]');await p.waitForTimeout(300);
  let bad=false;for(let t=0;t<10&&!bad;t++){const i=t%4===0?1:2;await p.locator('.opt').nth(i).click();await p.click('[data-next]');await p.waitForTimeout(250);
    bad=await p.isVisible('.fb.bad');if(!bad&&await p.isVisible('.fb')){await p.click('[data-next]');await p.waitForTimeout(250)}}
  ok(bad,'une réponse fausse sur un cri');
@@ -28,7 +29,7 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  if(await p.isVisible('[data-quit]'))await p.click('[data-quit]');await p.waitForTimeout(300);
  await p.goto('https://n.test/');await p.waitForTimeout(600);
  // photo Nature ratée
- await p.click('.nat [data-run=natPh]');await p.waitForTimeout(400);
+ await T_(p,'train');await p.click('.natm [data-run=natPh]');await p.waitForTimeout(400);
  let duo=false;for(let t=0;t<10&&!duo;t++){if(!(await p.locator('.opt').count()))break;await p.locator('.opt').nth(1).click();await p.click('[data-next]');await p.waitForTimeout(300);
    duo=await p.isVisible('.duo');if(!duo&&await p.isVisible('.vhead')){await p.click('[data-next]');await p.waitForTimeout(300)}}
  ok(duo,'photo ratée : la photo de l’animal choisi à côté de la bonne');

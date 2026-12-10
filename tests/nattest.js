@@ -2,17 +2,18 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
 const WWW='/home/claude/apkbuild/src/site',SH='/home/claude/apkbuild/shots';
 const live=fs.readFileSync('/root/.claude/projects/-home-claude/147d1132-5572-558d-a433-54683563667f/tool-results/artifact-670aaaf8-1796659915-bee3.html','utf8');const head=live.slice(0,live.indexOf('<body>')+6);
 const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.png':'image/png','.mp3':'audio/mpeg'};
+const T_=async(p,t)=>{const b=await p.$('[data-tab='+t+']');if(b){await b.click();await p.waitForTimeout(150)}};
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});let fails=0;const ok=(c,m)=>{console.log((c?'OK  ':'ÉCHEC ')+m);if(!c)fails++};
  const ctx=await b.newContext({viewport:{width:412,height:841},isMobile:true,hasTouch:true});
  await ctx.route('**/*',r=>{const u=new URL(r.request().url());if(u.host!=='n.test')return r.abort();
    const f=path.join(WWW,decodeURIComponent(u.pathname==='/'?'index.html':u.pathname));if(!fs.existsSync(f))return r.fulfill({status:404,body:''});
-   let body=fs.readFileSync(f);if(f.endsWith('index.html'))body=head+body+'</body></html>';
+   let body=fs.readFileSync(f);if(f.endsWith('index.html'))body=head+String(body).replace('/* ---------- vues ---------- */','window.__L=()=>L;/* ---------- vues ---------- */')+'</body></html>';
    return r.fulfill({status:200,contentType:types[path.extname(f)]||'application/octet-stream',body})});
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('https://n.test/');await p.waitForTimeout(500);
- const txt=await p.textContent('.nat').catch(()=>'');ok(/Nature/.test(txt),'bloc Nature en bas de l’accueil : '+txt.slice(0,160).replace(/\s+/g,' '));
- ok(/419\/419|\/419/.test(await p.textContent('.stats')),'stats permis inchangées : '+(await p.textContent('.stats')).replace(/\s+/g,' '));
- await p.$eval('.nat',e=>e.scrollIntoView());await p.screenshot({path:SH+'/nat-home.png'});
- await p.click('.nat [data-run=nat10]');await p.waitForTimeout(200);
+ await T_(p,'train');const txt=await p.textContent('.natm').catch(()=>'');ok(/Nature/.test(txt),'bloc Nature dans S’entraîner : '+txt.slice(0,160).replace(/\s+/g,' '));
+ await T_(p,'more');const kp=await p.textContent('.kpis');ok(/\/419/.test(kp)&&/\/252/.test(kp),'chiffres permis et Nature séparés : '+kp.replace(/\s+/g,' '));
+ await T_(p,'train');await p.$eval('.natm',e=>e.scrollIntoView());await p.screenshot({path:SH+'/nat-home.png'});
+ await T_(p,'train');await p.click('.natm [data-run=nat10]');await p.waitForTimeout(200);
  ok(await p.isVisible('.qcard'),'série Nature lancée : '+(await p.textContent('.qmeta')).replace(/\s+/g,' '));
  for(let i=0;i<10;i++){if(await p.$('.result'))break;await p.click('.opt >> nth=0');await p.click('[data-next]');await p.waitForTimeout(60);if(await p.$('[data-next]'))await p.click('[data-next]').catch(()=>{});await p.waitForTimeout(60)}
  ok(!!await p.$('.result'),'bilan affiché : '+(await p.textContent('.result h2').catch(()=>'')));
@@ -20,14 +21,14 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  ok(ids.length>0&&ids.every(id=>id.startsWith('nat-')),'réponses enregistrées sous les identifiants nat- : '+ids.length);
  await p.screenshot({path:SH+'/nat-result.png',fullPage:true});
  await p.click('[data-quit]');await p.waitForTimeout(200);
- ok(/419/.test(await p.textContent('.stats'))&&!(await p.textContent('.stats')).includes('/0'),'permis : toujours sur 419 questions');
- await p.click('.nat [data-run=natMix]');await p.waitForTimeout(200);
- const mixIds=await p.evaluate(()=>0);
- let nat=0,per=0;for(let i=0;i<10;i++){if(await p.$('.result'))break;const m=await p.textContent('.qmeta');if(/Nature et permis/.test(m))0;await p.click('.opt >> nth=0');await p.click('[data-next]');await p.waitForTimeout(40);if(await p.$('[data-next]'))await p.click('[data-next]').catch(()=>{});await p.waitForTimeout(40)}
+ await T_(p,'more');const kp2=await p.textContent('.kpis');ok(/\/419/.test(kp2)&&!kp2.includes('/0'),'permis : toujours sur 419 questions');
+ await T_(p,'train');await p.click('.natm [data-run=natMix]');await p.waitForTimeout(200);
+ let mixS=null;
+ let nat=0,per=0;for(let i=0;i<10;i++){if(await p.$('.result'))break;if(i===0&&!mixS)mixS=await p.evaluate(()=>window.__L()&&window.__L().ids);await p.click('.opt >> nth=0');await p.click('[data-next]');await p.waitForTimeout(40);if(await p.$('[data-next]'))await p.click('[data-next]').catch(()=>{});await p.waitForTimeout(40)}
  const st2=await p.evaluate(()=>JSON.parse(localStorage.getItem('chasse-v3')));const n2=Object.keys(st2.p);nat=n2.filter(x=>x.startsWith('nat-')).length;per=n2.length-nat;
- ok(per>0&&nat>ids.length-1,'mélange : questions du permis ('+per+') et de la nature ('+nat+')');
+ const mN=mixS?mixS.filter(x=>x.startsWith('nat-')).length:-1;ok(mixS&&mixS.length===10&&mN===5,'mélange : 5 questions Nature et 5 du permis dans la série ('+(mixS?mN+'/'+mixS.length:'?')+')');
  await p.goto('https://n.test/');await p.waitForTimeout(300);
- await p.click('.natsubs button >> nth=4');await p.waitForTimeout(200);ok(/Les champignons/.test(await p.textContent('h2')),'leçon Nature ouverte depuis l’accueil');
+ await T_(p,'lessons');await p.evaluate(()=>document.querySelector('[data-lesson="nature.champignons"]').click());await p.waitForTimeout(200);ok(/Les champignons/.test(await p.textContent('h2')),'leçon Nature ouverte depuis l’accueil');
  await p.screenshot({path:SH+'/nat-lecon.png',fullPage:true});
- await p.click('.lbar .x');await p.waitForTimeout(150);ok(/Hors examen/.test(await p.textContent('.crumb')),'page du thème Nature : '+await p.textContent('.crumb'));
+ await p.click('.lbar .x');await p.waitForTimeout(150);ok(await p.$eval('[data-tab=lessons]',e=>e.classList.contains('on'))&&!!(await p.$('details.natacc[open] [data-lesson="nature.champignons"]')),'← : onglet Leçons, groupe de la leçon ouvert');
  ok(errs.length===0,'aucune erreur JS '+errs.join(' | '));await b.close();console.log(fails?fails+' échec(s)':'tout est bon')})();
