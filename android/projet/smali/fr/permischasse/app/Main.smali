@@ -38,6 +38,12 @@
     invoke-direct {v2, p0}, Lfr/permischasse/app/Client;-><init>(Lfr/permischasse/app/Main;)V
     invoke-virtual {v0, v2}, Landroid/webkit/WebView;->setWebViewClient(Landroid/webkit/WebViewClient;)V
 
+    # vibrations de la page (window.HapticAndroid.hap)
+    new-instance v2, Lfr/permischasse/app/Hap;
+    invoke-direct {v2, p0}, Lfr/permischasse/app/Hap;-><init>(Landroid/content/Context;)V
+    const-string v3, "HapticAndroid"
+    invoke-virtual {v0, v2, v3}, Landroid/webkit/WebView;->addJavascriptInterface(Ljava/lang/Object;Ljava/lang/String;)V
+
     invoke-virtual {p0, v0}, Lfr/permischasse/app/Main;->setContentView(Landroid/view/View;)V
 
     const-string v3, "https://appassets.androidplatform.net/index.html"

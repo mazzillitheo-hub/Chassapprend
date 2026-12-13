@@ -92,9 +92,7 @@ struct WebAppView: UIViewRepresentable {
                 sheet.popoverPresentationController?.sourceRect = CGRect(x: webView.bounds.midX, y: webView.bounds.maxY - 80, width: 1, height: 1)
                 top.present(sheet, animated: true)
             case "haptic":
-                // Petite vibration : réussite pour une bonne réponse, erreur pour une mauvaise.
-                let feedback = UINotificationFeedbackGenerator()
-                feedback.notificationOccurred((message.body as? String) == "ok" ? .success : .error)
+                Haptics.play((message.body as? String) ?? "")
             default:
                 break
             }
@@ -190,6 +188,47 @@ final class LocalFiles: NSObject, WKURLSchemeHandler {
         case "mp3": return "audio/mpeg"
         case "txt": return "text/plain; charset=utf-8"
         default: return "application/octet-stream"
+        }
+    }
+}
+
+/// Retour haptique de l'appli : un vocabulaire court, envoyé par la page (sélection, action, bonne ou mauvaise réponse,
+/// combo, gain, coffre, fin de série, passage de rang, alerte). Les motifs en plusieurs temps sont joués en séquence.
+@MainActor
+enum Haptics {
+    private static let selection = UISelectionFeedbackGenerator()
+    private static let notification = UINotificationFeedbackGenerator()
+    private static func impact(_ style: UIImpactFeedbackGenerator.FeedbackStyle, _ intensity: CGFloat = 1) {
+        let g = UIImpactFeedbackGenerator(style: style)
+        g.impactOccurred(intensity: intensity)
+    }
+    private static func later(_ delay: Double, _ action: @escaping @MainActor () -> Void) {
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: UInt64(delay * 1_000_000_000))
+            action()
+        }
+    }
+    static func play(_ kind: String) {
+        switch kind {
+        case "sel": selection.selectionChanged()
+        case "tap": impact(.light, 0.8)
+        case "ok": notification.notificationOccurred(.success)
+        case "ko": notification.notificationOccurred(.error)
+        case "warn": notification.notificationOccurred(.warning)
+        case "combo":
+            impact(.rigid, 0.6); later(0.08) { Haptics.impact(.rigid, 0.8) }; later(0.16) { Haptics.impact(.rigid, 1) }
+        case "gain":
+            impact(.medium, 0.7); later(0.09) { Haptics.impact(.rigid, 1) }
+        case "shake":
+            for (i, t) in [0.0, 0.13, 0.26, 0.39, 0.52].enumerated() { later(t) { Haptics.impact(.light, 0.5 + 0.1 * CGFloat(i)) } }
+        case "open":
+            impact(.heavy, 1); later(0.12) { Haptics.notification.notificationOccurred(.success) }
+        case "win":
+            notification.notificationOccurred(.success); later(0.22) { Haptics.impact(.medium, 1) }
+        case "level":
+            impact(.heavy, 0.7); later(0.14) { Haptics.impact(.heavy, 0.85) }; later(0.28) { Haptics.impact(.heavy, 1) }
+            later(0.5) { Haptics.notification.notificationOccurred(.success) }
+        default: impact(.light, 0.6)
         }
     }
 }
