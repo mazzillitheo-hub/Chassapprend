@@ -16,7 +16,7 @@ Elle fonctionne entièrement sans réseau, sur le web, sur Android et sur iPhone
 ## Ce que fait l'appli
 
 - **Hubert, la mascotte** : un sanglier qui réagit à chaque réponse (content, déçu, épaté par un combo), saute de joie en fin de série et s'endort quand ta série de jours est en danger. Il est aussi l'icône de l'appli. Son bandana orange fluo rappelle la tenue de sécurité des chasseurs.
-- **Une animation d'ouverture** d'environ 2 secondes, sur le vert de l'icône. Hubert tombe, rebondit, court sur place en dérapant (pattes qui tournent, poussière), puis démarre et sort par la droite ; l'accueil glisse derrière lui. Un toucher la passe, et elle ne s'affiche pas si l'appareil demande moins d'animations. Sur Android, le fond de démarrage est du même vert, pour enchaîner sans saut depuis l'icône.
+- **Une animation d'ouverture** d'environ 2 secondes, sur le vert de l'icône. Hubert tombe, rebondit, pivote de profil, galope sur place en dérapant (pattes qui tournent, poussière), puis démarre au même rythme et sort par la droite ; l'accueil glisse derrière lui. Un toucher la passe, et elle ne s'affiche pas si l'appareil demande moins d'animations. Sur Android, le fond de démarrage est du même vert, pour enchaîner sans saut depuis l'icône.
 - **Hubert grandit avec toi** : un dessin par rang. Il commence en marcassin rayé, puis vient le pelage roux, puis les défenses qui poussent, et enfin le museau gris du vieux solitaire. Les rangs à venir restent en silhouette jusqu'à ce qu'on les atteigne.
 - **Un retour haptique pour chaque événement** : petite sélection (réponse choisie, onglet, réglage), action (lancer une série), bonne réponse, erreur, combo, gain (quête, achat), secousses puis ouverture du coffre, fin de série réussie et passage de rang, le plus marqué. Sur iPhone, ce sont les retours natifs (sélection, impact, notification). Sur Android, une passerelle native règle l'intensité de chaque vibration (`android/projet/smali/.../Hap.smali`). Tout se coupe dans les réglages.
 - **Des bonus à la Duolingo** :
@@ -49,6 +49,20 @@ Elle fonctionne entièrement sans réseau, sur le web, sur Android et sur iPhone
 - **Comparer après une erreur** : sur une photo ratée, la photo de l'animal choisi s'affiche à côté de la bonne ; sur un cri raté, les deux cris sont à écouter l'un après l'autre.
 - **Un thème clair ou sombre** qui suit le réglage du téléphone ou de l'ordinateur, sur le site, Android et iPhone.
 - **Un geste rapide** : deux touches pour répondre, une troisième pour continuer, sans bouger le doigt.
+
+## Couleurs
+
+Chaque couleur a un rôle, le même partout (thèmes clair et sombre) :
+
+| Rôle | Couleur | Exemples |
+|---|---|---|
+| Structure | vert forêt `#1d4d34`, vert action `#2c6a48` | en-tête, barre d'état, boutons |
+| Marque | vert mousse `#7fae5b` | icône, démarrage, intro |
+| Action et progression | orange sécurité `#ff5f0f` | série du jour, barres de progression, bandana d'Hubert |
+| Récompenses | or `#f5b82e` | XP gagnés, combos, médailles, coffre |
+| Réussite / erreur | vert `--ok`, rouge `--ko` | réponses, quêtes terminées |
+
+Les badges sont des pictogrammes dessinés (vert forêt sur médaille or), pas des emoji.
 
 ## Installer
 

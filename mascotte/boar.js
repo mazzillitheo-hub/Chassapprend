@@ -1,6 +1,6 @@
 /* Sanglier mascotte : SVG plat, formes rondes. humeurs : idle, happy, cheer, sad, wow, sleep, wink */
 function boarSVG(mood='idle',opt={}){
-  const C={fur:'#8C5333',furD:'#6A3B22',mane:'#4E2C18',belly:'#B9814F',snout:'#F2B59A',snoutD:'#E59A7C',nose:'#7B3A28',hoof:'#3E2517',tusk:'#FFF8EC',ink:'#2A1810',bandana:'#FF7417',bandanaD:'#D95A08',blush:'#F08A7A',white:'#fff'};
+  const C={fur:'#8C5333',furD:'#6A3B22',mane:'#4E2C18',belly:'#B9814F',snout:'#F2B59A',snoutD:'#E59A7C',nose:'#7B3A28',hoof:'#3E2517',tusk:'#FFF8EC',ink:'#2A1810',bandana:'#ff5f0f',bandanaD:'#d94a06',blush:'#F08A7A',white:'#fff'};
   const m=mood;
   const eyesOpen=`<g class="eyes"><ellipse cx="76" cy="98" rx="15" ry="17" fill="${C.white}"/><ellipse cx="124" cy="98" rx="15" ry="17" fill="${C.white}"/>
    <g class="pup"><circle cx="${m==='sad'?77:79}" cy="${m==='sad'?104:101}" r="8.5" fill="${C.ink}"/><circle cx="${m==='sad'?123:121}" cy="${m==='sad'?104:101}" r="8.5" fill="${C.ink}"/>

@@ -11,11 +11,11 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
    let body=fs.readFileSync(f,f.endsWith('.html')?'utf8':undefined);if(f.endsWith('index.html'))body=head+body+'</body></html>';
    return r.fulfill({status:200,contentType:types[path.extname(f)]||'application/octet-stream',body})});return ctx};
  // 1) images clés, animations figées (les minuteries de l'intro sont capturées pour être rejouées à la main)
- let ctx=await mk({},()=>{try{localStorage.setItem('chasse-intro','force')}catch(e){}const st=window.setTimeout;window.setTimeout=(f,ms,...a)=>{if(ms===1550){window.__push=f;return 0}if(ms===620)return 0;return st(f,ms,...a)}});
+ let ctx=await mk({},()=>{try{localStorage.setItem('chasse-intro','force')}catch(e){}const st=window.setTimeout;window.setTimeout=(f,ms,...a)=>{if(ms===1600){window.__push=f;return 0}if(ms===620)return 0;return st(f,ms,...a)}});
  let p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('https://n.test/');await p.waitForSelector('.intro');
  const frames=(process.env.FR?process.env.FR.split(',').map(Number):[0,250,420,620,820,1000,1200,1400,1550,1630,1710,1790,1870,1950,2050,2200]);const shots=[];
- for(const t of frames){await p.evaluate(t=>{if(t>=1550&&window.__push){window.__push();window.__push=null}
-   document.getAnimations().forEach(a=>{a.pause();a.currentTime=(typeof CSSAnimation!=='undefined'&&a instanceof CSSAnimation)?t:Math.max(0,t-1550)})},t);await p.waitForTimeout(40);shots.push(await p.screenshot());}
+ for(const t of frames){await p.evaluate(t=>{if(t>=1600&&window.__push){window.__push();window.__push=null}
+   document.getAnimations().forEach(a=>{a.pause();a.currentTime=(typeof CSSAnimation!=='undefined'&&a instanceof CSSAnimation)?t:Math.max(0,t-1600)})},t);await p.waitForTimeout(40);shots.push(await p.screenshot());}
  fs.writeFileSync('/tmp/intro-frames.json',JSON.stringify(shots.map(x=>x.toString('base64'))));
  ok(await p.isVisible('.intro .itl'),'titre présent');
  await ctx.close();
