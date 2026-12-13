@@ -14,7 +14,7 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&innerWidth===412),'pas de débordement horizontal');
  const h2=await p.$$eval('main h2',a=>a.map(x=>x.textContent.trim()));ok(h2[0]==='Aujourd’hui'&&h2.includes('Ta progression')&&!h2.includes('À travailler'),'accueil neuf : '+h2.join(' › '));
  ok(/Manipuler son arme/.test(await p.textContent('.today [data-lesson]')),'leçon suivante : la 1re leçon de Sécurité');
- await p.click('.today [data-lesson]');await p.waitForTimeout(250);ok(await p.isVisible('.lesson h2')&&!(await p.$('.tabbar')),'la leçon s’ouvre en plein écran, sans onglets');
+ await p.click('.today [data-lesson]');await p.waitForTimeout(250);ok(await p.isVisible('.lesson h1')&&!(await p.$('.tabbar')),'la leçon s’ouvre en plein écran, sans onglets');
  await p.click('.lbar .x');await p.waitForTimeout(250);ok(await p.isVisible('#t-secu[open]')&&(await p.$eval('[data-tab=lessons]',e=>e.classList.contains('on'))),'← depuis la leçon : onglet Leçons, thème Sécurité ouvert');
  ok(/^✓/.test((await p.textContent('#t-secu .lr >> nth=0')).trim()),'leçon lue cochée');
  ok(/Rien pour l’instant/.test(await p.textContent('main')),'« À travailler » vide au départ');
@@ -33,7 +33,7 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  ok(await p.$eval('.opt >> nth=2',e=>e.classList.contains('sel'))&&!(await p.isVisible('.fb')),'« Reprendre la série » : retour à la 2e question, sélection gardée');
  for(let i=0;i<12;i++){if(!(await p.isVisible('.opt')))break;if(!(await p.$('.opt.sel')))await p.locator('.opt').nth(0).click();await p.click('[data-next]');await p.waitForTimeout(100);if(await p.isVisible('[data-next]'))await p.click('[data-next]');await p.waitForTimeout(120)}
  ok(await p.isVisible('.result'),'bilan affiché');
- ok(/XP/.test(await p.textContent('.result')),'bilan : XP gagnés');
+ {const rt=(await p.textContent('.result')).replace(/\s+/g,' ');ok(/XP/.test(rt)||/(^|\D)0 bonne réponse/.test(rt),'bilan : XP gagnés (ou aucune bonne réponse) — '+rt.slice(0,140))}
  const nMiss=await p.$$eval('.miss [data-lesson]',a=>a.length);ok(nMiss>0,'bilan : « Relire la leçon » sur chaque erreur ('+nMiss+')');
  await p.click('.result [data-rv]');await p.waitForTimeout(150);ok(/Relecture/.test(await p.textContent('.lbar')),'bilan → revoir les questions');
  for(let i=0;i<12&&!(await p.$('[data-rv=end]'));i++){await p.click('.act [data-rv]:last-child');await p.waitForTimeout(80)}

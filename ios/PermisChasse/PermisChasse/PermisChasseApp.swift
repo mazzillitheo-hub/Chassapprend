@@ -39,8 +39,9 @@ struct WebAppView: UIViewRepresentable {
         config.mediaTypesRequiringUserActionForPlayback = []
         config.allowsInlineMediaPlayback = true
         config.setURLSchemeHandler(context.coordinator.files, forURLScheme: LocalFiles.scheme)
-        // Passerelles pour « Synchroniser » : copier, coller et partager le code de progression.
-        for name in ["copy", "paste", "share"] {
+        // Passerelles pour « Synchroniser » (copier, coller, partager le code de progression)
+        // et pour les vibrations des réponses (« haptic »).
+        for name in ["copy", "paste", "share", "haptic"] {
             config.userContentController.add(context.coordinator, name: name)
         }
 
@@ -90,6 +91,10 @@ struct WebAppView: UIViewRepresentable {
                 sheet.popoverPresentationController?.sourceView = webView
                 sheet.popoverPresentationController?.sourceRect = CGRect(x: webView.bounds.midX, y: webView.bounds.maxY - 80, width: 1, height: 1)
                 top.present(sheet, animated: true)
+            case "haptic":
+                // Petite vibration : réussite pour une bonne réponse, erreur pour une mauvaise.
+                let feedback = UINotificationFeedbackGenerator()
+                feedback.notificationOccurred((message.body as? String) == "ok" ? .success : .error)
             default:
                 break
             }

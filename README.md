@@ -13,19 +13,23 @@ Elle fonctionne entièrement sans réseau, sur le web, sur Android et sur iPhone
 
 ## Ce que fait l'appli
 
-- **Le programme officiel** : 5 thèmes, 27 leçons et 419 questions. Les thèmes sont Sécurité, Armes & munitions, Lois & règlements, Faune & habitats et La chasse.
+- **Le programme officiel** : 5 thèmes, 27 leçons et 538 questions originales. Les thèmes sont Sécurité, Armes & munitions, Lois & règlements, Faune & habitats et La chasse. Les questions sont rédigées pour l'appli d'après le programme de l'OFB ; elles ne reprennent pas celles de l'appli officielle ChassExam de la FNC (environ 400 questions), qui reste un bon complément.
+- **Des réponses qui ne se devinent pas** : les mauvaises réponses ont la même longueur et le même niveau de détail que la bonne, pour qu'on ne puisse pas trouver la réponse à sa seule longueur.
 - **Des séries de 10 questions** qui mélangent erreurs, révisions du jour et nouvelles questions. Une question ratée revient à la fin de la série, puis les jours suivants.
 - **Des examens blancs** comme le vrai : 10 questions, dont une éliminatoire.
 - **La reconnaissance des animaux** sur 47 espèces, avec au moins 5 photos différentes par animal. L'appli en tire une au hasard à chaque série, pour apprendre à reconnaître l'animal et pas une photo. On y trouve aussi le sexe et l'âge (brocard, chevrette, faisane, marcassin…) et le statut de chaque espèce : chassable, protégée ou ESOD.
 - **Des schémas d'empreintes** à l'échelle pour 18 animaux.
-- **Un lexique** de 186 mots techniques (banc national d'épreuve, souille, boutis, ACCA, marcescence…). Ils sont expliqués directement dans les corrigés.
+- **Un lexique** de 218 mots techniques (banc national d'épreuve, souille, boutis, ACCA, marcescence…). Ils sont expliqués directement dans les corrigés.
 - **Une progression** avec XP, jours de série, objectif du jour et questions maîtrisées. Elle est enregistrée sur l'appareil, et la remise à zéro demande une double confirmation.
-- **Quatre onglets en bas de l'écran** : Accueil (série du jour, leçon suivante, leçons à travailler, progression par thème), Leçons (« À travailler », puis le programme thème par thème et la Nature), S'entraîner (toutes les séries : points faibles, reconnaissance, examen blanc, par thème, Nature, répertoire) et Plus (chiffres, synchronisation, lexique, crédits).
+- **« Prêt pour l'examen »** : une jauge sur l'accueil estime ta préparation à partir de la maîtrise de chaque thème et de tes derniers examens blancs (une question éliminatoire ratée pèse lourd), et nomme ton point faible.
+- **Ta semaine** : les réponses des 7 derniers jours, avec la ligne de l'objectif du jour.
+- **Réglages** (onglet Plus) : objectif du jour (10, 15, 25 ou 40 questions, synchronisé entre appareils), thème automatique, clair ou sombre, et vibrations à chaque réponse sur téléphone.
+- **Quatre onglets en bas de l'écran** : Accueil (série du jour, leçon suivante, leçons à travailler, progression par thème), Leçons (« À travailler », puis le programme thème par thème et la Nature), S'entraîner (toutes les séries : points faibles, reconnaissance, examen blanc, par thème, Nature, répertoire) et Plus (chiffres, semaine, réglages, synchronisation, lexique, examen, crédits).
 - **« À travailler »** : les leçons où tu as des questions ratées en ce moment, avec « Corriger » pour une série ciblée sur la leçon.
 - **Revenir en arrière pendant une série** : la flèche ‹ rouvre les questions déjà répondues avec leur corrigé ; depuis le bilan, « Revoir les questions ».
 - **Photo de l'animal après un cri** : le corrigé montre la photo de l'animal entendu (et celle de l'animal choisi en cas d'erreur).
 - **La synchronisation entre appareils** : onglet Plus, « Synchroniser ». On copie un code sur un appareil (site, Android ou iPhone) et on le colle sur l'autre. Les deux progressions sont fusionnées sans rien perdre : pour chaque question, la réponse la plus récente compte.
-- **Une partie Nature**, en bas de l'accueil, hors programme de l'examen : 11 leçons et 252 questions sur les arbres, les plantes (toxiques, comestibles, protégées), les champignons, la petite faune et les milieux. Elle compte 80 espèces avec 3 photos chacune et 33 cris et chants à reconnaître à l'oreille. On peut faire des séries Nature seule, à l'oreille, en photos, ou mêlées aux questions du permis. Sa progression est comptée à part, sans toucher aux 419 questions de l'examen.
+- **Une partie Nature**, dans l'onglet Leçons, hors programme de l'examen : 11 leçons et 252 questions sur les arbres, les plantes (toxiques, comestibles, protégées), les champignons, la petite faune et les milieux. Elle compte 80 espèces avec 3 photos chacune et 33 cris et chants à reconnaître à l'oreille. On peut faire des séries Nature seule, à l'oreille, en photos, ou mêlées aux questions du permis. Sa progression est comptée à part, sans toucher aux 538 questions de l'examen.
 - **Comparer après une erreur** : sur une photo ratée, la photo de l'animal choisi s'affiche à côté de la bonne ; sur un cri raté, les deux cris sont à écouter l'un après l'autre.
 - **Un thème clair ou sombre** qui suit le réglage du téléphone ou de l'ordinateur, sur le site, Android et iPhone.
 - **Un geste rapide** : deux touches pour répondre, une troisième pour continuer, sans bouger le doigt.
@@ -47,7 +51,8 @@ android/     Projet Android (apktool) : WebView qui charge site/ depuis les fich
 ios/         Projet Xcode (SwiftUI + WKWebView), même principe
 photos/      Scripts de sélection et de téléchargement des photos (Wikimedia Commons)
 nature/      Mêmes scripts pour les photos et les sons de la partie Nature
-tests/       Tests Playwright sur écran de téléphone, sans réseau
+tests/       Tests Playwright sur écran de téléphone, sans réseau (dont a11y.js : audit d'accessibilité axe-core)
+contenu/     Réécriture des mauvaises réponses trop courtes (opts*.py, appliqués par apply_opts.py)
 docs/        Captures d'écran de ce README
 ```
 
@@ -75,7 +80,7 @@ Les 476 photos (236 pour le permis, 240 pour la partie Nature) et les 33 sons vi
 
 L'auteur, la licence et le lien de chaque photo et de chaque son sont dans l'appli, page « Crédits photos et sons », et dans `site/d-especes.js`, `site/d-especes-plus.js`, `site/d-nature-photos.js` et `site/d-nature-sons.js`.
 
-Sur le site publié, les 33 sons sont regroupés dans un seul fichier (`nature/sons/snd_pack.py`), car une version d'artifact est limitée à 512 fichiers. Les applis Android et iPhone gardent un fichier par son.
+Sur le site publié, les 33 sons sont regroupés dans un seul fichier (`nature/sons/snd_pack.py`) et les fichiers de questions `d-*.js` dans un seul `data-19.js`, car une version d'artifact est limitée à 512 fichiers. Les applis Android et iPhone gardent un fichier par son et par thème.
 
 ## Avertissement
 

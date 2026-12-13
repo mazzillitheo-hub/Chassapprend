@@ -24,12 +24,12 @@ const T_=async(p,t)=>{const b=await p.$('[data-tab='+t+']');if(b){await b.click(
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  const url=`https://${HOST}/index.html`;await p.goto(url);await p.waitForTimeout(700);
  const stat=async()=>{await T_(p,'more');return p.evaluate(()=>{const k=[...document.querySelectorAll('.kpi b')].map(e=>e.textContent);return `${k[3]} | ${k[2]} j | ${k[0]}`})};
- const s0=await stat();ok(/415\/419/.test(s0),'avant : '+s0);
+ const s0=await stat();ok(/415\/538/.test(s0),'avant : '+s0);
  await T_(p,'more');await p.click('[data-view=reset]');await p.waitForTimeout(150);
  const t1=await p.textContent('main');ok(/415 questions maîtrisées/.test(t1)&&/étape 1 sur 2/.test(t1),'étape 1 : le détail de ce qui sera effacé est affiché');
  if(MODE==='web')ok(/sur ton compte/.test(t1),'étape 1 : précise que le compte en ligne sera aussi effacé');else ok(/sur ce téléphone/.test(t1),'étape 1 : précise « sur ce téléphone »');
  await p.screenshot({path:B+`/shots/rz1-${MODE}.png`});
- await p.click('.rzb [data-home]');await p.waitForTimeout(150);ok(/415\/419/.test(await stat()),'« Annuler » : rien n’est effacé');
+ await p.click('.rzb [data-home]');await p.waitForTimeout(150);ok(/415\/538/.test(await stat()),'« Annuler » : rien n’est effacé');
  /* double tap rapide sur « Oui, tout effacer » : ne doit pas tout effacer */
  await T_(p,'more');await p.click('[data-view=reset]');await p.waitForTimeout(150);
  const box=await (await p.$('[data-rz="1"]')).boundingBox();const cx=box.x+box.width/2,cy=box.y+box.height/2;
@@ -37,10 +37,10 @@ const T_=async(p,t)=>{const b=await p.$('[data-tab='+t+']');if(b){await b.click(
  const t2=await p.textContent('main');ok(/Dernière confirmation/.test(t2)&&!(await p.$('.today')),'triple tap au même endroit : on reste à l’étape 2, rien d’effacé');
  ok(await p.$eval('[data-rz="2"]',e=>e.disabled),'étape 2 : le bouton final est inactif pendant 1,2 s');
  await p.screenshot({path:B+`/shots/rz2-${MODE}.png`});
- if(MODE==='apk'){ok(await p.evaluate(()=>window.__back())===true&&!!(await p.$('.today')),'retour Android à l’étape 2 : accueil, rien d’effacé');ok(/415\/419/.test(await stat()),'progression intacte');await T_(p,'more');await p.click('[data-view=reset]');await p.click('[data-rz="1"]')}
+ if(MODE==='apk'){ok(await p.evaluate(()=>window.__back())===true&&!!(await p.$('.today')),'retour Android à l’étape 2 : accueil, rien d’effacé');ok(/415\/538/.test(await stat()),'progression intacte');await T_(p,'more');await p.click('[data-view=reset]');await p.click('[data-rz="1"]')}
  await p.waitForTimeout(1300);ok(!(await p.$eval('[data-rz="2"]',e=>e.disabled)),'après 1,2 s : le bouton final devient actif');
  await p.click('[data-rz="2"]');await p.waitForTimeout(400);
- const s1=await stat();ok(/^0 \| 0 j \| 0\/419$/.test(s1),'après : '+s1);
+ const s1=await stat();ok(/^0 \| 0 j \| 0\/538$/.test(s1),'après : '+s1);
  await T_(p,'home');ok(/Progression remise à zéro/.test(await p.textContent('main')),'bandeau « Progression remise à zéro »');
  await p.screenshot({path:B+`/shots/rz3-${MODE}.png`});
  const ls=await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('chasse-v3'));return {rz:s.rz>0,p:Object.keys(s.p).length,log:s.log.length,ex:s.ex.length,sess:s.sess}});
@@ -53,10 +53,10 @@ const T_=async(p,t)=>{const b=await p.$('[data-tab='+t+']');if(b){await b.click(
  await p.reload();await p.waitForTimeout(900);
  const after=await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('chasse-v3'));return {p:Object.keys(s.p).length,day:s.day.n,log:s.log.length}});
  ok(after.p===1&&after.day===1&&after.log===0,'après relance : seule la réponse donnée après la remise à zéro est là '+JSON.stringify(after));
- ok(/0\/419|1\/419/.test(await stat()),'après relance : '+await stat());
+ ok(/0\/538|1\/538/.test(await stat()),'après relance : '+await stat());
  if(MODE==='web'){/* un autre appareil resté sur l'ancienne progression se synchronise : il est remis à zéro lui aussi */
    const p2=await ctx.newPage();await p2.addInitScript(sd=>{localStorage.setItem('chasse-v3',sd)},seed);
    await p2.goto(url);await p2.waitForTimeout(900);const s2=await p2.evaluate(()=>[...document.querySelectorAll('.stat b')].map(e=>e.textContent).join(' | '));
-   ok(!/415\/419/.test(s2),'autre appareil avec l’ancienne progression : remis à zéro à la synchro ('+s2+')');await p2.close()}
+   ok(!/415\/538/.test(s2),'autre appareil avec l’ancienne progression : remis à zéro à la synchro ('+s2+')');await p2.close()}
  ok(errs.length===0,'aucune erreur JS'+(errs.length?' : '+errs.join(' | '):''));
  await b.close();console.log(fails?fails+' échec(s)':'tout est bon');process.exit(fails?1:0)})();

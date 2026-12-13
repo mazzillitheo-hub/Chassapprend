@@ -1,6 +1,6 @@
 /* Synchronisation par code entre deux appareils (site <-> appli), sans réseau */
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
-const WWW='/home/claude/apkbuild/src/site',SH='/home/claude/apkbuild/shots';
+const WWW=process.env.WWW||'/home/claude/apkbuild/src/site',SH='/home/claude/apkbuild/shots';
 const live=fs.readFileSync('/root/.claude/projects/-home-claude/147d1132-5572-558d-a433-54683563667f/tool-results/artifact-670aaaf8-1796659915-bee3.html','utf8');const head=live.slice(0,live.indexOf('<body>')+6);
 const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.png':'image/png'};
 const T0=1796700000000;

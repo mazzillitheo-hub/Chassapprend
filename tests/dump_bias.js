@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
+const WWW='/home/claude/apkbuild/src/site';
+const live=fs.readFileSync('/root/.claude/projects/-home-claude/147d1132-5572-558d-a433-54683563667f/tool-results/artifact-670aaaf8-1796659915-bee3.html','utf8');const head=live.slice(0,live.indexOf('<body>')+6);
+const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.png':'image/png','.mp3':'audio/mpeg'};
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext();
+ await ctx.route('**/*',r=>{const u=new URL(r.request().url());if(u.host!=='n.test')return r.abort();
+   const f=path.join(WWW,decodeURIComponent(u.pathname==='/'?'index.html':u.pathname));if(!fs.existsSync(f))return r.fulfill({status:404,body:''});
+   let body=fs.readFileSync(f);if(f.endsWith('index.html'))body=head+String(body).replace('/* ---------- vues ---------- */','window.__dbg=()=>({POOL,qText,expl});/* ---------- vues ---------- */')+'</body></html>';
+   return r.fulfill({status:200,contentType:types[path.extname(f)]||'application/octet-stream',body})});
+ const p=await ctx.newPage();await p.goto('https://n.test/');await p.waitForTimeout(800);
+ const ids=JSON.parse(fs.readFileSync('/tmp/audit_q.json','utf8')).len.strictIds;
+ const r=await p.evaluate(ids=>{const {POOL,qText,expl}=window.__dbg();return ids.map(id=>{const q=POOL.find(x=>x.id===id);return `${id} | ${qText(q)}\n${q.o.map((o,i)=>(i===q.a?'  * ':'  - ')+o).join('\n')}\n  e: ${expl(q)}`})},ids);
+ fs.writeFileSync('/tmp/bias.txt',r.join('\n'));console.log(r.length);await b.close()})();
