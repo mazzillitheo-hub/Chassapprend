@@ -503,7 +503,7 @@ h2.sh{font-size:28px;margin:0 0 10px}.hsec .h2row h2.sh{margin:0}.empty{color:va
 .intro .boar .bod,.intro .boar .eyes{animation:none!important}
 .iv1{animation:iDrop .4s cubic-bezier(.55,0,1,.45) both,iHide 0s .4s forwards}
 .iv2{opacity:0;transform-origin:50% 96%;animation:iLand .38s .4s cubic-bezier(.3,1.5,.5,1) forwards,iTurnOut .08s .78s ease-in forwards}
-.ihub>.iv3{inset:auto;left:-25%;bottom:0;width:150%;aspect-ratio:240/200;opacity:0;transform-origin:50% 97%;animation:iTurnIn .1s .86s ease-out forwards,iLean .12s .96s ease-out forwards}
+.ihub>.iv3{inset:auto;left:-25%;bottom:-5%;width:150%;aspect-ratio:240/200;opacity:0;transform-origin:50% 97%;animation:iTurnIn .1s .86s ease-out forwards,iLean .12s .96s ease-out forwards}
 .iv3 svg{animation:iJit .1s .96s linear infinite alternate}
 .iv3 .sbod{transform-box:fill-box;transform-origin:50% 100%;animation:iBob .1s .96s ease-in-out infinite alternate}
 .iv3 .leg{transform-box:fill-box;transform-origin:50% 8%;animation:iGal .2s .86s ease-in-out infinite}
@@ -537,6 +537,27 @@ h2.sh{font-size:28px;margin:0 0 10px}.hsec .h2row h2.sh{margin:0}.empty{color:va
 @keyframes iSpd{0%{opacity:0;transform:scaleX(.2);transform-origin:100% 50%}30%{opacity:.9}100%{opacity:0;transform:translateX(-40%) scaleX(1)}}
 @keyframes iGo{0%{transform:translateX(0)}100%{transform:translateX(85vw)}}
 @keyframes iUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* thème de Noël */
+.forest.xm{height:88px;margin-top:10px;width:calc(100% + max(5vw,16px,env(safe-area-inset-left,0px)) + max(5vw,16px,env(safe-area-inset-right,0px)));margin-left:calc(-1*max(5vw,16px,env(safe-area-inset-left,0px)));max-width:none}
+@media(min-width:700px){.hdr .forest.xm{height:120px}}
+.forest.xm .sg{fill:var(--bg)}
+.forest.xm .tw{animation:twk 1.6s ease-in-out infinite alternate}
+.forest.xm .star{transform-box:fill-box;transform-origin:50% 50%;animation:starp 2.4s ease-in-out infinite}
+@keyframes twk{from{opacity:1}to{opacity:.35}}
+@keyframes starp{50%{transform:scale(1.18)}}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:35;overflow:hidden;display:none}
+html.snowing .snow{display:block}
+.snow i,.isnow .flk{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 2px rgba(40,80,110,.45);animation-name:snowfall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+.isnow{position:absolute;inset:0;pointer-events:none;overflow:hidden}.isnow .flk{box-shadow:none;opacity:.85}
+@keyframes snowfall{0%{transform:translate3d(0,-2vh,0)}50%{transform:translate3d(var(--sw),52vh,0)}100%{transform:translate3d(0,106vh,0)}}
+.banner.xmb{border-color:#d7262e}
+
+.intro.xm .ihole{margin-bottom:30px}
+.ignd{position:absolute;left:0;right:0;height:34px;pointer-events:none}.ignd svg{display:block;width:100%;height:100%}
+.spr{position:absolute;left:20%;bottom:0;border-radius:50%;background:#fff;opacity:0;animation:spray .55s linear infinite;z-index:2}
+@keyframes spray{0%{opacity:0;transform:translate(0,0) scale(.5)}12%{opacity:1}55%{opacity:1;transform:translate(calc(var(--dx)*.6),var(--dy)) scale(1)}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy)*-.15)) scale(.8)}}
+@media(prefers-reduced-motion:reduce){html.snowing .snow,.isnow{display:none}.forest.xm .tw,.forest.xm .star{animation:none}}
 @media(prefers-reduced-motion:reduce){.boar *,.combo,.flame.on,.chest,.chestwrap .chest,.bdg.new,.rkup,.hearts.hit{animation:none!important}.gbar i,.lbar .meter i,.chest .lid,.prize{transition:none!important}}
 </style>
 
@@ -1200,8 +1221,8 @@ function qcount(id,ok,wasKo){const c=qday().c,q=BY[id];c.a++;if(!ok)return;c.g++
 const chestReady=()=>dayCount()>=goal()&&G().ch!==today();
 const chestPrize=td=>{const r=seeded('c'+td)(),T_=[[.22,{gl:10}],[.44,{gl:15}],[.62,{gl:20}],[.76,{gl:25}],[.86,{gl:40}],[1,{xp:30}]];return (T_.find(x=>r<x[0])||T_[0])[1]};
 function openChest(){if(!chestReady())return;const g=G(),td=today(),p=chestPrize(td);g.ch=td;g.chr=p;if(p.gl)g.gl.e+=p.gl;if(p.xp)S.xb+=p.xp;awards();save();
-  const o=document.createElement('div');o.className='ovl';o.setAttribute('role','dialog');o.setAttribute('aria-label','Coffre du jour');
-  o.innerHTML=`<div class="ovbox"><div class="chestwrap">${chestSVG()}</div><div class="prize" aria-live="polite"><b>${p.gl?`+${p.gl} ${acorn()}`:`+${p.xp} XP`}</b><span>${p.gl?'glands pour la garde-robe d’Hubert':'bonus d’XP'}</span></div><button class="btn or" data-ovclose>Super !</button></div>`;
+  const o=document.createElement('div');o.className='ovl';o.setAttribute('role','dialog');o.setAttribute('aria-label',xmas()?'Cadeau du jour':'Coffre du jour');
+  o.innerHTML=`<div class="ovbox"><div class="chestwrap">${boxSVG()}</div><div class="prize" aria-live="polite"><b>${p.gl?`+${p.gl} ${acorn()}`:`+${p.xp} XP`}</b><span>${p.gl?'glands pour la garde-robe d’Hubert':'bonus d’XP'}</span></div><button class="btn or" data-ovclose>Super !</button></div>`;
   document.body.appendChild(o);sfx('tap');hap('shake');requestAnimationFrame(()=>o.classList.add('in'));setTimeout(()=>{o.classList.add('open');sfx('chest');hap('open');confetti(34)},RM()?0:900);
   const close=()=>{o.remove();render()};o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-ovclose]'))close()});setTimeout(()=>{const b=o.querySelector('[data-ovclose]');b&&b.focus()},RM()?0:950)}
 const glands=()=>Math.max(0,G().gl.e-G().gl.s);
@@ -1210,12 +1231,13 @@ const pickL=(a,k)=>a[Math.abs(k)%a.length];
 const OKL=['Bien vu !','Excellent !','Tu as l’œil !','Parfait !','Bravo !','Dans le mille !','Tu chasses bien !','Bien joué !'];
 const KOL=['Pas grave, on retient.','Ça arrive !','Lis bien le corrigé.','La prochaine sera la bonne.','On apprend en se trompant.'];
 function coach(){const dc=dayCount(),g=goal(),st=streakNow(),h=new Date().getHours();
-  if(chestReady())return {m:'cheer',t:'Objectif du jour atteint ! Ton coffre t’attend.',chest:1};
+  if(chestReady())return {m:'cheer',t:xmas()?'Objectif du jour atteint ! Ton cadeau t’attend sous le sapin.':'Objectif du jour atteint ! Ton coffre t’attend.',chest:1};
   {const nx=ITEMS.filter(it=>!G().own[it.id]&&it.p<=glands()).sort((a,b)=>b.p-a.p)[0];if(nx&&dc>=g)return {m:'wink',t:`Tu as ${glands()} glands : de quoi m’offrir ${nx.a} !`,shop:1}}
   if(dc>=g)return {m:'happy',t:pickL(['Objectif du jour atteint, bravo ! Tu peux continuer pour les quêtes.','Beau travail aujourd’hui ! Encore une série pour les quêtes ?'],new Date().getDate())};
   if(st>0&&h>=18)return {m:'sleep',t:`Ta série de ${plural(st,'jour','jours')} s’arrête ce soir sans ton objectif : encore ${g-dc} réponse${g-dc>1?'s':''} !`};
   if(dc>0)return {m:'idle',t:`Encore ${g-dc} réponse${g-dc>1?'s':''} pour ton objectif du jour.`};
   if(st>0)return {m:'wink',t:`${plural(st,'jour','jours')} de suite : on continue aujourd’hui ?`};
+  if(xmas())return {m:'wink',t:new Date().getMonth()===11?'Joyeux Noël ! Une petite série au coin du feu ?':`Bonne année ! On commence ${new Date().getFullYear()} par une série ?`};
   return {m:'idle',t:h<12?'Bonjour ! Une petite série pour bien commencer ?':h<18?'Une série de 10 questions ? Je t’accompagne.':'Une dernière série avant ce soir ?'}}
 /* ---------- blocs d’affichage ---------- */
 const gbar=(from,to,cls='')=>`<span class="gbar ${cls}"><i data-from="${Math.max(0,Math.min(100,from))}" style="width:${Math.max(0,Math.min(100,to))}%"></i></span>`;
@@ -1251,7 +1273,7 @@ function resultRewards(){const out=[],x=xp(),x0=L.xp0!=null?Math.min(+L.xp0,x):x
   if(L.newr!=null){const o=rankIdx(L.xp0!=null?+L.xp0:0);out.push(`<div class="rcard rkup"><div class="grow"><span class="hub sm old">${boarSVG('idle',{wear:G().wear,rk:o})}</span><span class="arr" aria-hidden="true">›</span>${hub('cheer','md',undefined,L.newr)}</div><div><span class="rke">Hubert a grandi ! Nouveau rang</span><b>${esc(RANKS[L.newr][1])}</b><span>${esc(RANKS[L.newr][2])} · +${20*(L.newr-o||1)} ${acorn()}</span></div></div>`)}
   else if(x>x0&&R.next)out.push(`<div class="rcard"><div class="rrow"><span class="rke">Rang : <b>${esc(R.n)}</b></span><span class="rke">${R.next.at-x} XP avant ${esc(R.next.n)}</span></div>${gbar(R0.i===R.i?R0.pct:0,R.pct)}</div>`);
   if(L.g0<goal()&&dayCount()>=goal())out.push(`<div class="rcard goalc">${flame(true)}<div><b>Objectif du jour atteint !</b><span>${plural(streakNow(),'jour','jours')} de suite</span></div></div>`);
-  if(chestReady())out.push(`<div class="rcard chestc">${chestSVG()}<div><b>Ton coffre du jour</b><span>Ouvre-le pour gagner des glands ou des XP.</span></div><button class="btn or" data-chest>Ouvrir</button></div>`);
+  if(chestReady())out.push(`<div class="rcard chestc">${boxSVG()}<div><b>${xmas()?'Ton cadeau du jour':'Ton coffre du jour'}</b><span>Ouvre-le pour gagner des glands ou des XP.</span></div><button class="btn or" data-chest>Ouvrir</button></div>`);
   out.push(`<div class="rcard"><div class="rrow"><b>Quêtes du jour</b>${L.newq&&L.newq.length?`<span class="qnew">${plural(L.newq.length,'quête accomplie','quêtes accomplies')} !</span>`:''}</div>${questsCard(L.q0)}</div>`);
   if(L.newb&&L.newb.length)out.push(`<div class="rcard"><b>${L.newb.length>1?'Nouveaux badges':'Nouveau badge'} · +${10*L.newb.length} ${acorn()}</b><div class="bdgs">${L.newb.map(id=>badgeTile(BADGES.find(b=>b[0]===id),1)).join('')}</div></div>`);
   return `<div class="rew">${out.join('')}</div>`}
@@ -1259,18 +1281,19 @@ function resultRewards(){const out=[],x=xp(),x0=L.xp0!=null?Math.min(+L.xp0,x):x
    Un toucher la passe. Pas d'animation si l'appareil demande moins d'animations, ni à la reprise à chaud, ni sous un navigateur piloté (tests). */
 function intro(){let force=false;try{force=localStorage.getItem('chasse-intro')==='force'}catch(e){}
   if(!force&&(RM()||navigator.webdriver))return;
-  const rk=hubRk(),w=G().wear,o=document.createElement('div');o.className='intro';o.setAttribute('aria-hidden','true');
-  o.innerHTML=`<div class="ipanel"><div class="ibox"><div class="ihole"></div><b class="itl">Permis de chasser</b><span class="isub">avec Hubert</span></div></div><div class="ihub"><span class="iv1">${boarSVG('wow',{rk,wear:w})}</span><span class="iv2">${boarSVG('happy',{rk,wear:w})}</span><span class="iv3">${boarSide({rk,wear:w})}</span><i class="dust l"></i><i class="dust r"></i><i class="puff p1"></i><i class="puff p2"></i><i class="puff p3"></i><i class="spd s1"></i><i class="spd s2"></i><i class="spd s3"></i></div>`;
+  const rk=hubRk(),w=G().wear,xm=xmas(),o=document.createElement('div');o.className='intro'+(xm?' xm':'');o.setAttribute('aria-hidden','true');
+  const spray=xm?Array.from({length:26},(_,i)=>{const z=3+((i*7)%7);return `<i class="spr" style="--dx:${-(30+((i*37)%90))}px;--dy:${-(22+((i*23)%58))}px;width:${z}px;height:${z}px;animation-delay:${(.96+i*.021).toFixed(3)}s"></i>`}).join(''):'';
+  o.innerHTML=`<div class="ipanel"><div class="ibox"><div class="ihole"></div><b class="itl">Permis de chasser</b><span class="isub">${xmas()?xmasWish():'avec Hubert'}</span></div>${xmas()?`<div class="isnow">${flakes(22)}</div>`:''}</div><div class="ihub"><span class="iv1">${boarSVG('wow',{rk,wear:w})}</span><span class="iv2">${boarSVG('happy',{rk,wear:w})}</span><span class="iv3">${boarSide({rk,wear:w})}</span><i class="dust l"></i><i class="dust r"></i><i class="puff p1"></i><i class="puff p2"></i><i class="puff p3"></i><i class="spd s1"></i><i class="spd s2"></i><i class="spd s3"></i>${spray}</div>${xm?'<div class="ignd"><svg viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 9 Q25 3 50 8 T100 8 T150 8 T200 8 T250 8 T300 8 T350 8 T400 8 V40 H0Z" fill="#fff"/><path d="M0 17 Q100 13 200 17 T400 17" stroke="#dfeaf0" stroke-width="3" fill="none"/></svg></div>':''}`;
   document.body.appendChild(o);const anims=[];let done=false;
   /* Hubert est posé au-dessus de l'écran vert, à la place qui lui est gardée au-dessus du titre : l'écran peut partir sans l'emporter */
-  {const r=o.querySelector('.ihole').getBoundingClientRect(),h=o.querySelector('.ihub');h.style.left=r.left+'px';h.style.top=r.top+'px';h.style.width=r.width+'px';h.style.height=r.height+'px'}
+  {const r=o.querySelector('.ihole').getBoundingClientRect(),h=o.querySelector('.ihub');h.style.left=r.left+'px';h.style.top=r.top+'px';h.style.width=r.width+'px';h.style.height=r.height+'px';const gd=o.querySelector('.ignd');if(gd)gd.style.top=(r.bottom-15)+'px'}
   const finish=()=>{if(done)return;done=true;anims.forEach(a=>{try{a.cancel()}catch(e){}});o.remove()};
   const skip=()=>{if(done)return;o.classList.add('out');setTimeout(finish,220)};
   o.addEventListener('click',skip);o.addEventListener('touchstart',skip,{passive:true});
   setTimeout(()=>{if(!done)hap('tap')},400);
   /* 1,6 s : Hubert démarre ; l'écran vert part vers la droite et l'accueil arrive de la gauche sur la même trajectoire, son bord juste derrière lui */
   setTimeout(()=>{if(done)return;const D=600,E='cubic-bezier(.5,0,.75,.75)',pan=o.querySelector('.ipanel');
-    try{anims.push(pan.animate([{transform:'translateX(0)'},{transform:'translateX(100%)'}],{duration:D,easing:E,fill:'forwards'}));
+    try{[pan,o.querySelector('.ignd')].filter(Boolean).forEach(el=>anims.push(el.animate([{transform:'translateX(0)'},{transform:'translateX(100%)'}],{duration:D,easing:E,fill:'forwards'})));
       [...app.children].forEach(el=>anims.push(el.animate([{transform:'translateX(-100%)'},{transform:'translateX(0)'}],{duration:D,easing:E,fill:'backwards'})))}catch(e){}
     o.style.pointerEvents='none';setTimeout(finish,D+20)},1600)}
 let LASTM=null;
@@ -1279,6 +1302,40 @@ function afterRender(){
   app.querySelectorAll('[data-count]').forEach(el=>{const n=+el.dataset.count;if(RM()||!n){el.textContent=n;return}const t0=performance.now(),D=Math.min(1100,300+n*4);const f=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
   const m=app.querySelector('.lbar .meter i');if(m&&view.v==='quiz'){const to=m.style.width;if(LASTM!=null&&LASTM!==to&&!RM()){m.style.transition='none';m.style.width=LASTM;requestAnimationFrame(()=>requestAnimationFrame(()=>{m.style.transition='';m.style.width=to}))}LASTM=to}else if(view.v!=='quiz')LASTM=null}
 
+/* ---------- thème de Noël : décembre et janvier, chaque année (désactivable dans les réglages) ----------
+   neige, sapins décorés dans l'en-tête, cadeau du jour à la place du coffre, bonnet offert à Hubert, vœux dans l'intro */
+let XMSET='';try{XMSET=localStorage.getItem('chasse-noel')||''}catch(e){}
+const xmasSeason=(d=new Date())=>d.getMonth()===11||d.getMonth()===0;
+const xmas=()=>XMSET!=='off'&&(XMSET==='force'||xmasSeason());
+const xmasWish=()=>{const d=new Date();return d.getMonth()===11?'Joyeux Noël !':`Bonne année ${d.getFullYear()} !`};
+let NEWGIFT=false;
+function xmasGift(){if(!xmas())return;const g=G();if(g.own.bonnet)return;g.own.bonnet=Date.now();if(!g.wear.head)g.wear=Object.assign({},g.wear,{head:'bonnet',t:Date.now()});NEWGIFT=true;save()}
+/* un grand sapin décoré : trois étages, neige sur les branches, guirlande, boules (certaines scintillent), étoile */
+function decoTree(x,base,k,i){const H=112*k,W=74*k,f=n=>n.toFixed(1);
+  const tier=(ay,by,hw,j)=>`<path d="M${f(x-hw)} ${f(by)} L${f(x)} ${f(ay)} L${f(x+hw)} ${f(by)}Z" fill="#3d8a5a"/><path d="M${f(x)} ${f(ay)} L${f(x+hw)} ${f(by)} L${f(x)} ${f(by)}Z" fill="#2c6a48"/><path d="M${f(x-hw)} ${f(by)} Q${f(x-hw/2)} ${f(by-5*k)} ${f(x)} ${f(by-1)} Q${f(x+hw/2)} ${f(by-5*k)} ${f(x+hw)} ${f(by)} Q${f(x)} ${f(by+4*k)} ${f(x-hw)} ${f(by)}Z" fill="#fff"/>`;
+  let o=`<rect x="${f(x-5*k)}" y="${f(base-12*k)}" width="${f(10*k)}" height="${f(12*k)}" fill="#6b4320"/>`;
+  o+=tier(base-H*.56,base-10*k,W/2,0)+tier(base-H*.8,base-H*.36,W*.4,1)+tier(base-H,base-H*.6,W*.29,2);
+  o+=`<path d="M${f(x-W*.36)} ${f(base-H*.28)} Q${f(x)} ${f(base-H*.16)} ${f(x+W*.38)} ${f(base-H*.34)}" stroke="#f5b82e" stroke-width="${f(2.2*k)}" fill="none" stroke-dasharray="${f(3*k)} ${f(3*k)}"/><path d="M${f(x-W*.28)} ${f(base-H*.58)} Q${f(x)} ${f(base-H*.48)} ${f(x+W*.27)} ${f(base-H*.62)}" stroke="#f5b82e" stroke-width="${f(2*k)}" fill="none" stroke-dasharray="${f(3*k)} ${f(3*k)}"/>`;
+  const B=[[-.22,.2],[.2,.24],[0,.3],[-.12,.45],[.15,.5],[-.06,.72],[.1,.76]],col=['#ff5f0f','#f5b82e','#d7262e','#ffffff'];
+  B.forEach(([dx,dy],j)=>{o+=`<circle class="${(i+j)%3===0?'tw':''}" style="animation-delay:${((i*7+j*3)%10)/10}s" cx="${f(x+dx*W)}" cy="${f(base-H*dy)}" r="${f(4.6*k)}" fill="${col[(i+j)%4]}"/>`});
+  const R=10*k,r=4.2*k,pts=[];for(let n=0;n<10;n++){const a=-Math.PI/2+n*Math.PI/5,rr=n%2?r:R;pts.push(f(x+rr*Math.cos(a))+' '+f(base-H-2*k+rr*Math.sin(a)))}
+  return o+`<path class="star" d="M${pts.join(' L')}Z" fill="#f5b82e" stroke="#c98a0b" stroke-width="1"/>`}
+const xmasForest=()=>{let s=11,out='';const r=()=>(s=s*16807%2147483647)/2147483647;
+  out+=`<circle cx="1010" cy="44" r="22" fill="#fff6d8" opacity=".95"/><circle cx="1020" cy="38" r="20" fill="#1d4d34"/>`;
+  [['#2c6a48',.55,100],['#245a3c',.75,114],['#163b28',1,128]].forEach(([c,sc,base])=>{for(let x=-20;x<1240;x+=22+r()*26){const h=(30+r()*44)*sc,w=h*.42,tx=x+w/2,ty=base-h;
+    out+=`<path d="M${x.toFixed(1)} ${base} L${tx.toFixed(1)} ${ty.toFixed(1)} L${(x+w).toFixed(1)} ${base}Z" fill="${c}"/><path d="M${(tx-w*.16).toFixed(1)} ${(ty+h*.24).toFixed(1)} L${tx.toFixed(1)} ${ty.toFixed(1)} L${(tx+w*.16).toFixed(1)} ${(ty+h*.24).toFixed(1)}Z" fill="#fff" opacity=".85"/>`}
+    out+=`<rect x="0" y="${base-1}" width="1240" height="${150-base}" fill="${c}"/>`});
+  [[150,.95],[340,.85],[520,1.12],[740,.98],[920,.86],[1100,1.04]].forEach(([x,k],i)=>out+=decoTree(x,140,k,i));
+  return out+`<path class="sg" d="M0 136 Q40 128 80 136 T160 136 T240 136 T320 136 T400 136 T480 136 T560 136 T640 136 T720 136 T800 136 T880 136 T960 136 T1040 136 T1120 136 T1200 136 T1280 136 V150 H0Z"/>`};
+/* neige : une couche fixe, au-dessus de la page mais sous la barre d'onglets ; jamais pendant une série */
+function snowLayer(){if(document.querySelector('body>.snow'))return;const d=document.createElement('div');d.className='snow';d.setAttribute('aria-hidden','true');let h='';
+  for(let i=0;i<28;i++){const sz=3+Math.random()*5,dur=7+Math.random()*8;h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:${(-Math.random()*dur).toFixed(1)}s;--sw:${(10+Math.random()*30).toFixed(0)}px;opacity:${(.55+Math.random()*.45).toFixed(2)}"></i>`}
+  d.innerHTML=h;document.body.appendChild(d)}
+const flakes=n=>{let h='';for(let i=0;i<n;i++){const sz=3+Math.random()*5,dur=4+Math.random()*4;h+=`<i class="flk" style="left:${(Math.random()*100).toFixed(1)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;animation-duration:${dur.toFixed(1)}s;animation-delay:${(-Math.random()*dur).toFixed(1)}s;--sw:${(10+Math.random()*24).toFixed(0)}px"></i>`}return h};
+const giftSVG=()=>`<svg class="chest gift" viewBox="0 0 120 110" aria-hidden="true"><g class="glow"><circle cx="60" cy="52" r="46" fill="#ffe08a" opacity=".45"/></g>
+  <rect x="18" y="54" width="84" height="48" rx="6" fill="#d7262e"/><rect x="18" y="54" width="84" height="8" fill="#b81e26"/><rect x="54" y="54" width="12" height="48" fill="#f5b82e"/>
+  <g class="lid"><rect x="12" y="40" width="96" height="18" rx="5" fill="#d7262e"/><rect x="54" y="40" width="12" height="18" fill="#f5b82e"/><path d="M60 40 C48 22 28 26 36 37 C41 42 52 42 60 40Z M60 40 C72 22 92 26 84 37 C79 42 68 42 60 40Z" fill="#f5b82e" stroke="#c98a0b" stroke-width="1.5"/><circle cx="60" cy="40" r="5" fill="#c98a0b"/></g></svg>`;
+const boxSVG=()=>xmas()?giftSVG():chestSVG();
 /* ---------- onglets : Accueil, Leçons, S’entraîner, Plus ---------- */
 const TABS=[['home','Accueil','<path d="M4 11.5 12 4l8 7.5V20h-5.5v-5.5h-5V20H4z"/>'],['lessons','Leçons','<path d="M3.5 5.5h6a2.5 2.5 0 0 1 2.5 2.5v12a2 2 0 0 0-2-2H3.5zM20.5 5.5h-6A2.5 2.5 0 0 0 12 8v12a2 2 0 0 1 2-2h6.5z"/>'],['train','S’entraîner','<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>'],['more','Plus','<path d="M4 7h16M4 12h16M4 17h16"/>']];
 const TABOF={home:'home',lessons:'lessons',theme:'lessons',train:'train',exam:'train',bank:'train',more:'more',lexique:'more',sync:'more',credits:'more',journal:'more',reset:'more',profil:'more'};
@@ -1334,11 +1391,12 @@ function home(){
   return `<header class="band hdr"><div class="wrap">
   <div class="hrow"><h1>Permis de chasser</h1><div class="chips"><span class="chip" title="Jours d’affilée avec l’objectif du jour atteint">${flame(streakNow()>0&&S.last===today())} <b>${streakNow()}</b> j</span><button class="chip gl" data-view="profil" aria-label="${glands()} glands : la garde-robe d’Hubert">${acorn()} <b>${glands()}</b></button><span class="chip"><b>${xp()}</b> XP</span></div></div>
   <div class="goal"><span>Objectif du jour</span>${meter(Math.min(dc,goal()),0,goal())}<b>${Math.min(dc,goal())}/${goal()}${dc>=goal()?' ✓':''}</b></div></div>
-  <svg class="forest" viewBox="0 0 1240 102" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1010" cy="54" r="28" fill="#ff5f0f"/>${trees()}</svg></header>
+  ${xmas()?`<svg class="forest xm" viewBox="0 0 1240 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${xmasForest()}</svg>`:`<svg class="forest" viewBox="0 0 1240 102" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1010" cy="54" r="28" fill="#ff5f0f"/>${trees()}</svg>`}</header>
  <main class="band"><div class="wrap">
   ${banners(ok,ko)}
+  ${NEWGIFT?`<div class="banner xmb"><div><b>${xmasWish()}</b><p>Hubert a reçu un bonnet de Noël en cadeau. Il est rangé dans sa garde-robe.</p></div><div class="btns"><button class="btn ghost" data-dismissgift>OK</button><button class="btn or" data-view="profil">Voir</button></div></div>`:''}
   ${NEWB.length||NEWR!=null?`<div class="banner"><div><b>${NEWR!=null?`Nouveau rang : ${esc(RANKS[NEWR][1])} !`:'Nouveaux badges !'}</b><p>${NEWB.length?`${NEWB.map(id=>{const b=BADGES.find(x=>x[0]===id);return b?esc(b[2]):''}).join(' · ')} · `:''}des glands t’attendent pour la garde-robe d’Hubert.</p></div><div class="btns"><button class="btn ghost" data-dismissnew>OK</button><button class="btn or" data-view="profil">Voir</button></div></div>`:''}
-  ${Object.keys(S.p).length||Object.keys(S.read).length?(()=>{const c=coach();return `<div class="coach">${hub(c.m,'md')}<div class="bub">${c.t}${c.chest?' <button class="btn or sm" data-chest>Ouvrir le coffre</button>':c.shop?' <button class="btn sm" data-view="profil">Voir la garde-robe</button>':''}</div></div>`})():''}
+  ${Object.keys(S.p).length||Object.keys(S.read).length?(()=>{const c=coach();return `<div class="coach">${hub(c.m,'md')}<div class="bub">${c.t}${c.chest?` <button class="btn or sm" data-chest>${xmas()?'Ouvrir le cadeau':'Ouvrir le coffre'}</button>`:c.shop?' <button class="btn sm" data-view="profil">Voir la garde-robe</button>':''}</div></div>`})():''}
   ${!Object.keys(S.p).length&&!Object.keys(S.read).length?`<section class="hello"><div class="hhub">${hub('wink','md','Hubert, le sanglier')}<div><b>Salut, moi c’est Hubert !</b><p>Je t’accompagne jusqu’au permis. Voici comment ça marche :</p></div></div><ol><li><b>Lis une leçon</b> : 5 minutes, avec photos et schémas.</li><li><b>Fais la série du jour</b> : 10 questions ; tes erreurs reviennent jusqu’à ce qu’elles soient acquises.</li><li><b>Passe un examen blanc</b> quand tu te sens prêt : 10 questions notées comme le jour J.</li></ol></section>`:''}
   <section class="hsec" aria-labelledby="h-auj"><h2 class="sh" id="h-auj">Aujourd’hui</h2>
   <div class="today">
@@ -1417,6 +1475,7 @@ function moreTab(){
   <section class="hsec"><h2 class="sh">Réglages</h2><div class="sets">
    <div class="set"><span id="l-goal">Objectif du jour</span><div class="seg" role="radiogroup" aria-labelledby="l-goal">${GOALS.map(g=>`<button role="radio" aria-checked="${goal()===g}" data-goal="${g}">${g}</button>`).join('')}</div></div>
    <div class="set"><span id="l-thm">Thème</span><div class="seg" role="radiogroup" aria-labelledby="l-thm">${[['auto','Auto'],['light','Clair'],['dark','Sombre']].map(([k,n])=>`<button role="radio" aria-checked="${THM===k}" data-thm="${k}">${n}</button>`).join('')}</div></div>
+   ${xmasSeason()?`<div class="set"><span id="l-noel">Décor de Noël</span><div class="seg" role="radiogroup" aria-labelledby="l-noel"><button role="radio" aria-checked="${xmas()}" data-noel="1">Oui</button><button role="radio" aria-checked="${!xmas()}" data-noel="0">Non</button></div></div>`:''}
    <div class="set"><span id="l-sfx">Sons</span><div class="seg" role="radiogroup" aria-labelledby="l-sfx"><button role="radio" aria-checked="${SFX}" data-sfx="1">Oui</button><button role="radio" aria-checked="${!SFX}" data-sfx="0">Non</button></div></div>
    <div class="set"><span id="l-vib">Vibrations</span><div class="seg" role="radiogroup" aria-labelledby="l-vib"><button role="radio" aria-checked="${VIB}" data-vib="1">Oui</button><button role="radio" aria-checked="${!VIB}" data-vib="0">Non</button></div></div>
    <p class="sethint">L’objectif du jour suit ton compte sur tous tes appareils ; le thème, les sons et les vibrations restent propres à cet appareil. « Auto » suit le réglage clair ou sombre de l’appareil.</p></div></section>
@@ -1688,6 +1747,7 @@ function render(){
   if(v==='reset'&&view.step===2){if(!rzAt)rzAt=Date.now();setTimeout(()=>{const x=app.querySelector('[data-rz="2"]');if(x)x.disabled=false},Math.max(0,1200-(Date.now()-rzAt)))}
   if(v==='sync'&&!SY.code)syFill();
   afterRender();celebrate();
+  {const on=xmas()&&view.v!=='quiz'&&!RM();if(on)snowLayer();document.documentElement.classList.toggle('snowing',on)}
   if(v==='quiz'&&L&&L.rv==null&&!L.checked&&L.auto!==L.i){const q=BY[L.ids[L.i]];L.auto=L.i;if(q&&q.snd&&hasSnd(q.snd)&&!AUk)playSnd(q.snd)}
   if(v==='lesson'&&isNat(view.t))warmSnd([...app.querySelectorAll('[data-play]')].map(b=>b.dataset.play));
   paintPlay();
@@ -1722,6 +1782,8 @@ app.addEventListener('click',e=>{
   if(d.wear){const it=ITEM[d.wear],g=G();if(it&&g.own[it.id]){g.wear=Object.assign({},g.wear,{[it.slot]:it.id,t:Date.now()});save();sfx('tap');hap('sel')}return render()}
   if(d.unwear){const g=G();if(d.unwear!=='neck'){g.wear=Object.assign({},g.wear,{[d.unwear]:'',t:Date.now()});save();hap('sel')}return render()}
   if('dismissnew' in d){NEWB=[];NEWR=null;return render()}
+  if('dismissgift' in d){NEWGIFT=false;return render()}
+  if(d.noel!=null){XMSET=d.noel==='1'?'':'off';try{localStorage.setItem('chasse-noel',XMSET)}catch(e){}hap('sel');return render()}
   if(d.rv!=null&&L){if(d.rv==='cur'){L.rv=null;view={v:'quiz'}}else if(d.rv==='end'){L.rv=null;view={v:'result'}}else{L.rv=+d.rv;L.lexOpen=null;view={v:'quiz'}}render();scrollTo(0,0);return}
   if(d.rz==='1'){rzAt=Date.now();view={v:'reset',step:2};render();scrollTo(0,0);return}
   if(d.rz==='2'){if(view.step!==2||Date.now()-rzAt<1200)return;return resetAll()}
@@ -1763,7 +1825,7 @@ document.addEventListener('keydown',e=>{
 const hot=window.claude&&window.claude.hot;
 try{hot&&hot.snapshot&&hot.snapshot(()=>JSON.parse(JSON.stringify({view,L,prev})))}catch(e){}
 const boot=d=>{try{if(d&&d.view&&typeof d.view.v==='string'){view=d.view;L=d.L||null;prev=d.prev||{v:'home'};if((view.v==='quiz'||view.v==='result')&&(!L||!Array.isArray(L.ids)||!L.ids.every(id=>BY[id]))){view={v:'home'};L=null}}}catch(e){view={v:'home'};L=null}
-  lsSet(LS,S);awards();render();if(!(d&&d.view))intro();connect();setTimeout(preload,200)};
+  lsSet(LS,S);awards();xmasGift();render();if(!(d&&d.view))intro();connect();setTimeout(preload,200)};
 if(hot&&typeof hot.ready==='function')hot.ready(boot);else boot(hot&&hot.data);
 try{document.fonts&&document.fonts.ready.then(fitNow)}catch(e){}
 }}
