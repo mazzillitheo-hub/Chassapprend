@@ -490,6 +490,44 @@ h2.sh{font-size:28px;margin:0 0 10px}.hsec .h2row h2.sh{margin:0}.empty{color:va
 .ranks li.next b{color:var(--mute)}
 .rkup .grow{display:flex;align-items:center;gap:4px;flex:none}.rkup .grow .old{opacity:.65}.rkup .grow .arr{font:800 26px system-ui;color:var(--or)}
 @media(max-width:420px){.coach .hub.md,.rhero .hub.md{width:72px}.prof .phero .hub.lg{width:104px}}
+
+/* animation d'ouverture : chute 0-0,4 s, atterrissage, course sur place en dérapant 0,8-1,55 s, départ à droite, puis l'accueil glisse */
+.intro{position:fixed;inset:0;z-index:90;overflow:hidden;transition:opacity .2s ease}
+.intro.out{opacity:0}
+.ipanel{position:absolute;inset:0;background:#7fae5b;display:grid;place-items:center}
+.ibox{display:grid;justify-items:center;gap:2px;transform:translateY(-5%)}
+.ihole{width:min(44vw,176px);aspect-ratio:200/210;margin-bottom:8px}
+.ihub{position:absolute;left:50%;top:30%;width:min(44vw,176px);aspect-ratio:200/210;animation:iGo .6s 1.55s cubic-bezier(.5,0,.75,.75) forwards}
+.ihub>span{position:absolute;inset:0;line-height:0}.ihub svg{width:100%;height:100%;overflow:visible}
+.intro .boar .bod,.intro .boar .eyes{animation:none!important}
+.iv1{animation:iDrop .4s cubic-bezier(.55,0,1,.45) both,iHide 0s .4s forwards}
+.iv2{opacity:0;transform-origin:50% 96%;animation:iLand .42s .4s cubic-bezier(.3,1.5,.5,1) forwards,iHide 0s .8s forwards}
+.iv3{opacity:0;transform-origin:50% 96%;animation:iShow 0s .8s forwards,iLean .14s .8s ease-out forwards}
+.iv3 svg{animation:iJit .09s .8s linear infinite alternate}
+.iv3 .feet rect{transform-box:fill-box;transform-origin:50% 10%;animation:iLeg .18s .8s linear infinite}
+.iv3 .feet rect+rect{animation-delay:.89s}
+.iv3 .wheel{animation:iWheel .18s .8s linear infinite}
+.dust{position:absolute;bottom:0;width:20%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.6);opacity:0;animation:iDust .5s .4s ease-out forwards}
+.dust.l{left:8%;--dx:-40%}.dust.r{right:8%;--dx:40%}
+.puff{position:absolute;bottom:-2%;left:14%;width:22%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.75);opacity:0;animation:iPuff .36s .8s ease-out infinite}
+.puff.p2{animation-delay:.92s;bottom:2%;width:18%}.puff.p3{animation-delay:1.04s;bottom:-4%;width:15%}
+.spd{position:absolute;left:-26%;height:5px;border-radius:3px;background:rgba(255,255,255,.8);opacity:0;animation:iSpd .6s 1.55s ease-out forwards}
+.spd.s1{top:36%;width:30%}.spd.s2{top:52%;width:42%;animation-delay:1.6s}.spd.s3{top:68%;width:26%;animation-delay:1.65s}
+.itl{font:800 clamp(32px,9vw,46px)/1 "Barlow Condensed",system-ui;color:#fff;letter-spacing:-.01em;text-shadow:0 2px 0 rgba(0,0,0,.14);opacity:0;animation:iUp .32s .56s ease-out both}
+.isub{color:#173a26;font-weight:700;font-size:15px;opacity:0;animation:iUp .32s .66s ease-out both}
+@keyframes iDrop{0%{transform:translateY(-130%) scaleY(1.08)}100%{transform:none}}
+@keyframes iHide{to{opacity:0}}
+@keyframes iShow{to{opacity:1}}
+@keyframes iLand{0%{opacity:1;transform:scale(1.16,.8)}45%{opacity:1;transform:scale(.95,1.07) translateY(-7%)}100%{opacity:1;transform:none}}
+@keyframes iLean{from{transform:rotate(0)}to{transform:rotate(9deg) translateX(-3%)}}
+@keyframes iJit{from{transform:translate(-1.5%,0)}to{transform:translate(1.5%,-1.5%)}}
+@keyframes iLeg{0%{transform:rotate(38deg) scaleY(.9)}25%{transform:rotate(0) translateY(-18%) scaleY(.75)}50%{transform:rotate(-38deg) scaleY(.9)}75%{transform:rotate(0) translateY(4%) scaleY(1.05)}100%{transform:rotate(38deg) scaleY(.9)}}
+@keyframes iWheel{to{stroke-dashoffset:-30}}
+@keyframes iDust{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:translateX(var(--dx)) scale(1.5)}}
+@keyframes iPuff{0%{opacity:.85;transform:translateX(0) scale(.3)}100%{opacity:0;transform:translateX(-120%) translateY(-30%) scale(1.3)}}
+@keyframes iSpd{0%{opacity:0;transform:scaleX(.2);transform-origin:100% 50%}30%{opacity:.9}100%{opacity:0;transform:translateX(-40%) scaleX(1)}}
+@keyframes iGo{0%{transform:translateX(0)}100%{transform:translateX(85vw)}}
+@keyframes iUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.boar *,.combo,.flame.on,.chest,.chestwrap .chest,.bdg.new,.rkup,.hearts.hit{animation:none!important}.gbar i,.lbar .meter i,.chest .lid,.prize{transition:none!important}}
 </style>
 
@@ -1010,15 +1048,17 @@ function boarSVG(m='idle',opt={}){
     :m==='sleep'?arc('<path d="M64 100 Q76 108 88 100"/><path d="M112 100 Q124 108 136 100"/>')
     :m==='wow'?`<g class="eyes"><ellipse cx="76" cy="96" rx="16" ry="19" fill="#fff"/><ellipse cx="124" cy="96" rx="16" ry="19" fill="#fff"/><circle cx="76" cy="97" r="6.5" fill="${C.ink}"/><circle cx="124" cy="97" r="6.5" fill="${C.ink}"/><circle cx="78.5" cy="94" r="2.4" fill="#fff"/><circle cx="126.5" cy="94" r="2.4" fill="#fff"/></g>`
     :m==='wink'?`<g class="eyes"><ellipse cx="76" cy="98" rx="15" ry="17" fill="#fff"/><circle cx="79" cy="101" r="8.5" fill="${C.ink}"/><circle cx="82" cy="97" r="3" fill="#fff"/><path d="M111 102 Q124 88 137 102" fill="none" stroke="${C.ink}" stroke-width="6.5" stroke-linecap="round"/></g>`
+    :m==='run'?`<g class="eyes"><ellipse cx="76" cy="98" rx="15" ry="16" fill="#fff"/><ellipse cx="124" cy="98" rx="15" ry="16" fill="#fff"/><circle cx="84" cy="100" r="8" fill="${C.ink}"/><circle cx="132" cy="100" r="8" fill="${C.ink}"/><circle cx="86" cy="96" r="2.6" fill="#fff"/><circle cx="134" cy="96" r="2.6" fill="#fff"/></g>`
     :m==='sad'?open(1,6):open(3,3);
-  const B={idle:['M62 76 Q75 70 88 75','M112 75 Q125 70 138 76'],sad:['M62 80 Q74 76 88 70','M112 70 Q126 76 138 80'],wow:['M62 70 Q75 62 88 68','M112 68 Q125 62 138 70'],happy:['M62 78 Q75 72 88 77','M112 77 Q125 72 138 78'],cheer:['M62 76 Q75 68 88 74','M112 74 Q125 68 138 76'],sleep:['M64 84 Q76 82 88 84','M112 84 Q124 82 136 84'],wink:['M62 76 Q75 70 88 75','M112 79 Q125 75 138 80']}[m]||[];
+  const B={idle:['M62 76 Q75 70 88 75','M112 75 Q125 70 138 76'],sad:['M62 80 Q74 76 88 70','M112 70 Q126 76 138 80'],wow:['M62 70 Q75 62 88 68','M112 68 Q125 62 138 70'],happy:['M62 78 Q75 72 88 77','M112 77 Q125 72 138 78'],cheer:['M62 76 Q75 68 88 74','M112 74 Q125 68 138 76'],sleep:['M64 84 Q76 82 88 84','M112 84 Q124 82 136 84'],wink:['M62 76 Q75 70 88 75','M112 79 Q125 75 138 80'],run:['M62 74 Q76 74 90 82','M110 82 Q124 74 138 74']}[m]||[];
   const mouth={idle:`<path d="M88 160 Q100 168 112 160" fill="none" stroke="${C.ink}" stroke-width="4.5" stroke-linecap="round"/>`,
     wink:`<path d="M86 159 Q100 170 114 159" fill="none" stroke="${C.ink}" stroke-width="4.5" stroke-linecap="round"/>`,
     happy:`<path d="M83 157 Q100 158 117 157 Q114 177 100 178 Q86 177 83 157Z" fill="${C.ink}"/><path d="M90 170 Q100 164 110 170 Q106 177 100 177 Q94 177 90 170Z" fill="#F0706A"/>`,
     cheer:`<path d="M80 156 Q100 157 120 156 Q117 181 100 182 Q83 181 80 156Z" fill="${C.ink}"/><path d="M89 171 Q100 164 111 171 Q107 180 100 180 Q93 180 89 171Z" fill="#F0706A"/>`,
     sad:`<path d="M89 167 Q100 159 111 167" fill="none" stroke="${C.ink}" stroke-width="4.5" stroke-linecap="round"/>`,
     wow:`<ellipse cx="100" cy="166" rx="7" ry="8" fill="${C.ink}"/>`,
-    sleep:`<path d="M93 163 Q100 166 107 163" fill="none" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>`}[m]||'';
+    sleep:`<path d="M93 163 Q100 166 107 163" fill="none" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>`,
+    run:`<path d="M90 158 Q104 157 116 160 Q113 174 102 174 Q92 173 90 158Z" fill="${C.ink}"/><path d="M95 168 Q103 164 111 168 Q108 173 102 173 Q97 173 95 168Z" fill="#F0706A"/>`}[m]||'';
   const blush=m==='happy'||m==='cheer'||m==='wink'?`<ellipse cx="56" cy="124" rx="9" ry="6" fill="${C.blush}" opacity=".55"/><ellipse cx="144" cy="124" rx="9" ry="6" fill="${C.blush}" opacity=".55"/>`:'';
   const arms=m==='cheer'?`<g class="arms"><path d="M36 140 Q14 122 12 96" stroke="${C.furD}" stroke-width="18" stroke-linecap="round" fill="none"/><rect x="2" y="78" width="20" height="16" rx="7" fill="${C.hoof}"/><path d="M164 140 Q186 122 188 96" stroke="${C.furD}" stroke-width="18" stroke-linecap="round" fill="none"/><rect x="178" y="78" width="20" height="16" rx="7" fill="${C.hoof}"/></g>`:'';
   const zz=m==='sleep'?`<g class="zz" fill="${C.furD}" font-family="system-ui,sans-serif" font-weight="900"><text x="170" y="74" font-size="24">z</text><text x="184" y="52" font-size="17">z</text></g>`:'';
@@ -1031,7 +1071,7 @@ function boarSVG(m='idle',opt={}){
     :opt.bandana===false?'':`<g class="bandana"><path d="M40 166 Q100 190 160 166 L156 176 Q100 200 44 176Z" fill="${C.or}"/><path d="M78 180 Q100 188 122 180 L100 204Z" fill="${C.or}"/><path d="M78 180 Q100 188 122 180 L118 186 Q100 193 82 186Z" fill="${C.orD}" opacity=".55"/></g>`;
   return `<svg class="boar b-${m}" viewBox="${opt.head?'2 6 196 196':'0 0 200 210'}" xmlns="http://www.w3.org/2000/svg"${opt.label?` role="img" aria-label="${opt.label}"`:' aria-hidden="true" focusable="false"'}>
   ${opt.head?'':`<ellipse class="shadow" cx="100" cy="203" rx="${(54*RK.sz).toFixed(1)}" ry="6" fill="#000" opacity=".12"/>`}<g transform="translate(100 203) scale(${RK.sz}) translate(-100 -203)"><g class="bod">
-  <g class="feet"><rect x="64" y="182" width="26" height="20" rx="8" fill="${C.hoof}"/><rect x="110" y="182" width="26" height="20" rx="8" fill="${C.hoof}"/></g>
+  ${m==='run'?`<ellipse class="wheel" cx="100" cy="200" rx="50" ry="11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="16 14" opacity=".75"/><g class="feet"><rect x="62" y="170" width="24" height="36" rx="10" fill="${C.furD}"/><rect x="114" y="170" width="24" height="36" rx="10" fill="${C.furD}"/></g>`:`<g class="feet"><rect x="64" y="182" width="26" height="20" rx="8" fill="${C.hoof}"/><rect x="110" y="182" width="26" height="20" rx="8" fill="${C.hoof}"/></g>`}
   <g class="ears"><path class="earl" d="M50 74 Q30 44 38 24 Q60 30 80 58Z" fill="${C.furD}"/><path d="M50 64 Q40 46 44 34 Q58 40 68 56Z" fill="${C.snoutD}"/><path class="earr" d="M150 74 Q170 44 162 24 Q140 30 120 58Z" fill="${C.furD}"/><path d="M150 64 Q160 46 156 34 Q142 40 132 56Z" fill="${C.snoutD}"/></g>
   <path d="M100 42 C150 42 176 80 176 124 C176 168 146 192 100 192 C54 192 24 168 24 124 C24 80 50 42 100 42Z" fill="${C.fur}"/>
   <path d="M44 86 Q58 54 96 48" stroke="${C.hi}" stroke-width="9" stroke-linecap="round" fill="none" opacity=".7"/>${stripes}
@@ -1171,6 +1211,24 @@ function resultRewards(){const out=[],x=xp(),x0=L.xp0!=null?Math.min(+L.xp0,x):x
   out.push(`<div class="rcard"><div class="rrow"><b>Quêtes du jour</b>${L.newq&&L.newq.length?`<span class="qnew">${plural(L.newq.length,'quête accomplie','quêtes accomplies')} !</span>`:''}</div>${questsCard(L.q0)}</div>`);
   if(L.newb&&L.newb.length)out.push(`<div class="rcard"><b>${L.newb.length>1?'Nouveaux badges':'Nouveau badge'} · +${10*L.newb.length} ${acorn()}</b><div class="bdgs">${L.newb.map(id=>badgeTile(BADGES.find(b=>b[0]===id),1)).join('')}</div></div>`);
   return `<div class="rew">${out.join('')}</div>`}
+/* animation d'ouverture (~1 s) : Hubert, à son rang et dans sa tenue, tombe sur le vert de l'icône, rebondit, puis le titre apparaît.
+   Un toucher la passe. Pas d'animation si l'appareil demande moins d'animations, ni à la reprise à chaud, ni sous un navigateur piloté (tests). */
+function intro(){let force=false;try{force=localStorage.getItem('chasse-intro')==='force'}catch(e){}
+  if(!force&&(RM()||navigator.webdriver))return;
+  const rk=hubRk(),w=G().wear,o=document.createElement('div');o.className='intro';o.setAttribute('aria-hidden','true');
+  o.innerHTML=`<div class="ipanel"><div class="ibox"><div class="ihole"></div><b class="itl">Permis de chasser</b><span class="isub">avec Hubert</span></div></div><div class="ihub"><span class="iv1">${boarSVG('wow',{rk,wear:w})}</span><span class="iv2">${boarSVG('happy',{rk,wear:w})}</span><span class="iv3">${boarSVG('run',{rk,wear:w})}</span><i class="dust l"></i><i class="dust r"></i><i class="puff p1"></i><i class="puff p2"></i><i class="puff p3"></i><i class="spd s1"></i><i class="spd s2"></i><i class="spd s3"></i></div>`;
+  document.body.appendChild(o);const anims=[];let done=false;
+  /* Hubert est posé au-dessus de l'écran vert, à la place qui lui est gardée au-dessus du titre : l'écran peut partir sans l'emporter */
+  {const r=o.querySelector('.ihole').getBoundingClientRect(),h=o.querySelector('.ihub');h.style.left=r.left+'px';h.style.top=r.top+'px';h.style.width=r.width+'px';h.style.height=r.height+'px'}
+  const finish=()=>{if(done)return;done=true;anims.forEach(a=>{try{a.cancel()}catch(e){}});o.remove()};
+  const skip=()=>{if(done)return;o.classList.add('out');setTimeout(finish,220)};
+  o.addEventListener('click',skip);o.addEventListener('touchstart',skip,{passive:true});
+  setTimeout(()=>{if(!done)hap('tap')},400);
+  /* 1,55 s : Hubert démarre ; l'écran vert part vers la droite et l'accueil arrive de la gauche sur la même trajectoire, son bord juste derrière lui */
+  setTimeout(()=>{if(done)return;const D=600,E='cubic-bezier(.5,0,.75,.75)',pan=o.querySelector('.ipanel');
+    try{anims.push(pan.animate([{transform:'translateX(0)'},{transform:'translateX(100%)'}],{duration:D,easing:E,fill:'forwards'}));
+      [...app.children].forEach(el=>anims.push(el.animate([{transform:'translateX(-100%)'},{transform:'translateX(0)'}],{duration:D,easing:E,fill:'backwards'})))}catch(e){}
+    o.style.pointerEvents='none';setTimeout(finish,D+20)},1550)}
 let LASTM=null;
 function afterRender(){
   app.querySelectorAll('.gbar i[data-from]').forEach(i=>{const to=i.style.width,fr=i.dataset.from+'%';if(RM()||fr===to)return;i.style.transition='none';i.style.width=fr;requestAnimationFrame(()=>requestAnimationFrame(()=>{i.style.transition='';i.style.width=to}))});
@@ -1661,7 +1719,7 @@ document.addEventListener('keydown',e=>{
 const hot=window.claude&&window.claude.hot;
 try{hot&&hot.snapshot&&hot.snapshot(()=>JSON.parse(JSON.stringify({view,L,prev})))}catch(e){}
 const boot=d=>{try{if(d&&d.view&&typeof d.view.v==='string'){view=d.view;L=d.L||null;prev=d.prev||{v:'home'};if((view.v==='quiz'||view.v==='result')&&(!L||!Array.isArray(L.ids)||!L.ids.every(id=>BY[id]))){view={v:'home'};L=null}}}catch(e){view={v:'home'};L=null}
-  lsSet(LS,S);awards();render();connect();setTimeout(preload,200)};
+  lsSet(LS,S);awards();render();if(!(d&&d.view))intro();connect();setTimeout(preload,200)};
 if(hot&&typeof hot.ready==='function')hot.ready(boot);else boot(hot&&hot.data);
 try{document.fonts&&document.fonts.ready.then(fitNow)}catch(e){}
 }}
