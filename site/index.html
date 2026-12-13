@@ -538,6 +538,36 @@ h2.sh{font-size:28px;margin:0 0 10px}.hsec .h2row h2.sh{margin:0}.empty{color:va
 @keyframes iGo{0%{transform:translateX(0)}100%{transform:translateX(85vw)}}
 @keyframes iUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
+
+/* photos agrandissables */
+.qcard .qimg,.sndcard{position:relative}
+.qcard .qimg img,.sndcard img{cursor:zoom-in}
+.qcard .qimg::after{content:"";position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:8px;background:rgba(0,0,0,.42) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/18px no-repeat;pointer-events:none}
+.zoom{position:fixed;inset:0;z-index:95;background:#060a08;display:flex;flex-direction:column;opacity:0;transition:opacity .18s ease}
+.zoom.in{opacity:1}
+.zsc{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 60px) 10px calc(env(safe-area-inset-bottom,0px) + 12px)}
+@media(min-aspect-ratio:1/1){.zoom.multi:not(.solo) .zsc{flex-direction:row}}
+.zpane{flex:1 1 0;min-height:0;min-width:0;display:flex;flex-direction:column;gap:6px}
+.zoom.solo .zpane:not(.on){display:none}
+.zimg{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;-webkit-overflow-scrolling:touch}
+.zimg img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+.zoom.multi .zpane.ok img{border:3px solid var(--ok)}.zoom.multi .zpane.ko img{border:3px solid var(--ko)}
+.zoom.z2 .zimg{display:block}.zoom.z2 .zimg img{max-width:none;max-height:none;width:200%;border-radius:0;cursor:zoom-out}
+.zcap{color:#e9f0eb;font-size:14px;display:grid;gap:2px;text-align:center;flex:none}
+.zcap .lb{font-weight:700;color:#fff}.zcap .lb b{font-weight:800}.zcap .cr{font-size:12px;opacity:.75}
+.zoom.multi .zpane.ok .lb{color:#8fd49c}.zoom.multi .zpane.ko .lb{color:#ff9b8a}
+.zx{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;cursor:pointer}
+.zcmp{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;display:none;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.16);color:#fff;font:700 15px system-ui;cursor:pointer}
+.zoom.multi.solo .zcmp{display:block}
+.zhint{position:absolute;top:calc(env(safe-area-inset-top,0px) + 22px);left:16px;right:70px;color:rgba(255,255,255,.7);font-size:13px;pointer-events:none}
+.zoom.multi.solo .zhint{left:140px}
+/* comparaison sous le corrigé d'une question écrite */
+.fbduo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:10px 0 4px}.fbduo.one{grid-template-columns:minmax(0,260px)}.fbduo figcaption{display:grid;gap:1px;min-width:0}
+.fbduo .qimg{margin:0;display:grid;gap:3px;min-width:0}
+.fbduo .qimg img{width:100%;height:auto;flex:none;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:3px solid var(--ok);background:#0f1712}
+.fbduo .ko img{border-color:var(--ko)}
+.fbduo .lb{font:700 13px/1.25 system-ui,sans-serif;color:var(--ok)}.fbduo .ko .lb{color:var(--ko)}
+.fbduo .cr{display:block;font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 /* thème de Noël */
 .forest.xm{height:88px;margin-top:10px;width:calc(100% + max(5vw,16px,env(safe-area-inset-left,0px)) + max(5vw,16px,env(safe-area-inset-right,0px)));margin-left:calc(-1*max(5vw,16px,env(safe-area-inset-left,0px)));max-width:none}
 @media(min-width:700px){.hdr .forest.xm{height:120px}}
@@ -580,6 +610,7 @@ html.pushing,html.pushing body{overflow-x:hidden!important}
 <script src="d-nature-photos.js"></script>
 <script src="d-nature-sons.js"></script>
 <script src="d-sons-photos.js"></script>
+<script src="d-photos-choix.js"></script>
 <script>
 try{document.documentElement.lang='fr'}catch(e){}
 {
@@ -608,6 +639,10 @@ const goal=()=>S&&S.cfg&&GOALS.includes(S.cfg.goal)?S.cfg.goal:15;
 
 /* ---------- données ---------- */
 const SP=window.SPECIES&&typeof window.SPECIES==='object'?window.SPECIES:{};
+/* photos ajoutées pour montrer l’animal (ou la plante) choisi par erreur : window.XPH (d-photos-choix.js), et photos des cris déjà dans l’appli */
+{const X=window.XPH||{},SX=window.SNDPH||{},RE={'Caille des blés':'caille','Oie cendrée':'oie','Hibou moyen-duc':'moyenduc','Grive musicienne':'grive','Pinson des arbres':'pinson','Loriot d’Europe':'loriot'};
+  const add=(lab,p)=>{if(p&&p.f&&!SP['x:'+lab])SP['x:'+lab]={n:lab,f:p.f,w:p.w,h:p.h,cr:p.cr}};
+  Object.keys(X).forEach(l=>add(l,X[l]));Object.keys(RE).forEach(l=>add(l,SX[RE[l]]))}
 const hasImg=k=>!!(SP[k]&&SP[k].f);
 /* ---------- préchargement : toutes les photos sont téléchargées au démarrage, gardées en mémoire et dans le navigateur (IndexedDB),
    pour ne plus jamais attendre le réseau pendant une série (train, zone blanche) ---------- */
@@ -1034,6 +1069,11 @@ const capF=t=>t.replace(/^Une? (.)/,(m,c)=>c.toUpperCase());
 const duo=(q,wk,j)=>{const tr=q.sid==='traces',lab=q.o[j],a=!tr&&LBL?LBL[lab]:null,nw=a?spName(a):capF(lab),ng=tr?capF(q.o[q.a]):spName(q);
   const f=(k,cls,t,n,alt)=>{const p=curPh(k);return `<figure class="qimg ${cls}"><img${schC(k)} src="${esc(srcOf(p))}" alt="${esc(alt)}"><figcaption><span class="lb">${t} : <b>${esc(nb(n))}</b></span><span class="cr">${creditP(p)}</span></figcaption></figure>`};
   return `<div class="duo">${f(q.img,'ok','Bonne réponse',ng,(tr?'Empreinte : ':'')+ng)}${f(wk,'ko','Ta réponse',nw,(tr?'Empreinte : ':'')+nw)}</div>`};
+/* question écrite ratée : la photo de ce qui a été choisi, à côté de la bonne réponse quand c’en est une aussi */
+const phKey=lab=>{if(!LBL)mkLBL();const a=LBL[lab];return a&&a.img&&hasImg(a.img)?a.img:spByName(lab)};
+const textDuo=(q,j)=>{if(j==null||j===q.a||q.sid==='traces')return '';const wk=phKey(q.o[j]);if(!wk)return '';const gk=phKey(q.o[q.a]);
+  const f=(k,cls,t,lab)=>{const p=curPh(k);return `<figure class="qimg ${cls}"><img src="${esc(srcOf(p))}" alt="${esc(capF(lab))}" loading="lazy"><figcaption><span class="lb">${t} : <b>${esc(nb(capF(lab)))}</b></span><span class="cr">${creditP(p)}</span></figcaption></figure>`};
+  return `<div class="fbduo${gk&&gk!==wk?'':' one'}">${gk&&gk!==wk?f(gk,'ok','Bonne réponse',q.o[q.a]):''}${f(wk,'ko','Ta réponse',q.o[j])}</div>`};
 const ST=['Chassable en saison','Avec bracelet ou quota','Protégé'],STC=['gib','cond','pro'];
 const fiches=()=>`<div class="fiches">${RECO.map(e=>`<div class="fc" data-k="${esc(e.k)}">${hasImg(e.k)?`<img data-i="0" src="${esc(imgSrc(e.k))}" alt="${esc(spName(e.a))}">${minis(e.k)}`:''}<div class="fcb"><b>${esc(spName(e.a))}</b><span class="badge ${STC[e.b.a]||'gib'}">${ST[e.b.a]||''}</span>${keyList(e.a)}</div></div>`).join('')}</div>`;
 function credits(){const ks=Object.keys(SP).filter(k=>hasImg(k)&&!SP[k].sch),rows=ks.flatMap(k=>phs(k).map(p=>[k,p]));
@@ -1656,7 +1696,7 @@ function quiz(){
   const opts=`<div class="opts${vis&&q.o.length===4?' two':''}" role="group" aria-label="Réponses">${ord.map((j,n)=>{let c='';if(fbk){if(j===q.a)c='good';else if(j===PK)c='bad';c+=' dis'}else if(j===PK)c='sel';return `<button class="opt ${c}" data-opt="${j}"${fbk&&!RV?' data-cont':''} aria-pressed="${j===PK}"><span class="k">${'ABCD'[n]}</span><span>${esc(nb(q.o[j]))}</span></button>`}).join('')}</div>`;
   const rdl=fbk&&!ok&&!rk?`<p class="rdl"><button class="lnk" data-lesson="${q.tid}.${q.sid}">Relire la leçon : ${esc(sOf(q.tid,q.sid).n)}</button></p>`:'';
   const cbn=!RV&&ok&&L.cbAt===I?`<div class="combo" role="status">Combo ×${L.combo} <b>+10 XP</b></div>`:'';
-  const fbh=fbk?`<div class="fb ${ok?'good':'bad'}"${RV?'':' data-cont'}><div class="fbt">${RV?'':hub(ok?(cbn?'wow':'happy'):'sad','sm')}<div><h3 role="heading" aria-level="2">${ok?'Exact !':'Pas tout à fait.'}</h3>${RV?'':`<span class="cheer">${ok?pickL(OKL,I+L.good):pickL(KOL,I)}</span>`}</div></div>${cbn}${RV&&!ok?`<p class="you">Ta réponse : ${esc(nb(q.o[PK]))}</p>`:''}<p>${ok?'':`Réponse : ${esc(nb(q.o[q.a]))}. `}${esc(nb(expl(q)))}</p>${!ok&&q.snd&&hasSnd(q.snd)&&PK!=null&&sndOf(q.o[PK])?'<p class="again">Écoute les deux cris en haut, l’un après l’autre, pour bien faire la différence.</p>':''}${vis?'':ficheBox(q)+(ok?'':wrongFiche(q,PK,'fiche'))+lexBox(q,PK)}${again}${rdl}</div>`:'';
+  const fbh=fbk?`<div class="fb ${ok?'good':'bad'}"${RV?'':' data-cont'}><div class="fbt">${RV?'':hub(ok?(cbn?'wow':'happy'):'sad','sm')}<div><h3 role="heading" aria-level="2">${ok?'Exact !':'Pas tout à fait.'}</h3>${RV?'':`<span class="cheer">${ok?pickL(OKL,I+L.good):pickL(KOL,I)}</span>`}</div></div>${cbn}${RV&&!ok?`<p class="you">Ta réponse : ${esc(nb(q.o[PK]))}</p>`:''}<p>${ok?'':`Réponse : ${esc(nb(q.o[q.a]))}. `}${esc(nb(expl(q)))}</p>${!ok&&q.snd&&hasSnd(q.snd)&&PK!=null&&sndOf(q.o[PK])?'<p class="again">Écoute les deux cris en haut, l’un après l’autre, pour bien faire la différence.</p>':''}${vis?'':(ok||(q.snd&&hasSnd(q.snd))?'':textDuo(q,PK))+ficheBox(q)+(ok?'':wrongFiche(q,PK,'fiche'))+lexBox(q,PK)}${again}${rdl}</div>`:'';
   /* corrigé d’une question à image : les mots à connaître s’ouvrent depuis la barre du haut, jamais sous le doigt qui vient de répondre */
   const lx=fbk&&vis?lexFor(q,PK,(q.k||[]).join(' ')+' '+((PK!=null&&PK!==q.a&&q.sid==='traces'&&(window.KTX_TRACES||{})[q.o[PK]])||[]).join(' ')):[];
   const lexOpen=lx.length&&L.lexOpen===I;
@@ -1764,7 +1804,34 @@ app.addEventListener('toggle',()=>fitNow(),true);
 function go(v){view=v;if(v.v!=='quiz'&&v.v!=='result')L=null;render();scrollTo(0,0)}
 function nav(v){if(view.v!=='quiz'&&view.v!=='result')prev=view;go(v)}
 let tap={j:-1,t:0,lock:0},ckAt=0;
+/* photo agrandie, en plein écran. Dans un corrigé raté, les deux photos ensemble pour comparer (bonne réponse en vert, ta réponse en rouge) :
+   toucher l’une l’affiche seule, un nouveau toucher zoome ×2 à cet endroit ; « Comparer » revient aux deux ; la croix ferme */
+function openZoom(img){
+  const box=img.closest('.duo,.fbduo,.sndcmp'),items=[];
+  const capOf=h=>{if(!h)return '';const fc=h.querySelector('figcaption');if(fc)return fc.innerHTML;const b=h.querySelector('.snd b');return b?b.innerHTML.replace('<span class="lb">','<span class="lb">').replace(/<\/span>/,' : </span>'):''};
+  (box?[...box.querySelectorAll('img')]:[img]).forEach(im=>{const h=im.closest('figure,.sndcard');items.push({src:im.currentSrc||im.src,alt:im.alt||'',cap:capOf(h)||(im.alt?`<span class="lb">${esc(im.alt)}</span>`:''),ko:!!h&&(h.classList.contains('ko')||h.classList.contains('bad')),me:im===img})});
+  const multi=items.length>1,o=document.createElement('div');o.className='zoom'+(multi?' multi':'');o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',multi?'Comparer les photos':'Photo agrandie');
+  o.innerHTML=`<div class="zsc">${items.map((it,n)=>`<div class="zpane ${multi?(it.ko?'ko':'ok'):''}" data-n="${n}"><div class="zimg"><img src="${esc(it.src)}" alt="${esc(it.alt)}"></div>${it.cap?`<div class="zcap">${it.cap}</div>`:''}</div>`).join('')}</div>
+    <button class="zx" aria-label="Fermer">✕</button>${multi?'<button class="zcmp">Comparer</button>':''}<span class="zhint">${multi?'Touche une photo pour l’agrandir':'Touche la photo pour zoomer'}</span>`;
+  document.body.appendChild(o);hap('sel');requestAnimationFrame(()=>o.classList.add('in'));
+  const hint=o.querySelector('.zhint'),setHint=()=>{hint.textContent=o.classList.contains('z2')?'':multi&&!o.classList.contains('solo')?'Touche une photo pour l’agrandir':'Touche la photo pour zoomer'};
+  const solo=n=>{o.classList.add('solo');o.querySelectorAll('.zpane').forEach(p=>p.classList.toggle('on',+p.dataset.n===n));setHint()};
+  const compare=()=>{o.classList.remove('solo','z2');o.querySelectorAll('.zpane').forEach(p=>p.classList.remove('on'));setHint()};
+  const close=()=>{o.classList.remove('in');setTimeout(()=>o.remove(),180);document.removeEventListener('keydown',key)};
+  const back=()=>{if(o.classList.contains('z2')){o.classList.remove('z2');setHint()}else if(multi&&o.classList.contains('solo'))compare();else close()};
+  const key=e=>{if(e.key==='Escape')back()};document.addEventListener('keydown',key);o.__back=back;
+  o.addEventListener('click',e=>{e.stopPropagation();if(e.target.closest('.zx'))return close();if(e.target.closest('.zcmp')){hap('sel');return compare()}
+    const im=e.target.closest('.zimg img');
+    if(!im)return back();
+    const pane=im.closest('.zpane');
+    if(multi&&!o.classList.contains('solo')){hap('sel');return solo(+pane.dataset.n)}
+    const r=im.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,sc=pane.querySelector('.zimg');o.classList.toggle('z2');setHint();
+    if(o.classList.contains('z2'))requestAnimationFrame(()=>{sc.scrollLeft=fx*sc.scrollWidth-sc.clientWidth/2;sc.scrollTop=fy*sc.scrollHeight-sc.clientHeight/2})});
+  if(!multi)solo(0);
+  setTimeout(()=>{const b=o.querySelector('.zx');b&&b.focus()},50)}
+window.__closeZoom=()=>{const z=document.querySelector('.zoom');if(z&&z.__back){z.__back();return true}return false};
 app.addEventListener('click',e=>{
+  const zi=view.v==='quiz'&&e.target.closest('.qimg img,.sndcard img,.fbduo img');if(zi){openZoom(zi);return}
   /* réponse validée : un nouveau tap n’importe où sur la question (là où était le doigt ou le curseur), au moins une demi-seconde après, passe à la suite */
   const cont=e.target.closest('[data-cont]');
   if(cont&&L&&L.rv==null&&L.checked&&L.mode!=='exam'&&view.v==='quiz'&&!e.target.closest('a,input,select,textarea,details,.lbar,.lexsheet,[data-quit],[data-next],[data-play]')){const now=Date.now();if(now-ckAt>=500){tap={j:-1,t:0,lock:now+350};next()}return}
