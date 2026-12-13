@@ -553,6 +553,8 @@ html.snowing .snow{display:block}
 @keyframes snowfall{0%{transform:translate3d(0,-2vh,0)}50%{transform:translate3d(var(--sw),52vh,0)}100%{transform:translate3d(0,106vh,0)}}
 .banner.xmb{border-color:#d7262e}
 
+/* pendant le glissement, l'accueil arrive de la droite : rien ne doit déborder (sinon le téléphone dézoome) */
+html.pushing,html.pushing body{overflow-x:hidden!important}
 .intro.xm .ihole{margin-bottom:30px}
 .ignd{position:absolute;left:0;right:0;height:34px;pointer-events:none}.ignd svg{display:block;width:100%;height:100%}
 .spr{position:absolute;left:20%;bottom:0;border-radius:50%;background:#fff;opacity:0;animation:spray .55s linear infinite;z-index:2}
@@ -1287,14 +1289,15 @@ function intro(){let force=false;try{force=localStorage.getItem('chasse-intro')=
   document.body.appendChild(o);const anims=[];let done=false;
   /* Hubert est posé au-dessus de l'écran vert, à la place qui lui est gardée au-dessus du titre : l'écran peut partir sans l'emporter */
   {const r=o.querySelector('.ihole').getBoundingClientRect(),h=o.querySelector('.ihub');h.style.left=r.left+'px';h.style.top=r.top+'px';h.style.width=r.width+'px';h.style.height=r.height+'px';const gd=o.querySelector('.ignd');if(gd)gd.style.top=(r.bottom-15)+'px'}
-  const finish=()=>{if(done)return;done=true;anims.forEach(a=>{try{a.cancel()}catch(e){}});o.remove()};
+  const finish=()=>{if(done)return;done=true;anims.forEach(a=>{try{a.cancel()}catch(e){}});o.remove();document.documentElement.classList.remove('pushing')};
   const skip=()=>{if(done)return;o.classList.add('out');setTimeout(finish,220)};
   o.addEventListener('click',skip);o.addEventListener('touchstart',skip,{passive:true});
   setTimeout(()=>{if(!done)hap('tap')},400);
-  /* 1,6 s : Hubert démarre ; l'écran vert part vers la droite et l'accueil arrive de la gauche sur la même trajectoire, son bord juste derrière lui */
-  setTimeout(()=>{if(done)return;const D=600,E='cubic-bezier(.5,0,.75,.75)',pan=o.querySelector('.ipanel');
-    try{[pan,o.querySelector('.ignd')].filter(Boolean).forEach(el=>anims.push(el.animate([{transform:'translateX(0)'},{transform:'translateX(100%)'}],{duration:D,easing:E,fill:'forwards'})));
-      [...app.children].forEach(el=>anims.push(el.animate([{transform:'translateX(-100%)'},{transform:'translateX(0)'}],{duration:D,easing:E,fill:'backwards'})))}catch(e){}
+  /* 1,6 s : Hubert démarre vers la droite ; la caméra le suit : l'écran vert et le sol défilent vers la gauche sous ses pattes,
+     et l'accueil arrive par la droite, dans le sens de sa course */
+  setTimeout(()=>{if(done)return;const D=650,E='cubic-bezier(.6,0,.3,1)',pan=o.querySelector('.ipanel');document.documentElement.classList.add('pushing');
+    try{[pan,o.querySelector('.ignd')].filter(Boolean).forEach(el=>anims.push(el.animate([{transform:'translateX(0)'},{transform:'translateX(-100%)'}],{duration:D,easing:E,fill:'forwards'})));
+      [...app.children].forEach(el=>anims.push(el.animate([{transform:'translateX(100%)'},{transform:'translateX(0)'}],{duration:D,easing:E,fill:'backwards'})))}catch(e){}
     o.style.pointerEvents='none';setTimeout(finish,D+20)},1600)}
 let LASTM=null;
 function afterRender(){
