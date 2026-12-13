@@ -380,6 +380,113 @@ h2.sh{font-size:28px;margin:0 0 10px}.hsec .h2row h2.sh{margin:0}.empty{color:va
 .miss .lnk{display:block;margin-top:6px;font-size:14px}
 @media(max-width:900px){.modes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.pt{margin-top:0}.hdr .goal{margin-top:12px}}
+
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ---------- Hubert, bonus et animations ---------- */
+.hub{display:inline-block;line-height:0;flex:none}.hub svg{width:100%;height:auto;overflow:visible;display:block}
+.hub.xxs{width:30px;vertical-align:middle;margin-right:6px}.hub.xs{width:46px}.hub.sm{width:56px}.hub.md{width:88px}.hub.lg{width:132px}
+.boar .bod{transform-box:fill-box;transform-origin:50% 100%}.boar .eyes,.boar .arms,.boar .zz text{transform-box:fill-box;transform-origin:50% 50%}
+.b-idle .bod,.b-wink .bod{animation:hbBob 3s ease-in-out infinite}
+.b-idle .eyes,.b-sad .eyes,.b-wow .eyes{animation:hbBlink 5s infinite}
+.b-happy .bod{animation:hbHop .55s cubic-bezier(.3,1.6,.5,1) both}
+.b-cheer .bod{animation:hbJump .8s ease-in-out 3}
+.b-cheer .arms{transform-origin:50% 100%;animation:hbWave .35s ease-in-out 8 alternate}
+.b-sad .bod{animation:hbShake .5s ease-in-out both}
+.b-wow .bod{animation:hbPop .5s cubic-bezier(.3,1.6,.5,1) both}
+.b-sleep .bod{animation:hbBreathe 3.2s ease-in-out infinite}
+.b-sleep .zz text{animation:hbZ 2.4s ease-in-out infinite}.b-sleep .zz text+text{animation-delay:.7s}
+@keyframes hbBob{50%{transform:translateY(-3%)}}
+@keyframes hbBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+@keyframes hbHop{0%{transform:scale(.72) translateY(8%)}60%{transform:scale(1.06) translateY(-6%)}100%{transform:none}}
+@keyframes hbJump{0%,100%{transform:none}30%{transform:translateY(-14%) scaleY(1.04)}55%{transform:scaleY(.94)}70%{transform:none}}
+@keyframes hbWave{to{transform:translateY(-4%) scaleX(1.04)}}
+@keyframes hbShake{0%,100%{transform:none}20%{transform:translateX(-5%) rotate(-3deg)}40%{transform:translateX(4%) rotate(2deg)}60%{transform:translateX(-3%)}80%{transform:translateX(2%)}}
+@keyframes hbPop{0%{transform:scale(.6)}70%{transform:scale(1.1)}100%{transform:none}}
+@keyframes hbBreathe{50%{transform:scaleY(.97)}}
+@keyframes hbZ{0%{opacity:0;transform:translateY(6px)}40%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+.bub{position:relative;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px;font-weight:600;line-height:1.35;text-align:left}
+.bub::before{content:"";position:absolute;left:-9px;top:50%;margin-top:-7px;width:13px;height:13px;background:var(--card);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.bub .btn{margin-top:8px;display:inline-block}
+.coach{display:flex;align-items:center;gap:14px;margin:0 0 16px}.coach .bub{flex:1;min-width:0}
+.hhub{display:flex;align-items:center;gap:12px;margin-bottom:4px}.hhub b{font:800 24px "Barlow Condensed",system-ui}.hhub p{margin:2px 0 0}
+.acorn{width:1.1em;height:1.1em;vertical-align:-.2em;display:inline-block}
+.flame{width:18px;height:18px;vertical-align:-3px;display:inline-block}.flame.on{transform-origin:50% 90%;animation:flk 1.5s ease-in-out infinite}
+@keyframes flk{50%{transform:scale(1.08,.93) rotate(-3deg)}}
+.chip.gl{cursor:pointer}
+.fbt{display:flex;align-items:center;gap:12px;margin-bottom:6px}.fbt h3{margin:0}
+.fbt .cheer{display:block;font-weight:700;font-size:14.5px;opacity:.85}
+.fb.good .cheer{color:var(--okink)}.fb.bad .cheer{color:var(--koink)}
+.combo{display:inline-flex;align-items:center;gap:6px;margin:6px 0 8px;padding:5px 14px;border-radius:999px;background:linear-gradient(90deg,#FF7417,#FFB020);color:#1c0b02;font-weight:800;font-size:15px;box-shadow:0 3px 0 #C25A06;animation:cbPop .6s cubic-bezier(.3,1.6,.5,1) both}
+.vhead .combo{margin:4px 0 0 8px;font-size:13px;padding:3px 10px}
+@keyframes cbPop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.hearts.hit{display:inline-block;animation:hbShake .5s ease-in-out}
+.lbar .meter i{transition:width .45s cubic-bezier(.2,.8,.2,1);position:relative;border-radius:6px}
+.lbar .meter i::after{content:"";position:absolute;left:6px;right:6px;top:3px;height:3px;border-radius:2px;background:rgba(255,255,255,.45)}
+.gbar{display:block;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.gbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(180deg,#FFB547,#FF7417);transition:width 1s cubic-bezier(.2,.8,.2,1);position:relative}
+.gbar i::after{content:"";position:absolute;left:5px;right:5px;top:2px;height:3px;border-radius:2px;background:rgba(255,255,255,.4)}
+.gbar.ok i{background:linear-gradient(180deg,#8BC56A,#4E9A3A)}
+.quests{display:grid;gap:8px}
+.qst{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg)}
+.qic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--card);font-weight:900;color:var(--or);font-size:15px}
+.qst.done .qic{background:var(--ok);color:#fff}
+.qtx{display:grid;gap:4px;min-width:0}.qtx b{font-size:15px;line-height:1.25}.qn{font-size:12.5px;color:var(--mute);font-weight:700}
+.qr{font-weight:800;white-space:nowrap;font-size:14px}.qr.got{color:var(--ok)}
+.qnew{color:var(--ok);font-weight:800;font-size:14px}
+.rankc{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:46px minmax(0,1fr) auto 12px;gap:12px;align-items:center;width:100%;padding:12px 14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:16px;margin-bottom:12px}
+.rankc:hover{border-color:var(--moss)}
+.rkt{display:grid;gap:3px;min-width:0}.rke{font-size:12.5px;font-weight:700;color:var(--mute)}.rkt b{font:800 21px/1.05 "Barlow Condensed",system-ui}.rkt>span:last-child{font-size:13px;color:var(--mute)}
+.rkg{font-weight:800;white-space:nowrap}
+.rhero{display:flex;justify-content:center;align-items:center;gap:16px;margin:0 auto 6px;max-width:460px}
+.xprow{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:8px}.xprow .xpwin{font-size:18px;margin:0}
+.bx{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--warnbg);color:var(--warn);font-weight:800;font-size:14px}
+.rew{display:grid;gap:12px;max-width:540px;margin:16px auto 6px;text-align:left}
+.rcard{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:8px}
+.rcard>b{font-size:16px}.rrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.rkup,.goalc,.chestc{display:flex;align-items:center;gap:14px}.rkup{border-color:var(--or);background:var(--warnbg);animation:hbPop .6s cubic-bezier(.3,1.6,.5,1) both}
+.rkup b{display:block;font:800 26px/1.05 "Barlow Condensed",system-ui}.rkup span,.goalc span,.chestc span{display:block;font-size:14px;color:var(--mute)}
+.goalc{border-color:var(--ok)}.goalc .flame{width:40px;height:40px}.goalc b,.chestc b{display:block;font-size:16px}
+.chestc>div{flex:1;min-width:0}.chestc .chest{width:62px;flex:none;animation:chW 2.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes chW{0%,78%,100%{transform:none}83%{transform:rotate(-7deg)}88%{transform:rotate(6deg)}93%{transform:rotate(-3deg)}}
+.chest .glow{opacity:0}
+.ovl{position:fixed;inset:0;z-index:70;background:rgba(8,18,12,.62);display:grid;place-items:center;opacity:0;transition:opacity .25s;padding:20px}
+.ovl.in{opacity:1}
+.ovbox{background:var(--bg);color:var(--ink);border-radius:22px;padding:26px 22px 22px;width:min(340px,100%);text-align:center;display:grid;gap:14px;justify-items:center;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.chestwrap .chest{width:150px;transform-origin:50% 90%;animation:chShake .9s ease-in-out}
+@keyframes chShake{0%,100%{transform:none}15%{transform:rotate(-8deg) scale(1.04)}30%{transform:rotate(7deg)}45%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}75%{transform:rotate(-3deg)}}
+.chest .lid{transform-box:fill-box;transform-origin:0% 100%;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+.ovl.open .chest .lid{transform:rotate(-28deg) translate(-4px,-16px)}
+.chest .glow{transform-box:fill-box;transform-origin:50% 50%;transition:opacity .4s}
+.ovl.open .chest .glow{opacity:1;animation:glowP 1.8s ease-in-out infinite}
+@keyframes glowP{50%{transform:scale(1.15)}}
+.prize{opacity:0;transform:scale(.6);transition:opacity .35s .15s,transform .45s cubic-bezier(.3,1.6,.5,1) .15s;display:grid;gap:2px}
+.ovl.open .prize{opacity:1;transform:none}
+.prize b{font:800 40px/1 "Barlow Condensed",system-ui;color:var(--or)}.prize span{color:var(--mute);font-size:14px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.confetti i{position:absolute;top:-16px;width:8px;height:14px;border-radius:2px;animation-name:cf;animation-timing-function:cubic-bezier(.25,.6,.4,1);animation-fill-mode:forwards}
+@keyframes cf{0%{transform:translate3d(0,0,0) rotate(0)}100%{transform:translate3d(var(--dx),105vh,0) rotate(var(--r))}}
+.prof .phero{display:flex;gap:18px;align-items:center;margin:6px 0 20px}.prof .phero>div{flex:1;min-width:0}.prof .phero h1{margin:0}.prof .phero p{margin:4px 0}
+.prof .pgl{font-weight:800;font-size:17px}
+.ranks{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:6px;counter-reset:r}
+.ranks li{display:grid;gap:1px;padding:8px 12px 8px 44px;border-radius:12px;position:relative;background:var(--card)}
+.ranks li::before{counter-increment:r;content:counter(r);position:absolute;left:11px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:12.5px;font-weight:800}
+.ranks li.past::before{content:"✓";background:var(--ok);color:#fff}
+.ranks li.cur{background:var(--okbg);box-shadow:inset 0 0 0 2px var(--ok)}.ranks li.cur::before{background:var(--or);color:#fff}
+.ranks li span{font-size:13px;color:var(--mute)}
+.bdgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;margin-bottom:22px}
+.rcard .bdgs{margin:0}
+.bdg{display:grid;gap:4px;justify-items:center;align-content:start;text-align:center;padding:12px 10px;border:2px solid var(--line);border-radius:16px}
+.bdg .bm{font-size:28px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--card);filter:grayscale(1);opacity:.5}
+.bdg.on .bm{filter:none;opacity:1;background:radial-gradient(circle at 35% 30%,#FFE08A,#FFB020);box-shadow:0 3px 0 #C98500}
+.bdg b{font-size:14.5px;line-height:1.2}.bdg>span{font-size:12.5px;color:var(--mute)}.bdg .gbar{width:100%;height:7px}.bdg .bp{font-size:12px;font-weight:700;color:var(--mute)}
+.bdg.new{animation:hbPop .6s cubic-bezier(.3,1.6,.5,1) both;border-color:var(--or)}
+.itms{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.itm{display:grid;gap:5px;justify-items:center;align-content:start;text-align:center;padding:12px 10px;border:2px solid var(--line);border-radius:16px}
+.itm.on{border-color:var(--ok);background:var(--okbg)}
+.itm .ipv{width:76px;line-height:0}
+.itm b{font-size:14.5px;line-height:1.2}.itm>span{font-size:12.5px;color:var(--mute)}.itm .btn{min-width:0}.worn{font-weight:800;color:var(--ok);font-size:13.5px;padding:8px 0}
+@media(max-width:420px){.coach .hub.md,.rhero .hub.md{width:72px}.prof .phero .hub.lg{width:104px}}
+@media(prefers-reduced-motion:reduce){.boar *,.combo,.flame.on,.chest,.chestwrap .chest,.bdg.new,.rkup,.hearts.hit{animation:none!important}.gbar i,.lbar .meter i,.chest .lid,.prize{transition:none!important}}
 </style>
 
 <div id="app"><p class="band">Chargement des leçons…</p></div>
@@ -513,7 +620,43 @@ const isTr=()=>!!L&&(L.mode==='trace'||L.mode==='traceAll');
 /* ---------- progression : format v3, permanent ----------
    p[idQuestion] = {b: boîte 0-5, n: réponses, k: bonnes réponses, l: dernière réponse juste (1) ou fausse (0), t: horodatage, d: jour}
    Les identifiants de questions ne changent jamais ; les enregistrements inconnus sont conservés tels quels. */
-const blank=()=>({v:3,rz:0,xb:0,streak:0,last:'',day:{d:'',n:0},p:{},read:{},sess:null,ex:[],log:[],hist:{},cfg:{goal:15,t:0}});
+/* ---------- Hubert et les bonus : état (format permanent, fusionnable entre appareils) ----------
+   g.gl = glands gagnés (e) et dépensés (s) ; g.own / g.wear = garde-robe d’Hubert ; g.ns séries finies, g.pf séries sans faute,
+   g.bc meilleur combo, g.sb meilleure série de jours, g.bd badges obtenus (date), g.rk dernier rang fêté,
+   g.q = quêtes du jour (jour, quêtes, compteurs, quêtes déjà récompensées), g.ch = jour du dernier coffre ouvert. */
+const ITEMS=[{id:'bandana',slot:'neck',n:'Bandana orange fluo',p:0,d:'Pour qu’on le voie de loin, comme un vrai chasseur.'},
+ {id:'bonnet',slot:'head',n:'Bonnet de Noël',p:30,d:'De saison.'},
+ {id:'noeud',slot:'neck',n:'Nœud papillon',p:40,d:'Pour les grandes occasions.'},
+ {id:'lunettes',slot:'eyes',n:'Lunettes de soleil',p:60,d:'Pour l’affût en plein soleil.'},
+ {id:'casquette',slot:'head',n:'Casquette orange',p:80,d:'Bien visible en battue.'},
+ {id:'couronne',slot:'head',n:'Couronne de chêne',p:150,d:'Feuilles et glands : la tenue du roi de la forêt.'}];
+const ITEM=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
+const QK=['a','g','s','pf','cb','rc','nt','rd','ex'];
+const blankQ=d=>({d:d||'',ids:[],got:[],c:Object.assign(Object.fromEntries(QK.map(k=>[k,0])),{th:{}})});
+const blankG=()=>({gl:{e:0,s:0},own:{bandana:1},wear:{head:'',eyes:'',neck:'bandana',t:0},ns:0,pf:0,bc:0,sb:0,bd:{},rk:0,q:blankQ(''),ch:'',chr:null});
+function normG(x){const g=blankG();if(!x||typeof x!=='object')return g;const n=v=>Math.max(0,Math.floor(+v||0));
+  if(x.gl&&typeof x.gl==='object'){const e=n(x.gl.e);g.gl={e,s:Math.min(n(x.gl.s),e)}}
+  if(x.own&&typeof x.own==='object')for(const k in x.own)if(ITEM[k]&&+x.own[k])g.own[k]=+x.own[k];
+  if(x.wear&&typeof x.wear==='object'){for(const s of ['head','eyes','neck']){const v=x.wear[s];if(v===''&&s!=='neck'||ITEM[v]&&ITEM[v].slot===s)g.wear[s]=v}g.wear.t=+x.wear.t||0}
+  for(const k of ['ns','pf','bc','sb','rk'])g[k]=n(x[k]);
+  if(x.bd&&typeof x.bd==='object')for(const k in x.bd)if(+x.bd[k])g.bd[k]=+x.bd[k];
+  if(x.q&&typeof x.q==='object'&&typeof x.q.d==='string'){const q=blankQ(x.q.d),c=x.q.c||{};
+    q.ids=Array.isArray(x.q.ids)?x.q.ids.map(String).slice(0,3):[];q.got=Array.isArray(x.q.got)?[...new Set(x.q.got.map(String))]:[];
+    for(const k of QK)q.c[k]=n(c[k]);if(c.th&&typeof c.th==='object')for(const t in c.th)q.c.th[t]=n(c.th[t]);g.q=q}
+  if(typeof x.ch==='string')g.ch=x.ch;if(x.chr&&typeof x.chr==='object')g.chr={gl:n(x.chr.gl),xp:n(x.chr.xp)};
+  return g}
+function mergeG(a,b){a=normG(a);b=normG(b);const g=blankG();
+  g.gl.e=Math.max(a.gl.e,b.gl.e);g.gl.s=Math.min(g.gl.e,Math.max(a.gl.s,b.gl.s));
+  g.own=Object.assign({},a.own);for(const k in b.own)g.own[k]=g.own[k]?Math.min(g.own[k],b.own[k]):b.own[k];
+  g.wear=(b.wear.t||0)>(a.wear.t||0)?b.wear:a.wear;
+  for(const k of ['ns','pf','bc','sb','rk'])g[k]=Math.max(a[k],b[k]);
+  g.bd=Object.assign({},a.bd);for(const k in b.bd)g.bd[k]=g.bd[k]?Math.min(g.bd[k],b.bd[k]):b.bd[k];
+  if(a.q.d===b.q.d){const q=blankQ(a.q.d);q.ids=a.q.ids.length?a.q.ids:b.q.ids;q.got=[...new Set(a.q.got.concat(b.q.got))];
+    for(const k of QK)q.c[k]=Math.max(a.q.c[k],b.q.c[k]);for(const t of new Set(Object.keys(a.q.c.th).concat(Object.keys(b.q.c.th))))q.c.th[t]=Math.max(a.q.c.th[t]||0,b.q.c.th[t]||0);g.q=q}
+  else g.q=a.q.d>b.q.d?a.q:b.q;
+  if(a.ch>=b.ch){g.ch=a.ch;g.chr=a.chr}else{g.ch=b.ch;g.chr=b.chr}
+  return g}
+const blank=()=>({v:3,rz:0,xb:0,streak:0,last:'',day:{d:'',n:0},p:{},read:{},sess:null,ex:[],log:[],hist:{},cfg:{goal:15,t:0},g:blankG()});
 function norm(o){
   if(!o||typeof o!=='object')return null;const S=blank();
   S.rz=Math.max(0,+o.rz||0);S.xb=Math.max(0,+o.xb||0);S.streak=Math.max(0,Math.floor(+o.streak||0));S.last=typeof o.last==='string'?o.last:'';
@@ -525,12 +668,13 @@ function norm(o){
   if(Array.isArray(o.ex))S.ex=o.ex.filter(e=>e&&+e.t).map(e=>({t:+e.t,s:+e.s||0,ok:e.ok?1:0}));
   if(o.hist&&typeof o.hist==='object')for(const d in o.hist)if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&+o.hist[d]>0)S.hist[d]=Math.floor(+o.hist[d]);
   if(o.cfg&&typeof o.cfg==='object'&&GOALS.includes(+o.cfg.goal))S.cfg={goal:+o.cfg.goal,t:+o.cfg.t||0};
+  S.g=normG(o.g);
   if(Array.isArray(o.log))S.log=o.log.filter(e=>e&&+e.t&&typeof e.txt==='string').map(e=>({t:+e.t,d:String(e.d||''),titre:String(e.titre||'Séance'),txt:e.txt,rev:Array.isArray(e.rev)?e.rev.map(String).slice(0,12):[]})).slice(-30);
   return S}
 /* remise à zéro : tout ce qui date d’avant (autre appareil, compte, anciennes versions) est écarté à la fusion */
 function wipe(X,rz){if((X.rz||0)>=rz)return X;
   const p={},read={};for(const id in X.p)if(X.p[id].t>rz)p[id]=X.p[id];for(const k in X.read)if(X.read[k]>rz)read[k]=X.read[k];
-  return {v:3,rz,xb:0,streak:0,last:'',day:{d:'',n:0},p,read,sess:X.sess&&(+X.sess.t||0)>rz?X.sess:null,ex:(X.ex||[]).filter(e=>e.t>rz),log:(X.log||[]).filter(e=>e.t>rz),hist:{},cfg:X.cfg||{goal:15,t:0}}}
+  return {v:3,rz,xb:0,streak:0,last:'',day:{d:'',n:0},p,read,sess:X.sess&&(+X.sess.t||0)>rz?X.sess:null,ex:(X.ex||[]).filter(e=>e.t>rz),log:(X.log||[]).filter(e=>e.t>rz),hist:{},cfg:X.cfg||{goal:15,t:0},g:blankG()}}
 function merge(A,B){
   if(!A)return B;if(!B)return A;
   const rz=Math.max(A.rz||0,B.rz||0);A=wipe(A,rz);B=wipe(B,rz);
@@ -544,7 +688,7 @@ function merge(A,B){
   const lm=new Map();(A.log||[]).concat(B.log||[]).forEach(e=>lm.set(e.t,e));
   const hist=Object.assign({},A.hist||{});for(const d in (B.hist||{}))hist[d]=Math.max(hist[d]||0,B.hist[d]);
   const ca=A.cfg||{goal:15,t:0},cb=B.cfg||{goal:15,t:0};
-  return {v:3,rz,xb:Math.max(A.xb||0,B.xb||0),streak,last,day,p,read,sess,ex:[...em.values()].sort((x,y)=>x.t-y.t).slice(-12),log:[...lm.values()].sort((x,y)=>x.t-y.t).slice(-30),hist:pruneHist(hist),cfg:(cb.t||0)>(ca.t||0)?cb:ca}}
+  return {v:3,rz,xb:Math.max(A.xb||0,B.xb||0),streak,last,day,p,read,sess,ex:[...em.values()].sort((x,y)=>x.t-y.t).slice(-12),log:[...lm.values()].sort((x,y)=>x.t-y.t).slice(-30),hist:pruneHist(hist),cfg:(cb.t||0)>(ca.t||0)?cb:ca,g:mergeG(A.g,B.g)}}
 /* historique : nombre de réponses par jour, gardé 60 jours */
 function pruneHist(h){const lim=new Date(Date.now()-60*864e5),k=`${lim.getFullYear()}-${String(lim.getMonth()+1).padStart(2,'0')}-${String(lim.getDate()).padStart(2,'0')}`,o={};for(const d in h)if(d>=k)o[d]=h[d];return o}
 
@@ -655,10 +799,10 @@ function syncView(){
   <h1>Faire passer ta progression</h1>
   <p>${esc(here.charAt(0).toUpperCase()+here.slice(1))} et ${esc(other)} gardent chacun leur progression. Pour les mettre d’accord, on passe un code de l’un à l’autre. Les deux progressions sont <b>fusionnées</b> : rien n’est perdu, et pour chaque question c’est ta réponse la plus récente qui compte.</p>
   <ol class="systeps"><li>Ici : <b>Copier mon code</b>.</li><li>Dans ${esc(other)} : l’onglet <b>Plus</b>, puis « Synchroniser » : colle le code, puis <b>Fusionner</b>.</li><li>Là-bas, copie le nouveau code et colle-le ici : les deux sont alors identiques.</li></ol>
-  <h3>1. Mon code</h3>
+  <h3 role="heading" aria-level="2">1. Mon code</h3>
   <textarea id="sycode" class="sytxt" rows="3" readonly aria-label="Mon code de progression">${esc(SY.code)}</textarea>
   <div class="btns"><button class="btn" data-sy="copy">Copier mon code</button>${iosBridge('share')?'<button class="btn ghost" data-sy="share">Partager…</button>':''}</div>
-  <h3>2. Coller le code de l’autre appareil</h3>
+  <h3 role="heading" aria-level="2">2. Coller le code de l’autre appareil</h3>
   <textarea id="syin" class="sytxt" rows="4" placeholder="Colle ici le code qui commence par CHASSE3…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Code à fusionner"></textarea>
   <div class="btns">${iosBridge('paste')?'<button class="btn ghost" data-sy="paste">Coller</button>':''}<button class="btn or" data-sy="merge">Fusionner</button><button class="btn danger" id="syforce" data-sy="force" hidden>Fusionner quand même</button></div>
   <p id="symsg" class="symsg ${SY.kind}">${esc(SY.msg)}</p>
@@ -678,6 +822,7 @@ function record(id,ok){
   S.p[id]={b:ok?Math.min(5,r.b+1):0,n:r.n+1,k:r.k+(ok?1:0),l:ok?1:0,t:Math.max(Date.now(),r.t+1),d:td};
   if(S.day.d!==td)S.day={d:td,n:0};S.day.n++;if(!S.hist)S.hist={};S.hist[td]=(S.hist[td]||0)+1;
   if(S.day.n>=goal()&&S.last!==td){S.streak=S.last===yesterday()?S.streak+1:1;S.last=td}
+  const g=G();g.sb=Math.max(g.sb,S.streak);qcount(id,ok);questCheck();
   save()}
 /* état d’une question pour la répétition espacée : erreur, à revoir aujourd’hui, nouvelle, ou acquise (avec sa boîte) */
 const qcls=q=>{const r=rec(q.id);if(!r)return {c:'neu'};if(r.l===0)return {c:'err'};return dnum(today())-dnum(r.d)>=INTERVAL[r.b]?{c:'due'}:{c:'rest',b:r.b}};
@@ -837,9 +982,182 @@ const trees=()=>{let s=7,out='';const r=()=>(s=s*16807%2147483647)/2147483647;
 /* leçons Nature rangées par grand sujet ; une leçon ajoutée plus tard sans groupe va dans « Autres » */
 const NGRP=[['Plantes et champignons',['arbres','resineux','fleurs','toxiques','champignons']],['Animaux',['oiseaux','mammiferes','reptiles','insectes','sons']],['Milieux et saisons',['milieux']]];
 const natGroups=subs=>{const used=new Set(),out=NGRP.map(([g,ids])=>[g,ids.map(id=>subs.find(s=>s.id===id)).filter(Boolean)]);out.forEach(([,ss])=>ss.forEach(s=>used.add(s.id)));const rest=subs.filter(s=>!used.has(s.id));if(rest.length)out.push(['Autres',rest]);return out.filter(([,ss])=>ss.length)};
+/* ---------- Hubert, la mascotte : un sanglier dessiné en SVG, avec ses humeurs et sa garde-robe ----------
+   humeurs : idle (au repos), happy (bonne réponse), cheer (fête), sad (erreur), wow (combo), sleep (série en danger), wink (bonjour) */
+function boarSVG(m='idle',opt={}){
+  const C={fur:'#8C5333',furD:'#6A3B22',mane:'#4E2C18',snout:'#F2B59A',snoutD:'#E59A7C',nose:'#7B3A28',hoof:'#3E2517',tusk:'#FFF8EC',ink:'#2A1810',or:'#FF7417',orD:'#D95A08',blush:'#F08A7A'};
+  const w=opt.wear||{head:'',eyes:'',neck:'bandana'};
+  const open=(px,py)=>`<g class="eyes"><ellipse cx="76" cy="98" rx="15" ry="17" fill="#fff"/><ellipse cx="124" cy="98" rx="15" ry="17" fill="#fff"/><circle cx="${76+px}" cy="${98+py}" r="8.5" fill="${C.ink}"/><circle cx="${124-px}" cy="${98+py}" r="8.5" fill="${C.ink}"/><circle cx="${79+px}" cy="${94+py}" r="3" fill="#fff"/><circle cx="${127-px}" cy="${94+py}" r="3" fill="#fff"/></g>`;
+  const arc=d=>`<g class="eyes" fill="none" stroke="${C.ink}" stroke-width="6.5" stroke-linecap="round">${d}</g>`;
+  const eyes=m==='happy'||m==='cheer'?arc('<path d="M63 102 Q76 86 89 102"/><path d="M111 102 Q124 86 137 102"/>')
+    :m==='sleep'?arc('<path d="M64 100 Q76 108 88 100"/><path d="M112 100 Q124 108 136 100"/>')
+    :m==='wow'?`<g class="eyes"><ellipse cx="76" cy="96" rx="16" ry="19" fill="#fff"/><ellipse cx="124" cy="96" rx="16" ry="19" fill="#fff"/><circle cx="76" cy="97" r="6.5" fill="${C.ink}"/><circle cx="124" cy="97" r="6.5" fill="${C.ink}"/><circle cx="78.5" cy="94" r="2.4" fill="#fff"/><circle cx="126.5" cy="94" r="2.4" fill="#fff"/></g>`
+    :m==='wink'?`<g class="eyes"><ellipse cx="76" cy="98" rx="15" ry="17" fill="#fff"/><circle cx="79" cy="101" r="8.5" fill="${C.ink}"/><circle cx="82" cy="97" r="3" fill="#fff"/><path d="M111 102 Q124 88 137 102" fill="none" stroke="${C.ink}" stroke-width="6.5" stroke-linecap="round"/></g>`
+    :m==='sad'?open(1,6):open(3,3);
+  const B={idle:['M62 76 Q75 70 88 75','M112 75 Q125 70 138 76'],sad:['M62 80 Q74 76 88 70','M112 70 Q126 76 138 80'],wow:['M62 70 Q75 62 88 68','M112 68 Q125 62 138 70'],happy:['M62 78 Q75 72 88 77','M112 77 Q125 72 138 78'],cheer:['M62 76 Q75 68 88 74','M112 74 Q125 68 138 76'],sleep:['M64 84 Q76 82 88 84','M112 84 Q124 82 136 84'],wink:['M62 76 Q75 70 88 75','M112 79 Q125 75 138 80']}[m]||[];
+  const mouth={idle:`<path d="M88 160 Q100 168 112 160" fill="none" stroke="${C.ink}" stroke-width="4.5" stroke-linecap="round"/>`,
+    wink:`<path d="M86 159 Q100 170 114 159" fill="none" stroke="${C.ink}" stroke-width="4.5" stroke-linecap="round"/>`,
+    happy:`<path d="M83 157 Q100 158 117 157 Q114 177 100 178 Q86 177 83 157Z" fill="${C.ink}"/><path d="M90 170 Q100 164 110 170 Q106 177 100 177 Q94 177 90 170Z" fill="#F0706A"/>`,
+    cheer:`<path d="M80 156 Q100 157 120 156 Q117 181 100 182 Q83 181 80 156Z" fill="${C.ink}"/><path d="M89 171 Q100 164 111 171 Q107 180 100 180 Q93 180 89 171Z" fill="#F0706A"/>`,
+    sad:`<path d="M89 167 Q100 159 111 167" fill="none" stroke="${C.ink}" stroke-width="4.5" stroke-linecap="round"/>`,
+    wow:`<ellipse cx="100" cy="166" rx="7" ry="8" fill="${C.ink}"/>`,
+    sleep:`<path d="M93 163 Q100 166 107 163" fill="none" stroke="${C.ink}" stroke-width="4" stroke-linecap="round"/>`}[m]||'';
+  const blush=m==='happy'||m==='cheer'||m==='wink'?`<ellipse cx="56" cy="124" rx="9" ry="6" fill="${C.blush}" opacity=".55"/><ellipse cx="144" cy="124" rx="9" ry="6" fill="${C.blush}" opacity=".55"/>`:'';
+  const arms=m==='cheer'?`<g class="arms"><path d="M36 140 Q14 122 12 96" stroke="${C.furD}" stroke-width="18" stroke-linecap="round" fill="none"/><rect x="2" y="78" width="20" height="16" rx="7" fill="${C.hoof}"/><path d="M164 140 Q186 122 188 96" stroke="${C.furD}" stroke-width="18" stroke-linecap="round" fill="none"/><rect x="178" y="78" width="20" height="16" rx="7" fill="${C.hoof}"/></g>`:'';
+  const zz=m==='sleep'?`<g class="zz" fill="${C.furD}" font-family="system-ui,sans-serif" font-weight="900"><text x="170" y="74" font-size="24">z</text><text x="184" y="52" font-size="17">z</text></g>`:'';
+  /* garde-robe */
+  const head={bonnet:`<g><path d="M60 52 C62 24 92 10 120 12 C140 13 154 22 160 36 C148 30 138 34 136 52Z" fill="#D7262E"/><rect x="56" y="44" width="88" height="17" rx="8.5" fill="#fff"/><circle cx="161" cy="36" r="10" fill="#fff"/></g>`,
+    casquette:`<g><path d="M62 54 C62 30 80 18 100 18 C120 18 138 30 138 54Z" fill="${C.or}"/><path d="M100 18 V54" stroke="${C.orD}" stroke-width="3"/><circle cx="100" cy="19" r="4" fill="${C.orD}"/><ellipse cx="100" cy="55" rx="48" ry="9" fill="${C.orD}"/></g>`,
+    couronne:`<g>${[[58,50,-35],[72,40,-20],[88,34,-8],[112,34,8],[128,40,20],[142,50,35]].map(([x,y,r],i)=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="15" transform="rotate(${r} ${x} ${y})" fill="${i%2?'#5E8C31':'#77A33D'}"/>`).join('')}${[[86,44],[100,40],[114,44]].map(([x,y])=>`<ellipse cx="${x}" cy="${y+5}" rx="5.5" ry="7" fill="#C98F45"/><path d="M${x-7} ${y} Q${x} ${y-7} ${x+7} ${y} Z" fill="#6B4320"/>`).join('')}</g>`}[w.head]||'';
+  const eyesAcc=w.eyes==='lunettes'?`<g><rect x="57" y="82" width="38" height="30" rx="12" fill="#1C1C1C"/><rect x="105" y="82" width="38" height="30" rx="12" fill="#1C1C1C"/><path d="M95 92 Q100 88 105 92" stroke="#1C1C1C" stroke-width="4" fill="none"/><path d="M64 88 L74 106 M112 88 L122 106" stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"/></g>`:'';
+  const neck=w.neck==='noeud'?`<g class="bandana"><path d="M100 184 L76 170 L76 198Z" fill="#C8283A"/><path d="M100 184 L124 170 L124 198Z" fill="#C8283A"/><rect x="93" y="177" width="14" height="14" rx="5" fill="#9E1C2C"/><circle cx="84" cy="180" r="2" fill="#fff" opacity=".6"/><circle cx="116" cy="188" r="2" fill="#fff" opacity=".6"/></g>`
+    :opt.bandana===false?'':`<g class="bandana"><path d="M40 166 Q100 190 160 166 L156 176 Q100 200 44 176Z" fill="${C.or}"/><path d="M78 180 Q100 188 122 180 L100 204Z" fill="${C.or}"/><path d="M78 180 Q100 188 122 180 L118 186 Q100 193 82 186Z" fill="${C.orD}" opacity=".55"/></g>`;
+  return `<svg class="boar b-${m}" viewBox="${opt.head?'2 6 196 196':'0 0 200 210'}" xmlns="http://www.w3.org/2000/svg"${opt.label?` role="img" aria-label="${opt.label}"`:' aria-hidden="true" focusable="false"'}>
+  ${opt.head?'':'<ellipse class="shadow" cx="100" cy="203" rx="54" ry="6" fill="#000" opacity=".12"/>'}<g class="bod">
+  <g class="feet"><rect x="64" y="182" width="26" height="20" rx="8" fill="${C.hoof}"/><rect x="110" y="182" width="26" height="20" rx="8" fill="${C.hoof}"/></g>
+  <g class="ears"><path class="earl" d="M50 74 Q30 44 38 24 Q60 30 80 58Z" fill="${C.furD}"/><path d="M50 64 Q40 46 44 34 Q58 40 68 56Z" fill="${C.snoutD}"/><path class="earr" d="M150 74 Q170 44 162 24 Q140 30 120 58Z" fill="${C.furD}"/><path d="M150 64 Q160 46 156 34 Q142 40 132 56Z" fill="${C.snoutD}"/></g>
+  <path d="M100 42 C150 42 176 80 176 124 C176 168 146 192 100 192 C54 192 24 168 24 124 C24 80 50 42 100 42Z" fill="${C.fur}"/>
+  <path d="M44 86 Q58 54 96 48" stroke="#A9683F" stroke-width="9" stroke-linecap="round" fill="none" opacity=".7"/>
+  <path d="M70 50 Q74 30 88 40 Q94 22 106 36 Q116 22 124 42 Q136 34 134 52 Q100 40 70 50Z" fill="${C.mane}"/>${head}
+  <g transform="translate(0,-8)">${blush}<g class="brows" fill="none" stroke="${C.mane}" stroke-width="6" stroke-linecap="round"><path d="${B[0]}"/><path d="${B[1]}"/></g>${eyes}${eyesAcc}
+  <g class="snout"><rect x="68" y="112" width="64" height="44" rx="22" fill="${C.snout}" stroke="${C.snoutD}" stroke-width="3"/><ellipse cx="88" cy="134" rx="6.5" ry="9" fill="${C.nose}"/><ellipse cx="112" cy="134" rx="6.5" ry="9" fill="${C.nose}"/></g>
+  <path d="M72 150 Q60 146 60 132 Q68 142 78 144Z" fill="${C.tusk}"/><path d="M128 150 Q140 146 140 132 Q132 142 122 144Z" fill="${C.tusk}"/>${mouth}</g>
+  ${neck}${arms}</g>${zz}</svg>`}
+const G=()=>S.g||(S.g=blankG());
+const hub=(m,cls='',lab)=>`<span class="hub ${cls}">${boarSVG(m,{wear:G().wear,label:lab})}</span>`;
+/* petites icônes : gland (la monnaie), flamme (la série de jours), coffre */
+const acorn=(c='')=>`<svg class="acorn ${c}" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15" rx="6.2" ry="7.2" fill="#C98F45"/><ellipse cx="10" cy="13.5" rx="1.6" ry="3" fill="#fff" opacity=".35"/><path d="M4.6 10.4C5 6 8.2 4.4 12 4.4s7 1.6 7.4 6Z" fill="#6B4320"/><path d="M12 4.6V1.8" stroke="#6B4320" stroke-width="2" stroke-linecap="round"/></svg>`;
+const flame=on=>`<svg class="flame${on?' on':''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 3.6 5.6 5.8 5.6 11.2A5.6 5.6 0 0 1 6.4 13.4c0-2.6 1.4-4.2 2.6-5.4.2 1.6 1 2.6 2 3 .2-3.4-.6-6 1-9Z" fill="${on?'#FF7417':'#B9C2BC'}"/><path d="M12 11.6c.6 1.8 3 2.8 3 5a3 3 0 0 1-6 0c0-1.4.8-2.4 1.6-3 .2.8.6 1.2 1 1.4.2-1.2-.2-2.2.4-3.4Z" fill="${on?'#FFC94A':'#DCE2DE'}"/></svg>`;
+const chestSVG=()=>`<svg class="chest" viewBox="0 0 120 110" aria-hidden="true"><g class="glow"><circle cx="60" cy="52" r="46" fill="#FFD25A" opacity=".35"/></g>
+  <rect x="14" y="50" width="92" height="52" rx="8" fill="#8A5A2B"/><rect x="14" y="50" width="92" height="12" fill="#6E4520"/><rect x="54" y="50" width="12" height="52" fill="#E7B83B"/><rect x="51" y="60" width="18" height="16" rx="3" fill="#C9961E"/><circle cx="60" cy="68" r="3" fill="#6E4520"/>
+  <g class="lid"><path d="M14 50 V36 Q14 20 30 20 H90 Q106 20 106 36 V50Z" fill="#A06A33"/><rect x="54" y="20" width="12" height="30" fill="#E7B83B"/><path d="M14 50 H106" stroke="#6E4520" stroke-width="4"/></g></svg>`;
+/* bruitages courts (synthétisés, sans fichier) ; désactivables */
+let SFX=true;try{SFX=localStorage.getItem('chasse-sfx')!=='0'}catch(e){}
+let AC=null;
+function sfx(kind){if(!SFX)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime+.01;
+  const N={ok:[[880,0],[1318,.085]],ko:[[247,0],[196,.13]],combo:[[784,0],[988,.07],[1175,.14],[1568,.21]],win:[[523,0],[659,.12],[784,.24],[1047,.38]],chest:[[392,0],[523,.1],[659,.2],[1047,.34]],tap:[[660,0]]}[kind]||[[660,0]];
+  N.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=kind==='ko'?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(kind==='ko'?.12:.16,t+d+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d+(kind==='win'||kind==='chest'?.42:.24));o.connect(g);g.connect(AC.destination);o.start(t+d);o.stop(t+d+.5)})}catch(e){}}
+/* confettis (rien si l’appareil demande moins d’animations) */
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+function confetti(n=46){if(RM())return;const c=document.createElement('div');c.className='confetti';c.setAttribute('aria-hidden','true');
+  const col=['#FF7417','#FFC94A','#7FAE5B','#2C6A48','#C98F45','#E65A8C','#4BA3E3'];
+  for(let i=0;i<n;i++){const s=document.createElement('i');s.style.left=(Math.random()*100)+'%';s.style.background=col[i%col.length];s.style.animationDelay=(Math.random()*.35)+'s';s.style.animationDuration=(1.6+Math.random()*1.3)+'s';s.style.setProperty('--dx',(Math.random()*160-80)+'px');s.style.setProperty('--r',(Math.random()*900-450)+'deg');if(i%3===0){s.style.borderRadius='50%';s.style.height='9px'}c.appendChild(s)}
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3400)}
+/* tirage pseudo-aléatoire fixé par la date : mêmes quêtes et même coffre sur tous les appareils */
+const seeded=str=>{let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return ()=>{h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}};
+/* ---------- rangs : les âges du sanglier, selon les XP ---------- */
+const RANKS=[[0,'Marcassin','Le jeune sanglier rayé, jusqu’à 6 mois environ.'],[300,'Bête rousse','De 6 mois à 1 an : les rayures ont disparu, le pelage est roux.'],[800,'Bête de compagnie','De 1 à 2 ans, il vit encore avec la compagnie.'],[1600,'Ragot','Le jeune mâle de 2 à 3 ans, qui quitte la compagnie.'],[3000,'Tiers-an','Le sanglier dans sa 4e année.'],[5500,'Quartanier','Le sanglier dans sa 5e année.'],[9000,'Solitaire','Le vieux mâle qui vit seul : le sommet !']];
+const rankIdx=x=>{let i=0;RANKS.forEach((r,j)=>{if(x>=r[0])i=j});return i};
+const rankOf=x=>{const i=rankIdx(x),r=RANKS[i],nx=RANKS[i+1];return {i,n:r[1],d:r[2],min:r[0],next:nx?{n:nx[1],at:nx[0]}:null,pct:nx?Math.round((x-r[0])/(nx[0]-r[0])*100):100}};
+/* ---------- badges : calculés depuis la progression, donc valables sur tous les appareils ---------- */
+const nReadT=()=>T.reduce((n,t)=>n+t.subs.filter(x=>S.read[t.id+'.'+x.id]).length,0),nAllT=()=>T.reduce((n,t)=>n+t.subs.length,0);
+const BADGES=[
+ ['serie1','👣','Premiers pas','Termine ta première série',()=>[G().ns,1]],
+ ['lecon5','📖','Studieux','Lis 5 leçons',()=>[nReadT(),5]],
+ ['lecons','🎓','Encyclopédiste','Lis toutes les leçons du programme',()=>[nReadT(),nAllT()]],
+ ['sansfaute','🎯','Sans faute','Réussis une série sans aucune erreur',()=>[G().pf,1]],
+ ['parfait10','💎','Perfectionniste','Réussis 10 séries sans faute',()=>[G().pf,10]],
+ ['combo10','⚡','Fine gâchette','Enchaîne 10 bonnes réponses',()=>[G().bc,10]],
+ ['semaine','🔥','Assidu','Tiens ton objectif 7 jours de suite',()=>[Math.max(G().sb,streakNow()),7]],
+ ['mois','🏔️','Increvable','Tiens ton objectif 30 jours de suite',()=>[Math.max(G().sb,streakNow()),30]],
+ ['lynx','👁️','Œil de lynx','Maîtrise 50 questions de reconnaissance en photo',()=>[ALL.concat(NALL).filter(q=>q.img&&q.sid!=='statut'&&isOk(q)).length,50]],
+ ['oreille','👂','Oreille fine','Reconnais 20 cris et chants',()=>[NALL.filter(q=>q.snd&&isOk(q)).length,20]],
+ ['secu','🦺','Sécurité d’abord','Maîtrise toutes les questions de Sécurité',()=>[count(q=>q.tid==='secu',isOk),count(q=>q.tid==='secu',()=>true)]],
+ ['examen','🏅','Jour J','Fais 10/10 à un examen blanc, éliminatoire comprise',()=>[S.ex.some(e=>e.s>=10&&e.ok)?1:0,1]],
+ ['nature','🌿','Naturaliste','Maîtrise 100 questions Nature',()=>[countN(()=>true,isOk),100]],
+ ['solitaire','🐗','Vieux solitaire','Atteins le rang de Solitaire',()=>[xp(),RANKS[RANKS.length-1][0]]]];
+const badgeVal=b=>{const [v,n]=b[4]();return {v:Math.min(v,n),n,ok:n>0&&v>=n}};
+/* nouveautés à fêter (badges, rang, quêtes) : gardées en mémoire jusqu’à leur affichage */
+let NEWB=[],NEWR=null,NEWQ=[];
+function awards(){const g=G();let ch=false;
+  BADGES.forEach(b=>{if(!g.bd[b[0]]&&badgeVal(b).ok){g.bd[b[0]]=Date.now();g.gl.e+=10;NEWB.push(b[0]);ch=true}});
+  const ri=rankIdx(xp());if(ri>g.rk){g.gl.e+=20*(ri-g.rk);g.rk=ri;NEWR=ri;ch=true}
+  if(ch)save();return ch}
+/* ---------- quêtes du jour : 3 défis (un facile, un ciblé, un plus dur), les mêmes sur tous tes appareils ---------- */
+const QUESTS=Object.assign({
+  goal:{g:0,t:()=>'Atteins ton objectif du jour',n:()=>goal(),v:()=>dayCount(),r:10},
+  good15:{g:0,t:()=>'Donne 15 bonnes réponses',n:()=>15,v:c=>c.g,r:10},
+  ser2:{g:0,t:()=>'Termine 2 séries',n:()=>2,v:c=>c.s,r:10},
+  reco5:{g:1,t:()=>'Reconnais 5 animaux en photo',n:()=>5,v:c=>c.rc,r:10},
+  nat6:{g:1,t:()=>'Réussis 6 questions Nature',n:()=>6,v:c=>c.nt,r:10},
+  read1:{g:1,t:()=>'Lis ou relis une leçon',n:()=>1,v:c=>c.rd,r:5},
+  perfect:{g:2,t:()=>'Fais une série sans faute',n:()=>1,v:c=>c.pf,r:15},
+  combo8:{g:2,t:()=>'Enchaîne 8 bonnes réponses',n:()=>8,v:c=>c.cb,r:15},
+  exam:{g:2,t:()=>'Fais un examen blanc',n:()=>1,v:c=>c.ex,r:15}},
+  Object.fromEntries(T.map(t=>['th-'+t.id,{g:1,t:()=>`Réussis 8 questions « ${t.n} »`,n:()=>8,v:c=>c.th[t.id]||0,r:10}])));
+function qday(){const g=G(),td=today();if(g.q.d!==td){const r=seeded('q'+td),q=blankQ(td);
+    q.ids=[0,1,2].map(k=>{const ids=Object.keys(QUESTS).filter(id=>QUESTS[id].g===k);return ids[Math.floor(r()*ids.length)]});g.q=q}
+  g.q.ids=g.q.ids.filter(id=>QUESTS[id]);return g.q}
+const qprog=id=>{const Q=QUESTS[id],c=qday().c,n=Q.n();return {id,t:Q.t(),n,v:Math.min(n,Q.v(c)),r:Q.r,done:qday().got.includes(id)}};
+function questCheck(){const q=qday(),g=G();let ch=false;
+  q.ids.forEach(id=>{const p=qprog(id);if(!q.got.includes(id)&&p.v>=p.n){q.got.push(id);g.gl.e+=p.r;NEWQ.push(id);ch=true}});return ch}
+/* compteurs du jour, mis à jour à chaque réponse */
+function qcount(id,ok,wasKo){const c=qday().c,q=BY[id];c.a++;if(!ok)return;c.g++;
+  if(q){if(isNat(q.tid))c.nt++;else c.th[q.tid]=(c.th[q.tid]||0)+1;if(q.img&&q.sid!=='statut'&&q.sid!=='traces')c.rc++}}
+/* ---------- coffre du jour : s’ouvre une fois l’objectif du jour atteint ---------- */
+const chestReady=()=>dayCount()>=goal()&&G().ch!==today();
+const chestPrize=td=>{const r=seeded('c'+td)(),T_=[[.22,{gl:10}],[.44,{gl:15}],[.62,{gl:20}],[.76,{gl:25}],[.86,{gl:40}],[1,{xp:30}]];return (T_.find(x=>r<x[0])||T_[0])[1]};
+function openChest(){if(!chestReady())return;const g=G(),td=today(),p=chestPrize(td);g.ch=td;g.chr=p;if(p.gl)g.gl.e+=p.gl;if(p.xp)S.xb+=p.xp;awards();save();
+  const o=document.createElement('div');o.className='ovl';o.setAttribute('role','dialog');o.setAttribute('aria-label','Coffre du jour');
+  o.innerHTML=`<div class="ovbox"><div class="chestwrap">${chestSVG()}</div><div class="prize" aria-live="polite"><b>${p.gl?`+${p.gl} ${acorn()}`:`+${p.xp} XP`}</b><span>${p.gl?'glands pour la garde-robe d’Hubert':'bonus d’XP'}</span></div><button class="btn or" data-ovclose>Super !</button></div>`;
+  document.body.appendChild(o);sfx('tap');requestAnimationFrame(()=>o.classList.add('in'));setTimeout(()=>{o.classList.add('open');sfx('chest');confetti(34)},RM()?0:900);
+  const close=()=>{o.remove();render()};o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-ovclose]'))close()});setTimeout(()=>{const b=o.querySelector('[data-ovclose]');b&&b.focus()},RM()?0:950)}
+const glands=()=>Math.max(0,G().gl.e-G().gl.s);
+/* ---------- phrases d’Hubert ---------- */
+const pickL=(a,k)=>a[Math.abs(k)%a.length];
+const OKL=['Bien vu !','Excellent !','Tu as l’œil !','Parfait !','Bravo !','Dans le mille !','Tu chasses bien !','Bien joué !'];
+const KOL=['Pas grave, on retient.','Ça arrive !','Lis bien le corrigé.','La prochaine sera la bonne.','On apprend en se trompant.'];
+function coach(){const dc=dayCount(),g=goal(),st=streakNow(),h=new Date().getHours();
+  if(chestReady())return {m:'cheer',t:'Objectif du jour atteint ! Ton coffre t’attend.',chest:1};
+  if(dc>=g)return {m:'happy',t:pickL(['Objectif du jour atteint, bravo ! Tu peux continuer pour les quêtes.','Beau travail aujourd’hui ! Encore une série pour les quêtes ?'],new Date().getDate())};
+  if(st>0&&h>=18)return {m:'sleep',t:`Ta série de ${plural(st,'jour','jours')} s’arrête ce soir sans ton objectif : encore ${g-dc} réponse${g-dc>1?'s':''} !`};
+  if(dc>0)return {m:'idle',t:`Encore ${g-dc} réponse${g-dc>1?'s':''} pour ton objectif du jour.`};
+  if(st>0)return {m:'wink',t:`${plural(st,'jour','jours')} de suite : on continue aujourd’hui ?`};
+  return {m:'idle',t:h<12?'Bonjour ! Une petite série pour bien commencer ?':h<18?'Une série de 10 questions ? Je t’accompagne.':'Une dernière série avant ce soir ?'}}
+/* ---------- blocs d’affichage ---------- */
+const gbar=(from,to,cls='')=>`<span class="gbar ${cls}"><i data-from="${Math.max(0,Math.min(100,from))}" style="width:${Math.max(0,Math.min(100,to))}%"></i></span>`;
+function questsCard(before){const q=qday();return `<div class="quests">${q.ids.map(id=>{const p=qprog(id),b=before&&before[id]!=null?before[id]:p.v;
+  return `<div class="qst${p.done?' done':''}"><span class="qic" aria-hidden="true">${p.done?'✓':QUESTS[id].g===2?'★':QUESTS[id].g===1?'◆':'●'}</span><span class="qtx"><b>${esc(p.t)}</b>${gbar(b/p.n*100,p.v/p.n*100,p.done?'ok':'')}<span class="qn">${p.v}/${p.n}</span></span><span class="qr${p.done?' got':''}">${p.done?'Gagné':`+${p.r}`} ${acorn()}</span></div>`}).join('')}</div>`}
+function rankCard(){const x=xp(),R=rankOf(x);return `<button class="rankc" data-view="profil"><span class="rkh">${hub('idle','xs')}</span><span class="rkt"><span class="rke">Ton rang</span><b>${esc(R.n)}</b>${gbar(R.pct,R.pct)}<span>${R.next?`${x-R.min}/${R.next.at-R.min} XP vers ${esc(R.next.n)}`:'Rang le plus haut atteint'}</span></span><span class="rkg">${glands()} ${acorn()}</span><span class="chev" aria-hidden="true">›</span></button>`}
+function badgeTile(b,isNew){const s=badgeVal(b),got=!!G().bd[b[0]];return `<div class="bdg${got?' on':''}${isNew?' new':''}"><span class="bm" aria-hidden="true">${b[1]}</span><b>${esc(b[2])}</b><span>${esc(b[3])}</span>${got?'':`${gbar(s.v/s.n*100,s.v/s.n*100)}<span class="bp">${s.v}/${s.n}</span>`}</div>`}
+function profil(){const x=xp(),R=rankOf(x),g=G(),nb=Object.keys(g.bd).length;
+  const item=it=>{const own=!!g.own[it.id],on=g.wear[it.slot]===it.id,w=Object.assign({},g.wear,{[it.slot]:it.id});
+    return `<div class="itm${on?' on':''}"><span class="ipv">${boarSVG('idle',{wear:w,head:true})}</span><b>${esc(it.n)}</b><span>${esc(it.d)}</span>${own?(on?(it.slot==='neck'?'<span class="worn">Porté</span>':`<button class="btn ghost sm" data-unwear="${it.slot}">Retirer</button>`):`<button class="btn sm" data-wear="${it.id}">Porter</button>`):`<button class="btn or sm" data-buy="${it.id}"${glands()<it.p?' disabled':''}>${it.p} ${acorn()}</button>`}</div>`};
+  return `<main class="band" style="padding-top:0"><div class="narrow lesson prof">
+  <div class="lbar"><button class="x" data-home aria-label="Retour">←</button><span class="crumb">Hubert et toi</span></div>
+  <div class="phero">${hub('wink','lg','Hubert, le sanglier')}<div><h1>${esc(R.n)}</h1><p>${esc(R.d)}</p>${gbar(R.pct,R.pct)}<p class="ps">${R.next?`${x} XP · encore ${R.next.at-x} XP pour devenir <b>${esc(R.next.n)}</b>`:`${x} XP · rang le plus haut`}</p><p class="pgl">${glands()} ${acorn()} glands</p></div></div>
+  <h2 class="sh">Les rangs</h2><ol class="ranks">${RANKS.map((r,i)=>`<li class="${i<R.i?'past':i===R.i?'cur':''}"><b>${esc(r[1])}</b><span>${r[0]} XP · ${esc(r[2])}</span></li>`).join('')}</ol>
+  <h2 class="sh">Badges <span class="h2s">${nb}/${BADGES.length}</span></h2><div class="bdgs">${BADGES.map(b=>badgeTile(b)).join('')}</div>
+  <h2 class="sh">La garde-robe d’Hubert</h2><p class="ps">Les glands se gagnent avec les quêtes du jour, le coffre du jour, les badges (+10) et chaque nouveau rang (+20).</p>
+  <div class="itms">${ITEMS.map(item).join('')}</div>
+ </div></main>`}
+/* après chaque affichage : barres qui se remplissent, compteurs d’XP, barre de progression de la série */
+/* bilan : Hubert, XP gagnés, rang, objectif, coffre, quêtes, badges */
+function celebrate(){if(view.v!=='result'||!L||L.fxDone)return;L.fxDone=1;const pass=L.mode==='exam'&&L.elimOk&&L.good>=8,goalHit=L.g0<goal()&&dayCount()>=goal();
+  if(L.perfect||L.newr!=null||(L.newb&&L.newb.length)||goalHit||pass){confetti();sfx('win')}}
+function resultHero(n){let m,t;
+  if(L.mode==='exam'){const pass=L.elimOk&&L.good>=8;m=pass?'cheer':L.elimOk&&L.good>=6?'happy':'sad';t=pass?'Très bon examen blanc !':!L.elimOk?'L’éliminatoire, on la revoit ensemble.':'On continue, ça vient !'}
+  else if(L.out){m='sad';t='Plus de cœurs… On reprend tes erreurs et ça ira !'}
+  else if(L.perfect){m='cheer';t='Sans faute ! Bravo, chasseur !'}
+  else{const r=n?L.good/n:0;m=r>=.7?'happy':r>=.4?'idle':'sad';t=r>=.9?'Presque parfait !':r>=.7?'Belle série !':r>=.4?'C’est en route, continue !':'Pas de panique : tes erreurs reviendront jusqu’à ce qu’elles soient acquises.'}
+  return `<div class="rhero">${hub(m,'md')}<div class="bub">${t}</div></div>`}
+function resultRewards(){const out=[],x=xp(),x0=L.xp0!=null?Math.min(+L.xp0,x):x,R=rankOf(x),R0=rankOf(x0);
+  if(L.newr!=null)out.push(`<div class="rcard rkup">${hub('cheer','sm')}<div><span class="rke">Nouveau rang</span><b>${esc(RANKS[L.newr][1])}</b><span>${esc(RANKS[L.newr][2])} · +20 ${acorn()}</span></div></div>`);
+  else if(x>x0&&R.next)out.push(`<div class="rcard"><div class="rrow"><span class="rke">Rang : <b>${esc(R.n)}</b></span><span class="rke">${R.next.at-x} XP avant ${esc(R.next.n)}</span></div>${gbar(R0.i===R.i?R0.pct:0,R.pct)}</div>`);
+  if(L.g0<goal()&&dayCount()>=goal())out.push(`<div class="rcard goalc">${flame(true)}<div><b>Objectif du jour atteint !</b><span>${plural(streakNow(),'jour','jours')} de suite</span></div></div>`);
+  if(chestReady())out.push(`<div class="rcard chestc">${chestSVG()}<div><b>Ton coffre du jour</b><span>Ouvre-le pour gagner des glands ou des XP.</span></div><button class="btn or" data-chest>Ouvrir</button></div>`);
+  out.push(`<div class="rcard"><div class="rrow"><b>Quêtes du jour</b>${L.newq&&L.newq.length?`<span class="qnew">${plural(L.newq.length,'quête accomplie','quêtes accomplies')} !</span>`:''}</div>${questsCard(L.q0)}</div>`);
+  if(L.newb&&L.newb.length)out.push(`<div class="rcard"><b>${L.newb.length>1?'Nouveaux badges':'Nouveau badge'} · +${10*L.newb.length} ${acorn()}</b><div class="bdgs">${L.newb.map(id=>badgeTile(BADGES.find(b=>b[0]===id),1)).join('')}</div></div>`);
+  return `<div class="rew">${out.join('')}</div>`}
+let LASTM=null;
+function afterRender(){
+  app.querySelectorAll('.gbar i[data-from]').forEach(i=>{const to=i.style.width,fr=i.dataset.from+'%';if(RM()||fr===to)return;i.style.transition='none';i.style.width=fr;requestAnimationFrame(()=>requestAnimationFrame(()=>{i.style.transition='';i.style.width=to}))});
+  app.querySelectorAll('[data-count]').forEach(el=>{const n=+el.dataset.count;if(RM()||!n){el.textContent=n;return}const t0=performance.now(),D=Math.min(1100,300+n*4);const f=t=>{const k=Math.min(1,(t-t0)/D);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+  const m=app.querySelector('.lbar .meter i');if(m&&view.v==='quiz'){const to=m.style.width;if(LASTM!=null&&LASTM!==to&&!RM()){m.style.transition='none';m.style.width=LASTM;requestAnimationFrame(()=>requestAnimationFrame(()=>{m.style.transition='';m.style.width=to}))}LASTM=to}else if(view.v!=='quiz')LASTM=null}
+
 /* ---------- onglets : Accueil, Leçons, S’entraîner, Plus ---------- */
 const TABS=[['home','Accueil','<path d="M4 11.5 12 4l8 7.5V20h-5.5v-5.5h-5V20H4z"/>'],['lessons','Leçons','<path d="M3.5 5.5h6a2.5 2.5 0 0 1 2.5 2.5v12a2 2 0 0 0-2-2H3.5zM20.5 5.5h-6A2.5 2.5 0 0 0 12 8v12a2 2 0 0 1 2-2h6.5z"/>'],['train','S’entraîner','<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>'],['more','Plus','<path d="M4 7h16M4 12h16M4 17h16"/>']];
-const TABOF={home:'home',lessons:'lessons',theme:'lessons',train:'train',exam:'train',bank:'train',more:'more',lexique:'more',sync:'more',credits:'more',journal:'more',reset:'more'};
+const TABOF={home:'home',lessons:'lessons',theme:'lessons',train:'train',exam:'train',bank:'train',more:'more',lexique:'more',sync:'more',credits:'more',journal:'more',reset:'more',profil:'more'};
 const tabbar=()=>{const a=TABOF[view.v];if(!a)return '';return `<nav class="tabbar" aria-label="Navigation principale"><div class="tabs">${TABS.map(([id,n,ic])=>`<button data-tab="${id}" class="${a===id?'on':''}"${a===id?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg><span>${n}</span></button>`).join('')}</div></nav>`};
 const pageHead=(t,sub)=>`<h1 class="pt">${t}</h1>${sub?`<p class="ps">${sub}</p>`:''}`;
 /* préparation à l’examen : maîtrise moyenne des 5 thèmes, et derniers examens blancs (une éliminatoire ratée compte au plus 5/10) */
@@ -878,21 +1196,25 @@ const banners=(ok,ko)=>{const se=S.sess&&!S.sess.done&&Array.isArray(S.sess.ids)
 function home(){
   const ok=count(()=>true,isOk),ko=count(()=>true,isKo),dc=dayCount(),lastEx=S.ex.length?S.ex[S.ex.length-1]:null,nxL=nextLesson(T),wk=weakLessons();
   return `<header class="band hdr"><div class="wrap">
-  <div class="hrow"><h1>Permis de chasser</h1><div class="chips"><span class="chip" title="Jours d’affilée avec l’objectif du jour atteint">🔥 <b>${streakNow()}</b> j</span><span class="chip"><b>${xp()}</b> XP</span></div></div>
+  <div class="hrow"><h1>Permis de chasser</h1><div class="chips"><span class="chip" title="Jours d’affilée avec l’objectif du jour atteint">${flame(streakNow()>0&&S.last===today())} <b>${streakNow()}</b> j</span><button class="chip gl" data-view="profil" aria-label="${glands()} glands : la garde-robe d’Hubert">${acorn()} <b>${glands()}</b></button><span class="chip"><b>${xp()}</b> XP</span></div></div>
   <div class="goal"><span>Objectif du jour</span>${meter(Math.min(dc,goal()),0,goal())}<b>${Math.min(dc,goal())}/${goal()}${dc>=goal()?' ✓':''}</b></div></div>
   <svg class="forest" viewBox="0 0 1240 102" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="1010" cy="54" r="28" fill="#ff5f0f"/>${trees()}</svg></header>
  <main class="band"><div class="wrap">
   ${banners(ok,ko)}
-  ${!Object.keys(S.p).length&&!Object.keys(S.read).length?`<section class="hello"><b>Bienvenue !</b><ol><li><b>Lis une leçon</b> : 5 minutes, avec photos et schémas.</li><li><b>Fais la série du jour</b> : 10 questions ; tes erreurs reviennent jusqu’à ce qu’elles soient acquises.</li><li><b>Passe un examen blanc</b> quand tu te sens prêt : 10 questions notées comme le jour J.</li></ol></section>`:''}
+  ${NEWB.length||NEWR!=null?`<div class="banner"><div><b>${NEWR!=null?`Nouveau rang : ${esc(RANKS[NEWR][1])} !`:'Nouveaux badges !'}</b><p>${NEWB.length?`${NEWB.map(id=>{const b=BADGES.find(x=>x[0]===id);return b?b[1]+' '+esc(b[2]):''}).join(' · ')} · `:''}des glands t’attendent pour la garde-robe d’Hubert.</p></div><div class="btns"><button class="btn ghost" data-dismissnew>OK</button><button class="btn or" data-view="profil">Voir</button></div></div>`:''}
+  ${Object.keys(S.p).length||Object.keys(S.read).length?(()=>{const c=coach();return `<div class="coach">${hub(c.m,'md')}<div class="bub">${c.t}${c.chest?' <button class="btn or sm" data-chest>Ouvrir le coffre</button>':''}</div></div>`})():''}
+  ${!Object.keys(S.p).length&&!Object.keys(S.read).length?`<section class="hello"><div class="hhub">${hub('wink','md','Hubert, le sanglier')}<div><b>Salut, moi c’est Hubert !</b><p>Je t’accompagne jusqu’au permis. Voici comment ça marche :</p></div></div><ol><li><b>Lis une leçon</b> : 5 minutes, avec photos et schémas.</li><li><b>Fais la série du jour</b> : 10 questions ; tes erreurs reviennent jusqu’à ce qu’elles soient acquises.</li><li><b>Passe un examen blanc</b> quand tu te sens prêt : 10 questions notées comme le jour J.</li></ol></section>`:''}
   <section class="hsec" aria-labelledby="h-auj"><h2 class="sh" id="h-auj">Aujourd’hui</h2>
   <div class="today">
    <button class="qk main" data-run="mix"><span class="qe">Série du jour</span><b>10 questions</b><span>${planTxt(plan(ALL))}</span></button>
    ${nxL?`<button class="qk todo" data-lesson="${nxL.t.id}.${nxL.s.id}"><span class="qe">Leçon suivante</span><b>${esc(nxL.s.n)}</b><span>Thème ${ORDER.indexOf(nxL.t.id)+1} · ${esc(nxL.t.n)} · leçon ${nxL.i+1} sur ${nxL.t.subs.length}</span></button>`
      :`<button class="qk todo" data-run="exam"><span class="qe">Toutes les leçons sont lues</span><b>Examen blanc</b><span>${lastEx?`Dernier : ${lastEx.s}/10${lastEx.ok?'':' · éliminatoire ratée'}`:'10 questions, dont 1 éliminatoire, comme le jour J'}</span></button>`}
   </div></section>
+  <section class="hsec" aria-labelledby="h-qst"><div class="h2row"><h2 class="sh" id="h-qst">Quêtes du jour</h2><span class="h2s">${glands()} ${acorn()} glands</span></div>${questsCard()}</section>
   ${wk.length?`<section class="hsec" aria-labelledby="h-wk"><div class="h2row"><h2 class="sh" id="h-wk">À travailler</h2>${wk.length>3?`<button class="lnk" data-tab="lessons">Tout voir (${wk.length})</button>`:''}</div>
    <div class="wks">${wk.slice(0,3).map(weakRow).join('')}</div></section>`:''}
   <section class="hsec" aria-labelledby="h-prg"><div class="h2row"><h2 class="sh" id="h-prg">Ta progression</h2><span class="h2s">${ok}/${ALL.length} questions maîtrisées${ko?` · ${ko} à revoir`:''}</span></div>
+  ${rankCard()}
   ${Object.keys(S.p).length?readyCard():''}
   <div class="prog">${T.map((t,i)=>{const f=q=>q.tid===t.id,n=count(f,()=>true),o=count(f,isOk),k=count(f,isKo),rd=t.subs.filter(x=>S.read[t.id+'.'+x.id]).length;
     return `<button class="nr" data-theme="${t.id}"><span class="num">${i+1}</span><span class="prn"><b>${esc(t.n)}${t.id==='secu'?' <i class="tag">Éliminatoire</i>':''}</b>${meter(o,k,n)}<span>${rd}/${t.subs.length} leçons · ${o}/${n} maîtrisées${k?` · <em>${k} à revoir</em>`:''}</span></span><span class="chev" aria-hidden="true">›</span></button>`}).join('')}
@@ -959,9 +1281,11 @@ function moreTab(){
   <section class="hsec"><h2 class="sh">Réglages</h2><div class="sets">
    <div class="set"><span id="l-goal">Objectif du jour</span><div class="seg" role="radiogroup" aria-labelledby="l-goal">${GOALS.map(g=>`<button role="radio" aria-checked="${goal()===g}" data-goal="${g}">${g}</button>`).join('')}</div></div>
    <div class="set"><span id="l-thm">Thème</span><div class="seg" role="radiogroup" aria-labelledby="l-thm">${[['auto','Auto'],['light','Clair'],['dark','Sombre']].map(([k,n])=>`<button role="radio" aria-checked="${THM===k}" data-thm="${k}">${n}</button>`).join('')}</div></div>
+   <div class="set"><span id="l-sfx">Sons</span><div class="seg" role="radiogroup" aria-labelledby="l-sfx"><button role="radio" aria-checked="${SFX}" data-sfx="1">Oui</button><button role="radio" aria-checked="${!SFX}" data-sfx="0">Non</button></div></div>
    <div class="set"><span id="l-vib">Vibrations</span><div class="seg" role="radiogroup" aria-labelledby="l-vib"><button role="radio" aria-checked="${VIB}" data-vib="1">Oui</button><button role="radio" aria-checked="${!VIB}" data-vib="0">Non</button></div></div>
-   <p class="sethint">L’objectif du jour suit ton compte sur tous tes appareils ; le thème et les vibrations restent propres à cet appareil. « Auto » suit le réglage clair ou sombre de l’appareil.</p></div></section>
+   <p class="sethint">L’objectif du jour suit ton compte sur tous tes appareils ; le thème, les sons et les vibrations restent propres à cet appareil. « Auto » suit le réglage clair ou sombre de l’appareil.</p></div></section>
   <section class="hsec"><h2 class="sh">Outils</h2><div class="mlist">
+   ${row('data-view="profil"','Hubert et toi',`Rang ${esc(rankOf(xp()).n)} · ${Object.keys(G().bd).length}/${BADGES.length} badges · ${glands()} glands pour sa garde-robe`)}
    ${row('data-view="sync"','Synchroniser',`Avec ${window.__APK?'le site':'l’appli du téléphone'}, par un code à copier`)}
    ${row('data-view="lexique"','Lexique',`Les ${LEX.length} mots techniques`)}
    ${row('data-view="exam"','L’examen','Comment se passe l’épreuve')}
@@ -1010,10 +1334,10 @@ function theme(tid){return lessonsTab(tid,view.s)}
 
 function lesson(tid,sid){
   const t=tOf(tid),s=sOf(tid,sid);if(!s)return home();
-  if(!S.read[tid+'.'+sid]){S.read[tid+'.'+sid]=Date.now();save()}
+  {const c=qday().c,nw=!S.read[tid+'.'+sid];if(nw)S.read[tid+'.'+sid]=Date.now();if(!c.rd){c.rd=1;questCheck()}if(nw)awards();if(nw||NEWQ.length)save()}
   let html='',list=[];const flush=()=>{if(list.length){html+=`<ul>${list.map(x=>`<li>${esc(nb(x))}</li>`).join('')}</ul>`;list=[]}};
   s.L.forEach(b=>{if(b.startsWith('- ')){list.push(b.slice(2));return}flush();
-    if(b.startsWith('## '))html+=`<h3>${esc(nb(b.slice(3)))}</h3>`;
+    if(b.startsWith('## '))html+=`<h3 role="heading" aria-level="2">${esc(nb(b.slice(3)))}</h3>`;
     else if(b.startsWith('! '))html+=`<div class="key"><b>À retenir</b>${esc(nb(b.slice(2)))}</div>`;
     else if(b.startsWith('@gal:'))html+=gallery(b.slice(5).split(','));
     else if(b==='@fiches')html+=fiches();
@@ -1041,7 +1365,7 @@ function examInfo(){
   <p>Avant de s’inscrire, la formation théorique et pratique de la fédération départementale est obligatoire. L’examen, fait par des inspecteurs de l’OFB, se passe en une seule séance : 4 ateliers pratiques puis 10 questions.</p>
   <div class="exam-info"><div class="ei"><b>31 points</b>21 aux ateliers, 10 aux questions</div><div class="ei"><b>25 minimum</b>pour être reçu</div><div class="ei"><b>1 éliminatoire</b>une question de sécurité à réussir</div></div>
   <h3>Les questions officielles</h3>
-  <p>Les questions du jour J sont tirées d’une banque nationale d’environ 400 questions, que la Fédération nationale des chasseurs publie dans son application gratuite Chassexam. Cette appli-ci ne les recopie pas : ses ${ALL.length} questions, écrites pour elle, couvrent le même programme avec les leçons qui les expliquent. Les deux se complètent bien : apprends ici, puis vérifie-toi sur les questions officielles.</p>
+  <p>Les questions du jour J viennent d’une banque nationale, que la Fédération nationale des chasseurs publie dans son application gratuite Chassexam. Cette appli-ci ne les recopie pas : ses ${ALL.length} questions, écrites pour elle, couvrent le même programme avec les leçons qui les expliquent. Les deux se complètent bien : apprends ici, puis vérifie-toi sur les questions officielles.</p>
   <h3>Les 10 questions</h3>
   <p>Elles portent sur la faune sauvage et ses habitats, la chasse (modes, chiens, vocabulaire), les lois et règlements de la police de la chasse et de la protection de la nature, et les armes et munitions. L’une d’elles porte sur la sécurité : une erreur sur celle-là fait échouer, quel que soit le total.</p>
   <h3>Les 4 ateliers pratiques</h3>
@@ -1100,7 +1424,9 @@ function start(mode,o={}){
   if(!qs.length)return;
   if(view.v!=='quiz'&&view.v!=='result')prev=view;
   L={mode,o:{t:o.t||null,s:o.s||null,ex:cyc?[...exS]:[]},title,ids:qs.map(q=>q.id),i:0,hearts,good:0,pick:null,checked:false,wrong:[],ans:[],order:qs.map(ordOf),elim,persist:mode!=='exam'&&qs.length>12,back:prev,n0:qs.length,rq:{}};
+  startMarks();
   warmSnd(qs.map(q=>q.snd));keepSess();go({v:'quiz'})}
+function startMarks(se){const o=se||{};L.xp0=o.xp0!=null?+o.xp0:xp();L.g0=o.g0!=null?+o.g0:dayCount();L.q0=o.q0&&typeof o.q0==='object'?o.q0:Object.fromEntries(qday().ids.map(id=>[id,qprog(id).v]));L.combo=+o.combo||0;L.bxc=+o.bxc||0}
 function keepSess(){if(L&&L.persist){S.sess=Object.assign(JSON.parse(JSON.stringify(L)),{t:Date.now()});save()}}
 function resume(){const se=S.sess;if(!se||!Array.isArray(se.ids))return;
   let i=Math.max(0,Math.floor(+se.i||0));if(se.checked)i++;
@@ -1110,6 +1436,7 @@ function resume(){const se=S.sess;if(!se||!Array.isArray(se.ids))return;
   const n0=+se.n0>0?keep.filter(([,j])=>j<+se.n0).length:ids.length;
   warmSnd(ids.map(id=>BY[id]&&BY[id].snd));
   L={mode:se.mode||'bank',o:se.o||{},title:se.title||'Série',ids,i:ni,hearts:null,good:+se.good||0,nb:+se.nb||0,pick:null,checked:false,wrong:(se.wrong||[]).filter(id=>BY[id]),ans:keep.map(([,j])=>Array.isArray(se.ans)&&se.ans[j]!=null?se.ans[j]:undefined),order:ids.map(id=>ordOf(BY[id])),elim:null,persist:true,back:prev,n0,rq:se.rq&&typeof se.rq==='object'?se.rq:{}};
+  startMarks(se);
   keepSess();go({v:'quiz'})}
 /* questions déjà répondues, dans l’ordre : on peut y revenir pour relire le corrigé (pas pendant l’examen blanc) */
 const answered=()=>L.ans.map((a,i)=>a!=null?i:-1).filter(i=>i>=0);
@@ -1119,7 +1446,7 @@ function quiz(){
   const q=BY[L.ids[I]],ord=L.order[I],ex=L.mode==='exam'&&!RV,fbk=RV||(L.checked&&!ex),isElim=L.mode==='exam'&&q.id===L.elim;
   const rk=isReco(),isB=rk&&q.sid==='statut',pa=isB&&I>0&&BY[L.ids[I-1]]?BY[L.ids[I-1]]:rk&&RK[q.img]?RK[q.img].a:null,retry=rk&&I>=(L.n0||L.ids.length);
   const done=answered(),prevI=canBack()?done.filter(i=>i<I).pop():undefined,nextI=done.find(i=>i>I);
-  const right=RV?`<span class="count">${rk?`${Math.floor(I/2)+1}/${Math.ceil(L.ids.length/2)}`:`${I+1}/${L.ids.length}`}</span>`:L.hearts!=null?`<span class="hearts" aria-label="${L.hearts} vies">♥ ${L.hearts}</span>`:rk?`<span class="count" aria-label="Animal ${Math.floor(L.i/2)+1} sur ${Math.ceil(L.ids.length/2)}">${Math.floor(L.i/2)+1}/${Math.ceil(L.ids.length/2)}</span>`:`<span class="count">${L.i+1}/${L.ids.length}</span>`;
+  const right=RV?`<span class="count">${rk?`${Math.floor(I/2)+1}/${Math.ceil(L.ids.length/2)}`:`${I+1}/${L.ids.length}`}</span>`:L.hearts!=null?`<span class="hearts${L.hit===L.i&&L.checked?' hit':''}" aria-label="${L.hearts} vies">♥ ${L.hearts}</span>`:rk?`<span class="count" aria-label="Animal ${Math.floor(L.i/2)+1} sur ${Math.ceil(L.ids.length/2)}">${Math.floor(L.i/2)+1}/${Math.ceil(L.ids.length/2)}</span>`:`<span class="count">${L.i+1}/${L.ids.length}</span>`;
   const label=!(fbk||ex)?'Vérifier':I+1>=L.ids.length?'Terminer':rk&&isB?(pa&&pa.sid==='traces'?'Empreinte suivante':'Animal suivant'):'Continuer';
   const meta=rk?`<span>${esc(L.title)}</span><span>· ${isB?'Étape 2 sur 2 : peut-on le chasser ?':q.sid==='traces'?'Étape 1 sur 2 : à quel animal est cette empreinte ?':'Étape 1 sur 2 : quel est cet animal ?'}</span>${retry?'<span class="tag re">2e essai</span>':''}`
     :`<span>${esc(L.title)}</span>${!ex&&L.mode!=='sub'&&sOf(q.tid,q.sid).n!==L.title?`<span>· ${esc(sOf(q.tid,q.sid).n)}</span>`:''}${isElim?'<span class="tag">Question éliminatoire</span>':''}`;
@@ -1130,7 +1457,8 @@ function quiz(){
   const qtx=`<h1 class="q" id="qtext" tabindex="-1">${esc(nb(isB?(q.qn||q.q):qText(q)))}${vis&&retry?' <span class="tag re">2e essai</span>':''}</h1>`;
   const opts=`<div class="opts${vis&&q.o.length===4?' two':''}" role="group" aria-label="Réponses">${ord.map((j,n)=>{let c='';if(fbk){if(j===q.a)c='good';else if(j===PK)c='bad';c+=' dis'}else if(j===PK)c='sel';return `<button class="opt ${c}" data-opt="${j}"${fbk&&!RV?' data-cont':''} aria-pressed="${j===PK}"><span class="k">${'ABCD'[n]}</span><span>${esc(nb(q.o[j]))}</span></button>`}).join('')}</div>`;
   const rdl=fbk&&!ok&&!rk?`<p class="rdl"><button class="lnk" data-lesson="${q.tid}.${q.sid}">Relire la leçon : ${esc(sOf(q.tid,q.sid).n)}</button></p>`:'';
-  const fbh=fbk?`<div class="fb ${ok?'good':'bad'}"${RV?'':' data-cont'}><h3>${ok?'Exact !':'Pas tout à fait.'}</h3>${RV&&!ok?`<p class="you">Ta réponse : ${esc(nb(q.o[PK]))}</p>`:''}<p>${ok?'':`Réponse : ${esc(nb(q.o[q.a]))}. `}${esc(nb(expl(q)))}</p>${!ok&&q.snd&&hasSnd(q.snd)&&PK!=null&&sndOf(q.o[PK])?'<p class="again">Écoute les deux cris en haut, l’un après l’autre, pour bien faire la différence.</p>':''}${vis?'':ficheBox(q)+(ok?'':wrongFiche(q,PK,'fiche'))+lexBox(q,PK)}${again}${rdl}</div>`:'';
+  const cbn=!RV&&ok&&L.cbAt===I?`<div class="combo" role="status">Combo ×${L.combo} <b>+10 XP</b></div>`:'';
+  const fbh=fbk?`<div class="fb ${ok?'good':'bad'}"${RV?'':' data-cont'}><div class="fbt">${RV?'':hub(ok?(cbn?'wow':'happy'):'sad','sm')}<div><h3 role="heading" aria-level="2">${ok?'Exact !':'Pas tout à fait.'}</h3>${RV?'':`<span class="cheer">${ok?pickL(OKL,I+L.good):pickL(KOL,I)}</span>`}</div></div>${cbn}${RV&&!ok?`<p class="you">Ta réponse : ${esc(nb(q.o[PK]))}</p>`:''}<p>${ok?'':`Réponse : ${esc(nb(q.o[q.a]))}. `}${esc(nb(expl(q)))}</p>${!ok&&q.snd&&hasSnd(q.snd)&&PK!=null&&sndOf(q.o[PK])?'<p class="again">Écoute les deux cris en haut, l’un après l’autre, pour bien faire la différence.</p>':''}${vis?'':ficheBox(q)+(ok?'':wrongFiche(q,PK,'fiche'))+lexBox(q,PK)}${again}${rdl}</div>`:'';
   /* corrigé d’une question à image : les mots à connaître s’ouvrent depuis la barre du haut, jamais sous le doigt qui vient de répondre */
   const lx=fbk&&vis?lexFor(q,PK,(q.k||[]).join(' ')+' '+((PK!=null&&PK!==q.a&&q.sid==='traces'&&(window.KTX_TRACES||{})[q.o[PK]])||[]).join(' ')):[];
   const lexOpen=lx.length&&L.lexOpen===I;
@@ -1150,18 +1478,21 @@ function quiz(){
   const wr=fbk&&q.k&&!ok?wrongFiche(q,PK,'fbox'):'';
   if(fbk&&q.k){
     /* « quel animal ? » corrigé : le verdict, puis la photo et la fiche ensemble pour comparer (raté : les deux fiches, la bonne et celle de l’animal choisi) */
-    body=`<div class="vhead ${ok?'good':'bad'}"${RV?'':' data-cont'} role="status" aria-live="polite"><b>${ok?'Exact !':'Raté.'}</b> ${ok?'C’est bien':'C’est'} : <strong>${esc(nb(spName(q)))}</strong>${ok||wr?'':` <span>(tu as répondu : ${esc(nb(q.o[PK]))})</span>`}</div>
+    body=`<div class="vhead ${ok?'good':'bad'}"${RV?'':' data-cont'} role="status" aria-live="polite">${RV?'':hub(ok?(cbn?'wow':'happy'):'sad','xxs')}<b>${ok?'Exact !':'Raté.'}</b> ${ok?'C’est bien':'C’est'} : <strong>${esc(nb(spName(q)))}</strong>${ok||wr?'':` <span>(tu as répondu : ${esc(nb(q.o[PK]))})</span>`}${cbn}</div>
    ${(()=>{const desc=q.d&&hasImg(q.img)?`<p class="fd"><span>Description :</span> ${esc(nb(q.d))}</p>`:'';
      /* raté : la bonne fiche et celle de l’animal choisi, bien séparées */
      return wr?`<div class="fbox good"><b class="fh">${esc(nb(spName(q)))}<span class="tg">bonne réponse</span></b>${keyList(q)}${desc}</div>${wr}`
        :`<div class="fbox"><b class="fh">Signes distinctifs</b>${keyList(q)}${desc}</div>`})()}`;
-    body=`<div class="fl">${visw}</div><div class="fr">${body}</div>`}
-  else if(fbk)body=`<div class="fl">${visw}</div><div class="fr">${name}<div role="status" aria-live="polite">${fbh}</div></div>`;
+    body=`<div class="fl">${visw}</div><div class="fr"><h1 class="vh">${esc(nb(isB?(q.qn||q.q):qText(q)))}</h1>${body}</div>`}
+  else if(fbk)body=`<div class="fl">${visw}</div><div class="fr"><h1 class="vh">${esc(nb(isB?(q.qn||q.q):qText(q)))}</h1>${name}<div role="status" aria-live="polite">${fbh}</div></div>`;
   else body=`<div class="fl">${visw}</div><div class="fr">${rk?'':`<div class="qmeta">${meta}</div>`}${name}${qtx}${opts}</div>`;
   return `<main class="band fit"${fbk&&!RV?' data-cont':''}><div class="narrow fitwrap">${lbar}${sheet}<div class="qcard fitcard${fbk&&q.k?' b':''}${wr?' x':''}">${body}</div><div class="act">${RV&&prevI!=null?`<button class="btn ghost" data-rv="${prevI}">‹ Précédente</button>`:''}${btn}</div></div></main>`}
 function check(){const q=BY[L.ids[L.i]],ok=L.pick===q.a;L.checked=true;L.ans[L.i]=L.pick;L.nb=(L.nb||0)+1;
-  if(ok)L.good++;else{L.wrong.push(q.id);if(L.hearts!=null)L.hearts--}
-  record(q.id,ok);if(L.mode!=='exam')buzz(ok);
+  if(ok)L.good++;else{L.wrong.push(q.id);if(L.hearts!=null){L.hearts--;L.hit=L.i}}
+  record(q.id,ok);
+  if(L.mode!=='exam'){const g=G(),c=qday().c;
+    if(ok){L.combo=(L.combo||0)+1;g.bc=Math.max(g.bc,L.combo);c.cb=Math.max(c.cb,L.combo);if(L.combo%5===0){S.xb+=10;L.bxc=(L.bxc||0)+10;L.cbAt=L.i}}else L.combo=0;
+    questCheck();save();buzz(ok);sfx(!ok?'ko':L.cbAt===L.i?'combo':'ok')}
   /* Reconnaissance : un animal raté (identification ou statut) revient une fois en fin de série */
   if(isReco()&&q.sid==='statut'&&L.i>0){const a=BY[L.ids[L.i-1]];L.rq=L.rq||{};
     if(a&&(a.sp||a.img)===q.img&&(L.ans[L.i-1]!==a.a||!ok)&&!L.rq[q.img]){L.rq[q.img]=1;L.ids.push(a.id,q.id);L.order.push(ordOf(a),ordOf(q))}}
@@ -1176,6 +1507,9 @@ function next(){const ex=L.mode==='exam';
 function finish(out){
   if(L.persist){S.sess={t:Date.now(),done:1}}
   if(L.mode==='exam'){L.elimOk=!L.wrong.includes(L.elim);S.ex.push({t:Date.now(),s:L.good,ok:L.elimOk?1:0});S.ex=S.ex.slice(-12)}
+  const g=G(),c=qday().c;g.ns++;c.s++;if(L.mode==='exam')c.ex++;
+  if(!out&&L.mode!=='exam'&&!L.wrong.length&&(L.nb||0)>=8){S.xb+=20;L.bxp=20;L.perfect=1;g.pf++;c.pf++}
+  questCheck();awards();L.newb=NEWB.splice(0);L.newr=NEWR;NEWR=null;L.newq=NEWQ.splice(0);
   L.out=out;L.done=1;L.rv=null;save();view={v:'result'};render();scrollTo(0,0)}
 /* fin de séance : refaire le même type de séance ; les séries courtes prennent d’autres questions, les séries « tout » repartent dans un nouvel ordre */
 const AGAIN={sub10:'10 autres questions de la leçon',nat10:'10 autres questions Nature',natSnd:'10 autres cris et chants',natPh:'10 autres photos',natMix:'10 autres, nature et permis',natMiss:'Revoir les erreurs restantes',exam:'Nouvel examen blanc',reco:'10 autres animaux',recoAll:'Refaire tous les animaux, dans un autre ordre',trace:'10 autres empreintes',recoMix:'10 autres, animaux et empreintes',traceAll:'Refaire toutes les empreintes, dans un autre ordre',mix:'10 autres questions',todo:'10 autres non maîtrisées',theme10:'10 autres questions du thème',sub:'Refaire la leçon, dans un autre ordre',themeAll:'Refaire tout le thème, dans un autre ordre',bank:'Refaire la sélection, dans un autre ordre',miss:'Revoir les erreurs restantes'};
@@ -1202,7 +1536,7 @@ function result(){
   if(L.mode!=='exam'&&!isReco()&&L.wrong.length)extra=`<div class="misslist">${[...new Set(L.wrong)].map(id=>{const q=BY[id],i=L.ids.indexOf(id),a=L.ans[i];return `<div class="miss">${thumb(q)}<b>${esc(qText(q))}</b>${a!=null&&a!==q.a?`<span class="you">Ta réponse : ${esc(q.o[a])}. </span>`:''}Bonne réponse : ${esc(q.o[q.a])}. ${esc(expl(q))}${lexLine(q,null)}<button class="lnk" data-lesson="${q.tid}.${q.sid}">Relire la leçon : ${esc(sOf(q.tid,q.sid).n)}</button></div>`}).join('')}</div>`;
   const natR=/^nat/.test(L.mode)||isNat(L.o&&L.o.t),miss=natR?'natMiss':'miss',ko=(natR?countN:count)(()=>true,isKo);
   return `<main class="band"><div class="narrow result">
-  <div class="big">${big}</div><h1>${h}</h1>${L.good?`<p class="xpwin">+${L.good*10} XP</p>`:''}<p>${p}</p>${extra}
+  ${resultHero(n)}<div class="big">${big}</div><h1>${h}</h1>${(()=>{const tot=L.good*10+(L.bxc||0)+(L.bxp||0);return tot?`<div class="xprow"><span class="xpwin">+<b data-count="${tot}">${tot}</b> XP</span>${L.bxc?`<span class="bx">Combos +${L.bxc}</span>`:''}${L.bxp?`<span class="bx">Sans faute +${L.bxp}</span>`:''}</div>`:''})()}${resultRewards()}<p>${p}</p>${extra}
   <div class="btns" style="justify-content:center"><button class="btn ghost" data-quit>Terminer</button>${answered().length?`<button class="btn ghost" data-rv="${answered()[0]}">Revoir les ${plural(answered().length,'question','questions')}</button>`:''}${L.mode===miss&&!ko?'':`<button class="btn or" data-again>${AGAIN[L.mode]||'Recommencer'}${L.mode===miss?` (${ko})`:''}</button>`}${ko&&L.mode!==miss?`<button class="btn ghost" data-run="${miss}">Revoir mes erreurs${natR?' Nature':''} (${ko})</button>`:''}</div>
  </div></main>`}
 
@@ -1210,11 +1544,12 @@ function result(){
 function render(){
   const v=view.v,ctx=v+'|'+(L&&L.ids?L.ids[L.rv!=null?L.rv:L.i]:'')+'|'+(view.t||'')+(view.s||'');
   if(ctx!==AUctx){if(AU&&!AU.paused)stopSnd();AUctx=ctx}
-  app.innerHTML=(v==='lessons'?lessonsTab():v==='train'?trainTab():v==='more'?moreTab():v==='theme'?theme(view.t):v==='lesson'?lesson(view.t,view.s):v==='bank'?bank():v==='exam'?examInfo():v==='credits'?credits():v==='journal'?journal():v==='reset'?resetView():v==='sync'?syncView():v==='lexique'?lexique():v==='quiz'&&L?quiz():v==='result'&&L?result():home())+tabbar();
+  app.innerHTML=(v==='lessons'?lessonsTab():v==='train'?trainTab():v==='more'?moreTab():v==='theme'?theme(view.t):v==='lesson'?lesson(view.t,view.s):v==='bank'?bank():v==='exam'?examInfo():v==='credits'?credits():v==='journal'?journal():v==='reset'?resetView():v==='sync'?syncView():v==='lexique'?lexique():v==='profil'?profil():v==='quiz'&&L?quiz():v==='result'&&L?result():home())+tabbar();
   document.documentElement.classList.toggle('hastabs',!!app.querySelector('.tabbar'));
   document.documentElement.classList.toggle('fitmode',!!app.querySelector('.fitwrap'));fitNow();
   if(v==='reset'&&view.step===2){if(!rzAt)rzAt=Date.now();setTimeout(()=>{const x=app.querySelector('[data-rz="2"]');if(x)x.disabled=false},Math.max(0,1200-(Date.now()-rzAt)))}
   if(v==='sync'&&!SY.code)syFill();
+  afterRender();celebrate();
   if(v==='quiz'&&L&&L.rv==null&&!L.checked&&L.auto!==L.i){const q=BY[L.ids[L.i]];L.auto=L.i;if(q&&q.snd&&hasSnd(q.snd)&&!AUk)playSnd(q.snd)}
   if(v==='lesson'&&isNat(view.t))warmSnd([...app.querySelectorAll('[data-play]')].map(b=>b.dataset.play));
   paintPlay();
@@ -1243,6 +1578,12 @@ app.addEventListener('click',e=>{
   if(d.goal){S.cfg={goal:+d.goal,t:Date.now()};save();return render()}
   if(d.thm){THM=d.thm;try{localStorage.setItem('chasse-theme',THM)}catch(e){}applyTheme();return render()}
   if(d.vib!=null){VIB=d.vib==='1';try{localStorage.setItem('chasse-vib',VIB?'1':'0')}catch(e){}if(VIB)buzz(true);return render()}
+  if(d.sfx!=null){SFX=d.sfx==='1';try{localStorage.setItem('chasse-sfx',SFX?'1':'0')}catch(e){}if(SFX)sfx('ok');return render()}
+  if('chest' in d){openChest();return}
+  if(d.buy){const it=ITEM[d.buy],g=G();if(it&&!g.own[it.id]&&glands()>=it.p){g.gl.s+=it.p;g.own[it.id]=Date.now();g.wear=Object.assign({},g.wear,{[it.slot]:it.id,t:Date.now()});save();sfx('chest');confetti(24)}return render()}
+  if(d.wear){const it=ITEM[d.wear],g=G();if(it&&g.own[it.id]){g.wear=Object.assign({},g.wear,{[it.slot]:it.id,t:Date.now()});save();sfx('tap')}return render()}
+  if(d.unwear){const g=G();if(d.unwear!=='neck'){g.wear=Object.assign({},g.wear,{[d.unwear]:'',t:Date.now()});save()}return render()}
+  if('dismissnew' in d){NEWB=[];NEWR=null;return render()}
   if(d.rv!=null&&L){if(d.rv==='cur'){L.rv=null;view={v:'quiz'}}else if(d.rv==='end'){L.rv=null;view={v:'result'}}else{L.rv=+d.rv;L.lexOpen=null;view={v:'quiz'}}render();scrollTo(0,0);return}
   if(d.rz==='1'){rzAt=Date.now();view={v:'reset',step:2};render();scrollTo(0,0);return}
   if(d.rz==='2'){if(view.step!==2||Date.now()-rzAt<1200)return;return resetAll()}
@@ -1283,7 +1624,7 @@ document.addEventListener('keydown',e=>{
 const hot=window.claude&&window.claude.hot;
 try{hot&&hot.snapshot&&hot.snapshot(()=>JSON.parse(JSON.stringify({view,L,prev})))}catch(e){}
 const boot=d=>{try{if(d&&d.view&&typeof d.view.v==='string'){view=d.view;L=d.L||null;prev=d.prev||{v:'home'};if((view.v==='quiz'||view.v==='result')&&(!L||!Array.isArray(L.ids)||!L.ids.every(id=>BY[id]))){view={v:'home'};L=null}}}catch(e){view={v:'home'};L=null}
-  lsSet(LS,S);render();connect();setTimeout(preload,200)};
+  lsSet(LS,S);awards();render();connect();setTimeout(preload,200)};
 if(hot&&typeof hot.ready==='function')hot.ready(boot);else boot(hot&&hot.data);
 try{document.fonts&&document.fonts.ready.then(fitNow)}catch(e){}
 }}

@@ -204,7 +204,7 @@ add('lois','permis',[
 {id:"lois-permis-16",q:"Pour être reçu à l’examen, il faut au moins :",o:["21 points sur 31","25 points sur 31, sans faute éliminatoire","16 points sur 21, sans faute éliminatoire"],a:1,e:"25/31, aucune faute éliminatoire, et la question de sécurité juste."},
 {id:"lois-permis-17",q:"La question éliminatoire de l’examen porte sur :",o:["La reconnaissance des espèces","La sécurité à la chasse","Les dates d’ouverture"],a:1,e:"Une mauvaise réponse à cette question suffit à échouer."},
 {id:"lois-permis-18",q:"À l’atelier 4 de l’examen, on tire :",o:["Sur des plateaux, au fusil","Sur un sanglier courant, à la carabine","Sur une cible fixe, à 200 m"],a:1,e:"Après un exercice de chargement et de déchargement de la carabine."},
-{id:"lois-permis-19",q:"L’atelier 2 de l’examen porte sur :",o:["Le rangement de l’arme dans un véhicule","Le franchissement d’une clôture, arme en main","Le tir à balle sur un lapin courant"],a:0,e:"Arme déchargée, sous étui ou démontée, munitions à part.",x:1},
+{id:"lois-permis-19",q:"L’atelier 2 de l’examen porte sur :",o:["Le rangement de l’arme dans un véhicule","Le franchissement d’une clôture, arme en main","Le tir à balle sur un lapin courant"],a:0,e:"Arme déchargée, sous étui ou démontée, munitions à part."},
 {id:"lois-permis-20",q:"Vous avez votre permis mais pas la validation de la saison. Vous chassez :",o:["Normalement : l’examen suffit","Sans permis valable : c’est une infraction","Seulement le gibier d’eau, en attendant"],a:1,e:"Sans validation de la saison en cours, le permis ne permet pas de chasser."}
 ]);
 

@@ -214,7 +214,7 @@ window.LEXIQUE=[
 ['Piqueux','piqueux|piqueur','En vénerie, celui qui dirige la meute, souvent à cheval.'],
 ['Patronner','patronn\w*|patron','Pour un chien d’arrêt : s’arrêter en voyant un autre chien à l’arrêt.'],
 ['Menée','menées?','Poursuite du gibier par les chiens courants qui donnent de la voix.'],
-['Change','change','Quand les chiens quittent l’animal chassé pour un autre.'],
+['Change','(?:le|du|au) change','Quand les chiens quittent l’animal chassé pour un autre.'],
 ['Quête','quêtes?','Façon dont un chien d’arrêt parcourt le terrain pour chercher le gibier.'],
 ['Reposée','reposées?','Endroit où un cervidé s’est couché pour se reposer.'],
 ['Fientes','fientes?','Excréments des oiseaux.'],

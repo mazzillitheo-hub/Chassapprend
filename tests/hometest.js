@@ -22,13 +22,13 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  await p.click('[data-tab=train]');await p.click('.mode [data-run=theme10][data-t=lois]');await p.waitForTimeout(250);
  ok(!(await p.$('.prevq')),'pas de ‹ sur la 1re question');
  const q1=await p.textContent('#qtext');
- await p.locator('.opt').nth(0).click();await p.click('[data-next]');await p.waitForTimeout(120);const fb1=await p.textContent('.fb');await p.click('[data-next]');await p.waitForTimeout(150);
+ await p.locator('.opt').nth(0).click();await p.click('[data-next]');await p.waitForTimeout(120);const fb1=await p.textContent('.fb p:not(.you)');await p.click('[data-next]');await p.waitForTimeout(150);
  ok(await p.isVisible('.prevq'),'‹ visible dès la 2e question');
  await p.locator('.opt').nth(2).click();ok(await p.$eval('.opt >> nth=2',e=>e.classList.contains('sel')),'réponse sélectionnée (2e question)');
  await p.click('.prevq');await p.waitForTimeout(150);
- const fbR=await p.textContent('.fb');ok((await p.textContent('#qtext'))===q1&&fbR.includes(fb1.split('.')[0])&&(await p.$$('.opt.good')).length===1,'‹ : la 1re question revient avec son corrigé');
+ const fbR=await p.textContent('.fb p:not(.you)');ok((await p.textContent('#qtext'))===q1&&fbR.includes(fb1.split('.')[0])&&(await p.$$('.opt.good')).length===1,'‹ : la 1re question revient avec son corrigé');
  ok(/Relecture/.test(await p.textContent('.lbar')),'bandeau « Relecture »');
- await p.locator('.opt').nth(1).click();await p.waitForTimeout(100);ok((await p.textContent('.fb'))===fbR&&/Relecture/.test(await p.textContent('.lbar')),'en relecture, toucher une réponse ne change rien');
+ await p.locator('.opt').nth(1).click();await p.waitForTimeout(100);ok((await p.textContent('.fb p:not(.you)'))===fbR&&/Relecture/.test(await p.textContent('.lbar')),'en relecture, toucher une réponse ne change rien');
  await p.click('[data-rv=cur]');await p.waitForTimeout(150);
  ok(await p.$eval('.opt >> nth=2',e=>e.classList.contains('sel'))&&!(await p.isVisible('.fb')),'« Reprendre la série » : retour à la 2e question, sélection gardée');
  for(let i=0;i<12;i++){if(!(await p.isVisible('.opt')))break;if(!(await p.$('.opt.sel')))await p.locator('.opt').nth(0).click();await p.click('[data-next]');await p.waitForTimeout(100);if(await p.isVisible('[data-next]'))await p.click('[data-next]');await p.waitForTimeout(120)}

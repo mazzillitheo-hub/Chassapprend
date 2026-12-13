@@ -5,7 +5,9 @@ Appli de révision de l'examen du permis de chasser, à la manière de Duolingo 
 Elle fonctionne entièrement sans réseau, sur le web, sur Android et sur iPhone.
 
 <p>
-  <img src="docs/accueil.jpg" width="200" alt="Accueil : thèmes, XP, série de jours">
+  <img src="docs/accueil.jpg" width="200" alt="Accueil : Hubert le sanglier, série du jour, quêtes du jour">
+  <img src="docs/bilan.jpg" width="200" alt="Bilan d'une série : XP, combos, coffre du jour, quêtes, badges">
+  <img src="docs/profil.jpg" width="200" alt="Profil : rang du sanglier, badges et garde-robe d'Hubert">
   <img src="docs/question.jpg" width="200" alt="Question de reconnaissance : quel est ce canard ?">
   <img src="docs/lecon-photos.jpg" width="200" alt="Leçon : fiches avec plusieurs photos par animal">
   <img src="docs/lexique.jpg" width="200" alt="Mots à connaître expliqués pendant la série">
@@ -13,7 +15,18 @@ Elle fonctionne entièrement sans réseau, sur le web, sur Android et sur iPhone
 
 ## Ce que fait l'appli
 
-- **Le programme officiel** : 5 thèmes, 27 leçons et 538 questions originales. Les thèmes sont Sécurité, Armes & munitions, Lois & règlements, Faune & habitats et La chasse. Les questions sont rédigées pour l'appli d'après le programme de l'OFB ; elles ne reprennent pas celles de l'appli officielle ChassExam de la FNC (environ 400 questions), qui reste un bon complément.
+- **Hubert, la mascotte** : un sanglier qui réagit à chaque réponse (content, déçu, épaté par un combo), saute de joie en fin de série et s'endort quand ta série de jours est en danger. Il est aussi l'icône de l'appli. Son bandana orange fluo rappelle la tenue de sécurité des chasseurs.
+- **Des bonus à la Duolingo** :
+  - **Combos** : +10 XP toutes les 5 bonnes réponses d'affilée.
+  - **Sans faute** : +20 XP pour une série parfaite.
+  - **Quêtes du jour** : 3 défis par jour (un facile, un ciblé, un plus dur), les mêmes sur tous tes appareils, récompensés en glands.
+  - **Coffre du jour** : il s'ouvre quand l'objectif du jour est atteint et contient des glands ou des XP.
+- **Les rangs du sanglier**, selon tes XP : Marcassin, Bête rousse, Bête de compagnie, Ragot, Tiers-an, Quartanier, puis Solitaire. Ce sont aussi des mots de l'examen.
+- **14 badges** à débloquer : Premiers pas, Sans faute, Fine gâchette, Œil de lynx, Oreille fine, Sécurité d'abord, Jour J…
+- **La garde-robe d'Hubert** : les glands achètent des accessoires (bonnet de Noël, nœud papillon, lunettes de soleil, casquette orange, couronne de chêne).
+- **Des animations et des sons courts** : barres qui se remplissent, confettis, coffre qui s'ouvre. Les sons peuvent se couper dans les réglages, et les animations suivent le réglage « réduire les animations » de l'appareil.
+
+- **Le programme officiel** : 5 thèmes, 27 leçons et 538 questions originales. Les thèmes sont Sécurité, Armes & munitions, Lois & règlements, Faune & habitats et La chasse. Les questions sont rédigées pour l'appli d'après le programme de l'OFB ; elles ne reprennent pas celles de l'appli officielle ChassExam de la FNC, qui reste un bon complément.
 - **Des réponses qui ne se devinent pas** : les mauvaises réponses ont la même longueur et le même niveau de détail que la bonne, pour qu'on ne puisse pas trouver la réponse à sa seule longueur.
 - **Des séries de 10 questions** qui mélangent erreurs, révisions du jour et nouvelles questions. Une question ratée revient à la fin de la série, puis les jours suivants.
 - **Des examens blancs** comme le vrai : 10 questions, dont une éliminatoire.
@@ -28,7 +41,7 @@ Elle fonctionne entièrement sans réseau, sur le web, sur Android et sur iPhone
 - **« À travailler »** : les leçons où tu as des questions ratées en ce moment, avec « Corriger » pour une série ciblée sur la leçon.
 - **Revenir en arrière pendant une série** : la flèche ‹ rouvre les questions déjà répondues avec leur corrigé ; depuis le bilan, « Revoir les questions ».
 - **Photo de l'animal après un cri** : le corrigé montre la photo de l'animal entendu (et celle de l'animal choisi en cas d'erreur).
-- **La synchronisation entre appareils** : onglet Plus, « Synchroniser ». On copie un code sur un appareil (site, Android ou iPhone) et on le colle sur l'autre. Les deux progressions sont fusionnées sans rien perdre : pour chaque question, la réponse la plus récente compte.
+- **La synchronisation entre appareils** : onglet Plus, « Synchroniser ». On copie un code sur un appareil (site, Android ou iPhone) et on le colle sur l'autre. Les deux progressions sont fusionnées sans rien perdre : pour chaque question, la réponse la plus récente compte ; glands, badges, quêtes et garde-robe d'Hubert suivent aussi.
 - **Une partie Nature**, dans l'onglet Leçons, hors programme de l'examen : 11 leçons et 252 questions sur les arbres, les plantes (toxiques, comestibles, protégées), les champignons, la petite faune et les milieux. Elle compte 80 espèces avec 3 photos chacune et 33 cris et chants à reconnaître à l'oreille. On peut faire des séries Nature seule, à l'oreille, en photos, ou mêlées aux questions du permis. Sa progression est comptée à part, sans toucher aux 538 questions de l'examen.
 - **Comparer après une erreur** : sur une photo ratée, la photo de l'animal choisi s'affiche à côté de la bonne ; sur un cri raté, les deux cris sont à écouter l'un après l'autre.
 - **Un thème clair ou sombre** qui suit le réglage du téléphone ou de l'ordinateur, sur le site, Android et iPhone.
@@ -53,6 +66,7 @@ photos/      Scripts de sélection et de téléchargement des photos (Wikimedia 
 nature/      Mêmes scripts pour les photos et les sons de la partie Nature
 tests/       Tests Playwright sur écran de téléphone, sans réseau (dont a11y.js : audit d'accessibilité axe-core)
 contenu/     Réécriture des mauvaises réponses trop courtes (opts*.py, appliqués par apply_opts.py)
+mascotte/    Dessin d'Hubert (SVG généré en JavaScript) et génération des icônes
 docs/        Captures d'écran de ce README
 ```
 
@@ -80,7 +94,7 @@ Les 476 photos (236 pour le permis, 240 pour la partie Nature) et les 33 sons vi
 
 L'auteur, la licence et le lien de chaque photo et de chaque son sont dans l'appli, page « Crédits photos et sons », et dans `site/d-especes.js`, `site/d-especes-plus.js`, `site/d-nature-photos.js` et `site/d-nature-sons.js`.
 
-Sur le site publié, les 33 sons sont regroupés dans un seul fichier (`nature/sons/snd_pack.py`) et les fichiers de questions `d-*.js` dans un seul `data-19.js`, car une version d'artifact est limitée à 512 fichiers. Les applis Android et iPhone gardent un fichier par son et par thème.
+Sur le site publié, les 33 sons sont regroupés dans un seul fichier (`nature/sons/snd_pack.py`) et les fichiers de questions `d-*.js` dans un seul `data-20.js`, car une version d'artifact est limitée à 512 fichiers. Les applis Android et iPhone gardent un fichier par son et par thème.
 
 ## Avertissement
 
