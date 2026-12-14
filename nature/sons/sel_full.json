@@ -38,7 +38,9 @@
 "tourterelle": [
 "File:European Turtle Dove (Streptopelia turtur) (W STREPTOPELIA TURTUR R2 C3).ogg",
 0,
-15
+15,
+80,
+"highpass=f=300,lowpass=f=1500,lowpass=f=1500,lowpass=f=1500,lowpass=f=1500,agate=threshold=0.02:ratio=4:range=0.1:attack=15:release=300:knee=2.5,loudnorm=I=-16:TP=-1.5:LRA=20,afade=t=in:d=0.1,afade=t=out:st=14.4:d=0.6"
 ],
 "renard": [
 "File:Bellender Fuchs.ogg",
@@ -61,9 +63,11 @@
 13
 ],
 "grandcorbeau": [
-"File:Corvus corax - Northern Raven - XC101590.ogg",
-0,
-13
+"File:Common Raven (Corvus corax) (W1CDR0001449 BD6).ogg",
+2.4,
+13,
+400,
+"corbeau.sh"
 ],
 "hulotte": [
 "File:Strix aluco - Tawny Owl XC86915.mp3",
@@ -93,7 +97,9 @@
 "coucou": [
 "File:Common Cuckoo (Cuculus canorus) (W1CDR0001463 BD1).ogg",
 0,
-15
+15,
+80,
+"highpass=f=300,lowpass=f=1400,lowpass=f=1400,lowpass=f=1400,lowpass=f=1400,agate=threshold=0.02:ratio=4:range=0.1:attack=15:release=300:knee=2.5,loudnorm=I=-16:TP=-1.5:LRA=20,afade=t=in:d=0.1,afade=t=out:st=14.4:d=0.6"
 ],
 "picvert": [
 "File:Green Woodpecker (Picus viridis) (W1CDR0001497 BD6).ogg",

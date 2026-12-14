@@ -50,8 +50,10 @@ Elle fonctionne entièrement sans réseau, sur le web, sur Android et sur iPhone
 - **La synchronisation entre appareils** : onglet Plus, « Synchroniser ». On copie un code sur un appareil (site, Android ou iPhone) et on le colle sur l'autre. Les deux progressions sont fusionnées sans rien perdre : pour chaque question, la réponse la plus récente compte ; glands, badges, quêtes et garde-robe d'Hubert suivent aussi.
 - **Une partie Nature**, dans l'onglet Leçons, hors programme de l'examen : 11 leçons et 252 questions sur les arbres, les plantes (toxiques, comestibles, protégées), les champignons, la petite faune et les milieux. Elle compte 80 espèces avec 3 photos chacune et 33 cris et chants à reconnaître à l'oreille. On peut faire des séries Nature seule, à l'oreille, en photos, ou mêlées aux questions du permis. Sa progression est comptée à part, sans toucher aux 538 questions de l'examen.
 - **Comparer après une erreur** : sur une photo ratée, la photo de l'animal choisi s'affiche à côté de la bonne ; sur un cri raté, les deux cris sont à écouter l'un après l'autre.
+- **Des cris sans autres oiseaux derrière** : le grand corbeau vient d'un enregistrement de la British Library (trois « krok » graves puis une série de « kraa »), avec le fond atténué entre les cris (`nature/sons/corbeau.sh`). Pour le coucou et la tourterelle des bois, les aigus où chantaient d'autres oiseaux sont coupés (réglages dans `nature/sons/sel.json`).
 - **Un thème clair ou sombre** qui suit le réglage du téléphone ou de l'ordinateur, sur le site, Android et iPhone.
 - **Un geste rapide** : deux touches pour répondre, une troisième pour continuer, sans bouger le doigt.
+- **Les boutons toujours sous le pouce** : en question, en correction et en leçon, « Vérifier », « Continuer », « Me tester » et « Leçon suivante » restent collés en bas de l'écran, même quand le corrigé est long ; plus besoin de défiler pour avancer. La flèche ‹ pour relire la question précédente y est aussi. `tests/reach.js` vérifie, sur trois tailles de téléphone, que le bouton est visible sans défiler pour plus de 300 questions et toutes les leçons.
 
 ## Couleurs
 
@@ -88,6 +90,7 @@ tests/       Tests Playwright sur écran de téléphone, sans réseau (dont a11y
 contenu/     Réécriture des mauvaises réponses trop courtes (opts*.py, appliqués par apply_opts.py)
 mascotte/    Dessin d'Hubert (SVG généré en JavaScript) et génération des icônes
 docs/        Captures d'écran de ce README
+publication/ Préparation du site publié en artifact (un seul fichier de données)
 ```
 
 `site/` est la source de tout le reste : Android et iPhone en sont des copies, avec quelques réglages propres à chaque plateforme.
@@ -114,7 +117,7 @@ Les 476 photos (236 pour le permis, 240 pour la partie Nature) et les 33 sons vi
 
 L'auteur, la licence et le lien de chaque photo et de chaque son sont dans l'appli, page « Crédits photos et sons », et dans `site/d-especes.js`, `site/d-especes-plus.js`, `site/d-nature-photos.js` et `site/d-nature-sons.js`.
 
-Sur le site publié, les 33 sons sont regroupés dans un seul fichier (`nature/sons/snd_pack.py`) et les fichiers de questions `d-*.js` dans un seul `data-20.js`, car une version d'artifact est limitée à 512 fichiers. Les applis Android et iPhone gardent un fichier par son et par thème.
+Sur le site publié, les 33 sons sont regroupés dans un seul fichier (`nature/sons/snd_pack.py`) et les fichiers de questions `d-*.js` dans un seul `data-NN.js` (`publication/artbuild.py`), car une version d'artifact est limitée à 512 fichiers. Les applis Android et iPhone gardent un fichier par son et par thème.
 
 ## Avertissement
 

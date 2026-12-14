@@ -38,8 +38,12 @@ for k,v in SEL.items():
         ST[k]={'title':t,'cr':{'a':clean(em.get('Artist',{}).get('value')),'l':em.get('LicenseShortName',{}).get('value',''),'u':re.sub('^http://','https://',em.get('LicenseUrl',{}).get('value','') or ''),'p':i.get('descriptionurl','')}}
         json.dump(ST,open('snd-state.json','w'),ensure_ascii=False,indent=0)
     out=f'{OUT}/snd/{k}.mp3'
-    af=f"atrim=start={st}:duration={du},asetpts=PTS-STARTPTS,highpass=f={hp},dynaudnorm=f=150:g=15:m=8,afade=t=in:d=0.15,afade=t=out:st={max(0,du-0.6)}:d=0.6"
-    subprocess.run(['ffmpeg','-v','error','-y','-i',raw,'-af',af,'-ac','1','-ar','32000','-b:a','64k',out],check=True)
+    if len(v)>4 and v[4].endswith('.sh'):  # montage particulier : script à côté de sel.json (ex. corbeau.sh)
+        subprocess.run(['sh',os.path.join(os.path.dirname(os.path.abspath(__file__)),v[4]),raw,out],check=True)
+    else:
+      af=f"atrim=start={st}:duration={du},asetpts=PTS-STARTPTS,highpass=f={hp},dynaudnorm=f=150:g=15:m=8,afade=t=in:d=0.15,afade=t=out:st={max(0,du-0.6)}:d=0.6"
+      if len(v)>4: af+=','+v[4]  # filtrage en plus (ex. coucou, tourterelle : on coupe les aigus où chantent les autres oiseaux)
+      subprocess.run(['ffmpeg','-v','error','-y','-i',raw,'-af',af,'-ac','1','-ar','32000','-b:a','64k',out],check=True)
     subprocess.run(['ffmpeg','-v','error','-y','-i',out,'-lavfi','showspectrumpic=s=500x120:legend=0:color=intensity:scale=log',f'review/snd/spec/{k}.png'],check=True)
     dur=float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',out],capture_output=True,text=True).stdout.strip() or 0)
     ST[k]['dur']=round(dur,1);json.dump(ST,open('snd-state.json','w'),ensure_ascii=False,indent=0)

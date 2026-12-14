@@ -175,6 +175,21 @@ ol.systeps{margin:0 0 10px;padding-left:22px;display:grid;gap:6px}ol.systeps li:
 .fb p{margin:0}
 .act{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
 .act .btn{min-width:180px}
+/* commandes à portée de pouce : la barre d’action reste collée en bas de l’écran tant que le contenu défile */
+.act.dock{position:sticky;bottom:-1px;z-index:36;margin-top:14px;padding:10px 0 calc(11px + env(safe-area-inset-bottom,0px));flex-direction:row;align-items:center;justify-content:flex-end}
+.act.dock::before{content:"";position:absolute;top:0;bottom:0;left:calc(-1*max(5vw,16px,env(safe-area-inset-left,0px)));right:calc(-1*max(5vw,16px,env(safe-area-inset-right,0px)));background:var(--bg);z-index:-1;transition:box-shadow .2s}
+.act.dock.stuck::before{box-shadow:0 -1px 0 var(--line),0 -12px 22px -14px rgba(0,0,0,.28)}
+.act.dock .btn{flex:0 1 auto;min-width:200px}
+.act .bk{flex:none!important;width:52px!important;min-width:0!important;padding-inline:0!important;font-size:24px;line-height:1}
+.pausel{text-align:center;margin:16px 0 0}
+.act.dock .btn,.fitwrap>.act .btn{white-space:nowrap}
+@media(max-width:560px){.act.dock .btn.ghost,.fitwrap>.act .btn.ghost{flex:0 1 auto;padding-inline:14px}.fitwrap>.act{flex-direction:row;align-items:center;gap:10px}.fitwrap>.act .btn{flex:1 1 0;width:auto;min-width:0}}
+.lxtra{margin-top:20px}
+/* le bouton reste toujours au même endroit, en bas de l’écran, même quand la question est courte */
+html.dockmode,html.dockmode body{height:100%}html.dockmode #app{min-height:100%;display:flex;flex-direction:column}
+main.dockpage{flex:1 0 auto;display:flex;flex-direction:column;padding-bottom:0}main.dockpage>.narrow{flex:1 0 auto;display:flex;flex-direction:column;width:100%}
+main.dockpage>.narrow>.act.dock{margin-top:auto}
+main.dockpage .qcard,main.dockpage .lxtra{margin-bottom:14px}
 .lnk{all:unset;cursor:pointer;color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:15px}
 .result{text-align:center;padding-top:20px}
 .big{font:800 clamp(64px,12vw,110px)/1 "Barlow Condensed",system-ui;color:var(--or)}
@@ -244,7 +259,7 @@ ol.systeps{margin:0 0 10px;padding-left:22px;display:grid;gap:6px}ol.systeps li:
 .fit{padding-top:0;padding-bottom:0}
 /* écran plein : la hauteur suit html/body (100 %), qui tiennent compte des marges réservées aux commandes de Claude, au lieu de 100vh */
 html.fitmode,html.fitmode body,html.fitmode #app,html.fitmode .fit{height:100%}
-.fitwrap{height:100%;display:flex;flex-direction:column;padding-bottom:10px;container-type:size;position:relative}
+.fitwrap{height:100%;display:flex;flex-direction:column;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));container-type:size;position:relative}
 .fitwrap .lbar{flex:none;padding-block:8px}
 .fitcard{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:clamp(10px,2.2vw,20px);overflow:auto}
 .fitcard>*{flex:none}
@@ -311,7 +326,7 @@ html.fitmode,html.fitmode body,html.fitmode #app,html.fitmode .fit{height:100%}
 .lesson .fc .kp{gap:2px}
 @media(max-width:900px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.modes{grid-template-columns:minmax(0,1fr)}.mode .btns{margin-top:2px}}
 @media(max-width:600px){.today{grid-template-columns:minmax(0,1fr)}.today .qk{min-height:0}.today .qk b{font-size:25px}.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .tk:last-child:nth-child(odd){grid-column:1/-1}.h2row{margin-bottom:10px}.h2row h2{font-size:30px}}
-@media(max-width:560px){.sub{grid-template-columns:1fr}.act{flex-direction:column-reverse;align-items:stretch}.act .btn{width:100%}.stat b{font-size:22px}.qk b{font-size:21px}.pr{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.pr .bar{grid-column:1/-1;grid-row:2}.filters{grid-template-columns:1fr}}
+@media(max-width:560px){.sub{grid-template-columns:1fr}.act{flex-direction:column-reverse;align-items:stretch}.act .btn{width:100%}.act.dock{flex-direction:row;align-items:center;gap:10px}.act.dock .btn{flex:1 1 0;width:auto;min-width:0;padding-inline:12px}.stat b{font-size:22px}.qk b{font-size:21px}.pr{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.pr .bar{grid-column:1/-1;grid-row:2}.filters{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* préparation, semaine, réglages, bienvenue */
@@ -1583,11 +1598,12 @@ function lesson(tid,sid){
     else if(b.startsWith('@')){const f=FIG[b.slice(1)];if(f)html+=f()}
     else html+=`<p>${esc(nb(b))}</p>`});flush();
   const i=t.subs.indexOf(s),nx=t.subs[i+1],nt=isNat(tid)?null:T[ORDER.indexOf(tid)+1];
-  const next=nx?`<button class="btn ghost" data-lesson="${tid}.${nx.id}">Leçon suivante</button>`:nt?`<button class="btn ghost" data-lesson="${nt.id}.${nt.subs[0].id}">Thème suivant : ${esc(nt.n)}</button>`:'';
-  return `<main class="band" style="padding-top:0"><div class="narrow lesson">
+  const next=nx?`<button class="btn ghost" data-lesson="${tid}.${nx.id}" aria-label="Leçon suivante : ${esc(nx.n)}">Leçon suivante ›</button>`:nt?`<button class="btn ghost" data-lesson="${nt.id}.${nt.subs[0].id}" aria-label="Thème suivant : ${esc(nt.n)}">Thème suivant ›</button>`:'';
+  const extra=`${tid==='faune'&&(sid==='photos'||sid==='statut')&&RECO.length?'<button class="btn" data-run="reco">Mode Reconnaissance</button>':''}${tid==='faune'&&sid==='traces'&&TRACE.length?'<button class="btn" data-run="trace">Mode Empreintes</button>':''}${isNat(tid)&&sid==='sons'?'<button class="btn" data-run="natSnd">10 cris au hasard</button>':''}`;
+  return `<main class="band dockpage" style="padding-top:0"><div class="narrow lesson">
   <div class="lbar"><button class="x" data-theme="${tid}" data-s="${sid}" aria-label="Retour aux leçons">←</button><span class="crumb">${esc(t.n)} · leçon ${i+1}/${t.subs.length}</span></div>
   <h1>${esc(s.n)}</h1>${html}
-  <div class="btns"><button class="btn or" data-run="sub" data-t="${tid}" data-s="${sid}">Me tester sur cette leçon (${s.Q.length})</button>${tid==='faune'&&(sid==='photos'||sid==='statut')&&RECO.length?'<button class="btn" data-run="reco">Mode Reconnaissance</button>':''}${tid==='faune'&&sid==='traces'&&TRACE.length?'<button class="btn" data-run="trace">Mode Empreintes</button>':''}${isNat(tid)&&sid==='sons'?'<button class="btn" data-run="natSnd">10 cris au hasard</button>':''}${next}</div>
+  ${extra?`<div class="btns lxtra">${extra}</div>`:''}<div class="act dock ldock">${next}<button class="btn or" data-run="sub" data-t="${tid}" data-s="${sid}" aria-label="Me tester sur cette leçon : ${s.Q.length} questions">Me tester (${s.Q.length})</button></div>
  </div></main>`}
 
 function lexique(){const L_=[...LEX].sort((a,b)=>a.t.localeCompare(b.t,'fr'));
@@ -1704,10 +1720,11 @@ function quiz(){
   const lbar=`<div class="lbar"><button class="x" data-quit aria-label="${L.persist?'Faire une pause':'Quitter'}">✕</button>${back}${RV?`<span class="rvtag">Relecture</span>`:meter(L.i,0,L.ids.length)}${lx.length?`<button class="lexchip" data-lexopen aria-expanded="${lexOpen?'true':'false'}" aria-label="Les mots à connaître (${lx.length})">Mots<span class="lcx"> à connaître</span> · ${lx.length}</button>`:''}${right}</div>`;
   const sheet=lexOpen?`<div class="lexsheet" role="dialog" aria-label="Les mots à connaître"><div class="lexpanel"><b class="lh">Les mots à connaître</b>${lexItems(lx)}<span class="lexclose">Touche pour fermer</span></div></div>`:'';
   const rvBtn=RV?(nextI!=null&&(L.done||nextI<L.i)?`<button class="btn" data-rv="${nextI}">Suivante ›</button>`:L.done?'<button class="btn" data-rv="end">Retour au bilan</button>':'<button class="btn or" data-rv="cur">Reprendre la série</button>'):'';
+  const bk=!RV&&prevI!=null?`<button class="btn ghost bk" data-rv="${prevI}" aria-label="Question précédente : relire le corrigé">‹</button>`:'';
   const btn=RV?rvBtn:`<button class="btn ${fbk&&!ok?'or':''}" data-next ${L.pick==null?'disabled':''}>${label}</button>`;
-  if(!vis)return `<main class="band" style="padding-top:0"${fbk&&!RV?' data-cont':''}><div class="narrow">${lbar}
+  if(!vis)return `<main class="band dockpage" style="padding-top:0"${fbk&&!RV?' data-cont':''}><div class="narrow">${lbar}
   <div class="qcard"><div class="qmeta">${meta}</div>${q.snd&&hasSnd(q.snd)?(fbk&&!ok&&PK!=null?sndCmp(q,PK):sndBox(q.snd,!fbk)):''}${qtx}${opts}<div role="status" aria-live="polite">${fbh}</div></div>
-  <div class="act">${RV?(prevI!=null?`<button class="btn ghost" data-rv="${prevI}">‹ Précédente</button>`:'<span></span>'):L.persist?'<button class="lnk" data-quit>Faire une pause, je reprendrai plus tard</button>':'<span></span>'}${btn}</div>
+  ${!RV&&L.persist?'<p class="pausel"><button class="lnk" data-quit>Faire une pause, je reprendrai plus tard</button></p>':''}<div class="act dock">${RV?(prevI!=null?`<button class="btn ghost" data-rv="${prevI}">‹ Précédente</button>`:''):bk}${btn}</div>
  </div></main>`;
   /* questions avec photo ou portrait : tout tient dans l’écran, sans défilement ; l’image prend la place qui reste */
   const wk=fbk&&q.k&&!ok&&q.img&&hasImg(q.img)?wrongImg(q,PK):null;
@@ -1724,7 +1741,7 @@ function quiz(){
     body=`<div class="fl">${visw}</div><div class="fr"><h1 class="vh">${esc(nb(isB?(q.qn||q.q):qText(q)))}</h1>${body}</div>`}
   else if(fbk)body=`<div class="fl">${visw}</div><div class="fr"><h1 class="vh">${esc(nb(isB?(q.qn||q.q):qText(q)))}</h1>${name}<div role="status" aria-live="polite">${fbh}</div></div>`;
   else body=`<div class="fl">${visw}</div><div class="fr">${rk?'':`<div class="qmeta">${meta}</div>`}${name}${qtx}${opts}</div>`;
-  return `<main class="band fit"${fbk&&!RV?' data-cont':''}><div class="narrow fitwrap">${lbar}${sheet}<div class="qcard fitcard${fbk&&q.k?' b':''}${wr?' x':''}">${body}</div><div class="act">${RV&&prevI!=null?`<button class="btn ghost" data-rv="${prevI}">‹ Précédente</button>`:''}${btn}</div></div></main>`}
+  return `<main class="band fit"${fbk&&!RV?' data-cont':''}><div class="narrow fitwrap">${lbar}${sheet}<div class="qcard fitcard${fbk&&q.k?' b':''}${wr?' x':''}">${body}</div><div class="act">${RV&&prevI!=null?`<button class="btn ghost" data-rv="${prevI}">‹ Précédente</button>`:bk}${btn}</div></div></main>`}
 function check(){const q=BY[L.ids[L.i]],ok=L.pick===q.a;L.checked=true;L.ans[L.i]=L.pick;L.nb=(L.nb||0)+1;
   if(ok)L.good++;else{L.wrong.push(q.id);if(L.hearts!=null){L.hearts--;L.hit=L.i}}
   record(q.id,ok);
@@ -1781,15 +1798,18 @@ function result(){
  </div></main>`}
 
 /* ---------- rendu et navigation ---------- */
+let DKO=null;
+function dockWatch(){if(DKO){DKO.disconnect();DKO=null}const d=app.querySelector('.act.dock');if(!d||!window.IntersectionObserver)return;
+  DKO=new IntersectionObserver(([e])=>d.classList.toggle('stuck',e.intersectionRatio<1),{threshold:[1]});DKO.observe(d)}
 function render(){
   const v=view.v,ctx=v+'|'+(L&&L.ids?L.ids[L.rv!=null?L.rv:L.i]:'')+'|'+(view.t||'')+(view.s||'');
   if(ctx!==AUctx){if(AU&&!AU.paused)stopSnd();AUctx=ctx}
   app.innerHTML=(v==='lessons'?lessonsTab():v==='train'?trainTab():v==='more'?moreTab():v==='theme'?theme(view.t):v==='lesson'?lesson(view.t,view.s):v==='bank'?bank():v==='exam'?examInfo():v==='credits'?credits():v==='journal'?journal():v==='reset'?resetView():v==='sync'?syncView():v==='lexique'?lexique():v==='profil'?profil():v==='quiz'&&L?quiz():v==='result'&&L?result():home())+tabbar();
   document.documentElement.classList.toggle('hastabs',!!app.querySelector('.tabbar'));
-  document.documentElement.classList.toggle('fitmode',!!app.querySelector('.fitwrap'));fitNow();
+  document.documentElement.classList.toggle('fitmode',!!app.querySelector('.fitwrap'));document.documentElement.classList.toggle('dockmode',!!app.querySelector('main.dockpage'));fitNow();
   if(v==='reset'&&view.step===2){if(!rzAt)rzAt=Date.now();setTimeout(()=>{const x=app.querySelector('[data-rz="2"]');if(x)x.disabled=false},Math.max(0,1200-(Date.now()-rzAt)))}
   if(v==='sync'&&!SY.code)syFill();
-  afterRender();celebrate();
+  afterRender();celebrate();dockWatch();
   {const on=xmas()&&view.v!=='quiz'&&!RM();if(on)snowLayer();document.documentElement.classList.toggle('snowing',on)}
   if(v==='quiz'&&L&&L.rv==null&&!L.checked&&L.auto!==L.i){const q=BY[L.ids[L.i]];L.auto=L.i;if(q&&q.snd&&hasSnd(q.snd)&&!AUk)playSnd(q.snd)}
   if(v==='lesson'&&isNat(view.t))warmSnd([...app.querySelectorAll('[data-play]')].map(b=>b.dataset.play));
