@@ -1,33 +1,37 @@
-// Animation d'ouverture : images clés (animations figées à des instants précis), fin automatique, passage au toucher, réduction des animations
+// Animation d'ouverture : raccord avec l'accueil, fin automatique, passage au toucher, redessin pendant l'animation, tailles d'écran, réduction des animations
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
-const WWW=process.env.WWW||'/home/claude/apkbuild/src/site',SH='/home/claude/apkbuild/shots/hub';
-const live=fs.readFileSync('/root/.claude/projects/-home-claude/147d1132-5572-558d-a433-54683563667f/tool-results/artifact-670aaaf8-1796659915-bee3.html','utf8');const head=live.slice(0,live.indexOf('<body>')+6);
-const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.png':'image/png','.mp3':'audio/mpeg'};
-(async()=>{const b=await chromium.launch();let fails=0;const ok=(c,m)=>{console.log((c?'OK  ':'ÉCHEC ')+m);if(!c)fails++};
- const mk=async(opts={},init)=>{const ctx=await b.newContext(Object.assign({viewport:{width:390,height:844},isMobile:true,hasTouch:true},opts));
-  await ctx.addInitScript(init||(()=>{try{localStorage.setItem('chasse-intro','force')}catch(e){}}));
+const WWW=process.env.WWW||'/home/claude/apkbuild/src/site',OUT=process.env.OUT||'/tmp/introtest';fs.mkdirSync(OUT,{recursive:true});
+const HEAD='<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}</style></head><body>';
+const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.png':'image/png','.mp3':'audio/mpeg','.woff2':'font/woff2'};
+(async()=>{const b=await chromium.launch();let fails=0;const ok=(c,m)=>{console.log((c?'OK  ':'ÉCHEC ')+m);if(!c)fails++},errs=[];
+ const mk=async(opts={},{force=true,noel=true}={})=>{const ctx=await b.newContext(Object.assign({viewport:{width:390,height:844},isMobile:true,hasTouch:true},opts));
+  await ctx.addInitScript(([f,n])=>{try{if(f)localStorage.setItem('chasse-intro','force');if(!n)localStorage.setItem('chasse-noel','off')}catch(e){}},[force,noel]);
   await ctx.route('**/*',r=>{const u=new URL(r.request().url());if(u.host!=='n.test')return r.abort();
    const f=path.join(WWW,decodeURIComponent(u.pathname==='/'?'index.html':u.pathname));if(!fs.existsSync(f))return r.fulfill({status:404,body:''});
-   let body=fs.readFileSync(f,f.endsWith('.html')?'utf8':undefined);if(f.endsWith('index.html'))body=head+body+'</body></html>';
-   return r.fulfill({status:200,contentType:types[path.extname(f)]||'application/octet-stream',body})});return ctx};
- // 1) images clés, animations figées (les minuteries de l'intro sont capturées pour être rejouées à la main)
- let ctx=await mk({},()=>{try{localStorage.setItem('chasse-intro','force')}catch(e){}const st=window.setTimeout;window.setTimeout=(f,ms,...a)=>{if(ms===1600){window.__push=f;return 0}if(ms===670)return 0;return st(f,ms,...a)}});
- let p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('https://n.test/');await p.waitForSelector('.intro');
- const frames=(process.env.FR?process.env.FR.split(',').map(Number):[0,250,420,620,820,1000,1200,1400,1550,1630,1710,1790,1870,1950,2050,2200]);const shots=[];
- for(const t of frames){await p.evaluate(t=>{if(t>=1600&&window.__push){window.__push();window.__push=null}
-   document.getAnimations().forEach(a=>{a.pause();a.currentTime=(typeof CSSAnimation!=='undefined'&&a instanceof CSSAnimation)?t:Math.max(0,t-1600)})},t);await p.waitForTimeout(40);shots.push(await p.screenshot());}
- fs.writeFileSync('/tmp/intro-frames.json',JSON.stringify(shots.map(x=>x.toString('base64'))));
- ok(await p.isVisible('.intro .itl'),'titre présent');
- await ctx.close();
+   let body=fs.readFileSync(f,f.endsWith('.html')?'utf8':undefined);if(f.endsWith('index.html'))body=HEAD+body.replace('let INTRO=null;','let INTRO=null;window.__stage=()=>introStage();window.__render=()=>render();window.__setI=x=>INTRO=x;')+'</body></html>';
+   return r.fulfill({status:200,contentType:types[path.extname(f)]||'application/octet-stream',body})});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));return [ctx,p]};
+ const clean=p=>p.evaluate(()=>!document.querySelector('.icv,.ilow')&&!document.documentElement.classList.contains('introing')&&[...document.querySelectorAll('.scn,.sheet,.tabbar,.sctop,.say')].every(e=>!e.style.transform));
+ const CASES=[['noel-390x844',{},{}],['noel-360x640',{viewport:{width:360,height:640}},{}],['feuilles-412x860',{viewport:{width:412,height:860}},{noel:false}],['feuilles-sombre',{colorScheme:'dark'},{noel:false}],['noel-sombre',{colorScheme:'dark'},{}],['tablette',{viewport:{width:820,height:1180}},{}],['bureau',{viewport:{width:1280,height:800},isMobile:false},{}],['paysage',{viewport:{width:844,height:390}},{noel:false}]];
+ // 1) images clés et raccord : la dernière image de l'animation doit être l'accueil lui-même
+ for(const [n,o,k] of CASES){const [ctx,p]=await mk(Object.assign({},o),Object.assign({force:false},k));await p.goto('https://n.test/');await p.waitForSelector('.home .rev');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(250);
+  await p.addStyleTag({content:'body>.snow{display:none!important}'});await p.evaluate(()=>{window.ST=__stage();ST.seek(0)});
+  for(const t of [.02,.5,.78,.95,1.36,1.62,2.1]){await p.evaluate(t=>ST.seek(t),t);const s=(await p.screenshot({path:`${OUT}/${n}-${t.toFixed(2)}.png`})).toString('base64');
+   /* pas de trou entre le décor et le premier plan : sur une colonne dégagée, le sol garde sa couleur (version sans neige) */
+   if(k.noel===false&&t<1.3){const bad=await p.evaluate(async s=>{const i=new Image();i.src='data:image/png;base64,'+s;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const g=c.getContext('2d');g.drawImage(i,0,0);const y0=Math.round(document.querySelector('.scene').getBoundingClientRect().bottom)-12,x=Math.round(i.width*.3),d=g.getImageData(x,y0,1,Math.min(70,i.height-y0)).data;let n=0;for(let j=0;j<d.length;j+=4)if(d[j]>200&&d[j+1]>200&&d[j+2]>200)n++;return n},s);if(bad)ok(false,`${n} à ${t} s : bande vide de ${bad} points sous le décor`)}}
+  await p.evaluate(()=>ST.seek(ST.T));await p.waitForTimeout(60);const A=(await p.screenshot()).toString('base64');await p.evaluate(()=>ST.stop());await p.addStyleTag({content:'.schub *{animation:none!important}'});await p.waitForTimeout(80);const B=(await p.screenshot()).toString('base64');
+  const d=await p.evaluate(async([A,B])=>{const im=async s=>{const i=new Image();i.src='data:image/png;base64,'+s;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const g=c.getContext('2d');g.drawImage(i,0,0);return g.getImageData(0,0,c.width,c.height)};const a=await im(A),b=await im(B);let n=0,m=0,x0=1e9,y0=1e9,x1=0,y1=0;for(let i=0;i<a.data.length;i+=4){const q=Math.max(Math.abs(a.data[i]-b.data[i]),Math.abs(a.data[i+1]-b.data[i+1]),Math.abs(a.data[i+2]-b.data[i+2]));if(q>48){n++;const x=i/4%a.width,y=Math.floor(i/4/a.width);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}m=Math.max(m,q)}return {n,pct:n/(a.width*a.height)*100,m,box:[x0,y0,x1,y1]}},[A,B]);
+  fs.writeFileSync(`${OUT}/${n}-A.png`,Buffer.from(A,'base64'));fs.writeFileSync(`${OUT}/${n}-B.png`,Buffer.from(B,'base64'));
+  ok(d.pct<.12&&await clean(p),`${n} : raccord invisible (${d.n} points différents, ${d.pct.toFixed(3)} %, zone ${d.box})`);await ctx.close()}
  // 2) fin automatique et vraie durée
- ctx=await mk();p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));const t0=Date.now();await p.goto('https://n.test/');await p.waitForSelector('.intro');
- await p.waitForSelector('.intro',{state:'detached',timeout:4000});const dur=Date.now()-t0;ok(dur<3400,'l’intro se retire seule ('+dur+' ms après le chargement)');
- ok(await p.isVisible('.home .rev'),'l’accueil est là ensuite');await ctx.close();
+ let [ctx,p]=await mk();await p.goto('https://n.test/');await p.waitForSelector('.icv');const t0=Date.now();await p.waitForSelector('.icv',{state:'detached',timeout:6000});const dur=Date.now()-t0;ok(dur<3600,'l’ouverture se retire seule ('+dur+' ms)');
+ ok(await p.isVisible('.home .rev')&&await clean(p),'l’accueil est là ensuite, sans rien de resté');await p.tap('.home .rev');await p.waitForSelector('.qcard,.lbar',{timeout:2000});ok(true,'« Réviser » répond juste après');await ctx.close();
  // 3) un toucher la passe
- ctx=await mk();p=await ctx.newPage();await p.goto('https://n.test/');await p.waitForSelector('.intro');await p.waitForTimeout(150);await p.tap('.intro');await p.waitForSelector('.intro',{state:'detached',timeout:900});ok(true,'un toucher passe l’intro');await ctx.close();
- // 4) moins d'animations demandé : pas d'intro
- ctx=await mk({reducedMotion:'reduce'},()=>{});p=await ctx.newPage();await p.goto('https://n.test/');await p.waitForTimeout(300);ok(!(await p.$('.intro')),'pas d’intro si l’appareil réduit les animations');await ctx.close();
- // 5) navigateur piloté sans forçage : pas d'intro (les autres tests ne la voient pas)
- ctx=await mk({},()=>{});p=await ctx.newPage();await p.goto('https://n.test/');await p.waitForTimeout(300);ok(!(await p.$('.intro')),'pas d’intro sous un navigateur piloté');await ctx.close();
- ok(!errs.length,'aucune erreur JS '+errs.join(' | '));
+ [ctx,p]=await mk();await p.goto('https://n.test/');await p.waitForSelector('.icv');await p.waitForTimeout(150);await p.touchscreen.tap(200,300);await p.waitForSelector('.icv',{state:'detached',timeout:900});ok(await clean(p)&&await p.isVisible('.home'),'un toucher passe l’ouverture');await ctx.close();
+ // 4) l'accueil redessiné en pleine animation (synchronisation) : rien n'apparaît en avance
+ [ctx,p]=await mk({},{force:false});await p.goto('https://n.test/');await p.waitForSelector('.home');await p.evaluate(()=>{window.ST=__stage();__setI(ST);ST.seek(.9);__render()});const y=await p.evaluate(()=>[document.querySelector('.sheet').getBoundingClientRect().top>=innerHeight,document.querySelector('.tabbar').getBoundingClientRect().top>=innerHeight-2,document.querySelector('.sctop').getBoundingClientRect().bottom<=0,getComputedStyle(document.querySelector('.schub')).visibility]);
+ ok(y[0]&&y[1]&&y[2]&&y[3]==='hidden','redessin pendant l’ouverture sans saut '+JSON.stringify(y));await ctx.close();
+ // 5) moins d'animations demandé, ou navigateur piloté : pas d'ouverture
+ [ctx,p]=await mk({reducedMotion:'reduce'},{force:false});await p.goto('https://n.test/');await p.waitForTimeout(400);ok(!(await p.$('.icv')),'pas d’ouverture si l’appareil réduit les animations');await ctx.close();
+ [ctx,p]=await mk({},{force:false});await p.goto('https://n.test/');await p.waitForTimeout(400);ok(!(await p.$('.icv')),'pas d’ouverture sous un navigateur piloté');await ctx.close();
+ ok(!errs.length,'aucune erreur JS '+[...new Set(errs)].join(' | '));
  await b.close();console.log(fails?fails+' échec(s)':'tout est bon');process.exit(fails?1:0)})();
