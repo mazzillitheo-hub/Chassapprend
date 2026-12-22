@@ -2,6 +2,12 @@
    [mot, formes reconnues (expressions régulières, sans tenir compte des majuscules ; [’'] pour l’apostrophe), définition, texte qui rend la définition inutile s’il figure déjà dans le corrigé]
    Les formes sont cherchées comme des mots entiers dans la question, la bonne réponse, la réponse choisie et l’explication. */
 window.LEXIQUE=[
+/* ---------- piégeage ---------- */
+['Collet à arrêtoir','collets?(?: à arrêtoir)?','Boucle de câble tendue sur un passage. L’arrêtoir l’empêche de se serrer trop : l’animal est retenu, pas étranglé. Catégorie 3, pour le renard.'],
+['Lacet (piège à)','lacets?|pièges? à lacet','Câble déclenché par une palette, qui retient l’animal par une patte sans le tuer. Catégorie 4.'],
+['Boîte à fauves','boîtes? à fauves|cages?-pièges?','Piège en forme de caisse ou de cage : l’animal entre, la porte se ferme, il reste vivant. Catégorie 1.'],
+['Piège en X','pièges? en X','Piège à deux cadres de métal qui tue l’animal en se refermant. Catégorie 2.'],
+['Gâchette','gâchette','Pièce interne du mécanisme, que la détente libère. On appuie sur la détente, pas sur la gâchette.'],
 /* ---------- armes et munitions ---------- */
 ['Chambre','chambres?','Partie arrière du canon où se loge la cartouche au moment du tir. Une cartouche dans la chambre : l’arme est chargée.'],
 ['Magasin','magasin','Réserve de cartouches de l’arme (tube sous le canon ou chargeur) qui alimente la chambre. Une cartouche dans le magasin suffit : l’arme est chargée.'],
@@ -158,7 +164,7 @@ window.LEXIQUE=[
 ['Chien courant','chiens? courants?','Chien qui poursuit le gibier en aboyant sur sa trace (« il mène en donnant de la voix ») : beagle, griffon…'],
 ['Chien d’arrêt','chiens? d[’\']arrêt|d[’\']arrêt','Chien qui s’immobilise quand il sent le gibier, pour que le chasseur s’approche : épagneul breton, setter, braque, drahthaar.'],
 ['Retriever','retrievers?','Chien qui rapporte le gibier tombé, même dans l’eau : labrador, golden retriever.'],
-['Leveur-broussailleur','leveurs?-broussailleurs?','Chien qui fouille les ronces et les buissons pour en faire sortir le gibier : springer, cocker.'],
+['Leveur-broussailleur','leveurs?(?:[- ]broussailleurs?)?','Chien qui fouille les ronces et les buissons pour en faire sortir le gibier : springer, cocker.'],
 ['Chien de terrier','chiens? de terrier','Petit chien qui entre dans les terriers du renard ou du blaireau : teckel, fox-terrier.'],
 ['Chien de sang','chiens? de sang|conducteur de chien de sang','Chien spécialisé (rouge de Hanovre, rouge de Bavière…) qui suit la piste d’un animal blessé, même vieille de plusieurs heures, guidé par son conducteur.'],
 ['Donner de la voix','donnant de la voix|donner de la voix|donne de la voix','Aboyer en suivant la piste du gibier ; « mener », c’est poursuivre le gibier sur sa voie.'],

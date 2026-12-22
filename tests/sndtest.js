@@ -1,4 +1,4 @@
-const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
+const {chromium}=require('playwright');const N=require('./nav.js');const fs=require('fs'),path=require('path');
 const WWW=process.env.WWW||'/home/claude/apkbuild/src/site',SH='/home/claude/apkbuild/shots';
 const live=fs.readFileSync('/root/.claude/projects/-home-claude/147d1132-5572-558d-a433-54683563667f/tool-results/artifact-670aaaf8-1796659915-bee3.html','utf8');const head=live.slice(0,live.indexOf('<body>')+6);
 const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.png':'image/png','.mp3':'audio/mpeg'};
@@ -11,10 +11,10 @@ const T_=async(p,t)=>{const b=await p.$('[data-tab='+t+']');if(b){await b.click(
    return r.fulfill({status:200,contentType:types[path.extname(f)]||'application/octet-stream',body})});
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('https://n.test/');await p.waitForTimeout(500);
 
- await T_(p,'more');await p.waitForFunction(()=>/\b(\d+)\/\1\b/.test(document.getElementById('pre')?.textContent||''),null,{timeout:30000});
- await T_(p,'more');ok(/sons/.test(await p.textContent('#pre')),'préchargement photos et sons : '+await p.textContent('#pre'));
- await T_(p,'train');ok(await p.isVisible('.natm [data-run=natSnd]'),'bouton Cris et chants dans S’entraîner');
- await p.click('.natm [data-run=natSnd]');await p.waitForTimeout(400);
+ await N(p,'reglages');await p.waitForFunction(()=>/\b(\d+)\/\1\b/.test(document.getElementById('pre')?.textContent||''),null,{timeout:30000});
+ ok(/sons/.test(await p.textContent('#pre')),'préchargement photos et sons : '+await p.textContent('#pre'));
+ await N(p,'nature');ok(await p.isVisible('[data-run=natSnd]'),'bouton Cris et chants dans la page Nature');
+ await p.click('[data-run=natSnd]');await p.waitForTimeout(400);
  ok(await p.isVisible('.snd [data-play]'),'lecteur affiché dans la question');
  const playing=await p.evaluate(()=>{const b=document.querySelector('[data-play]');return b.classList.contains('on')});
  ok(playing,'le son démarre tout seul à l’affichage de la question');
@@ -22,7 +22,7 @@ const T_=async(p,t)=>{const b=await p.$('[data-tab='+t+']');if(b){await b.click(
  await p.click('[data-play]');await p.waitForTimeout(150);ok(!(await p.evaluate(()=>document.querySelector('[data-play]').classList.contains('on'))),'toucher ■ arrête le son');
  await p.click('[data-play]');await p.waitForTimeout(150);ok(await p.evaluate(()=>document.querySelector('[data-play]').classList.contains('on')),'toucher ▶ relance le son');
  await p.click('.opt >> nth=0');await p.click('[data-next]');await p.waitForTimeout(200);
- ok(/Réponse|Exact/.test(await p.textContent('.fb')),'corrigé : '+(await p.textContent('.fb')).slice(0,100));
+ ok(!!(await p.textContent('.fb h3')).trim(),'corrigé : '+(await p.textContent('.fb')).slice(0,100));
  ok(await p.isVisible('.snd b')&&!/Écoute bien/.test(await p.textContent('.snd b')),'après la réponse, le lecteur montre le nom de l’animal : '+await p.textContent('.snd b'));
  await p.click('[data-play]');await p.waitForTimeout(700);ok(!!(await p.$('[data-next]'))&&await p.isVisible('.fb'),'toucher ▶ après la réponse ne passe pas à la question suivante');
  await p.screenshot({path:'/home/claude/apkbuild/shots/snd-fb.png'});
@@ -30,8 +30,8 @@ const T_=async(p,t)=>{const b=await p.$('[data-tab='+t+']');if(b){await b.click(
  const on2=await p.evaluate(()=>document.querySelector('[data-play]').classList.contains('on'));ok(on2,'question suivante : son relancé automatiquement');
  await p.click('[data-quit]');await p.waitForTimeout(200);
  ok(await p.evaluate(()=>!document.querySelector('[data-play].on')),'quitter la série coupe le son');
- await p.goto('https://n.test/');await p.waitForTimeout(300);await T_(p,'lessons');await p.evaluate(()=>document.querySelector('[data-lesson="nature.sons"]').click());await p.waitForTimeout(200);
+ await p.goto('https://n.test/');await p.waitForTimeout(300);await N(p,'nature');await p.evaluate(()=>document.querySelector('[data-lesson="nature.sons"]').click());await p.waitForTimeout(200);
  ok((await p.$$('.sndlist [data-play]')).length>=30,'leçon : liste des sons avec boutons ▶');
  await p.screenshot({path:'/home/claude/apkbuild/shots/snd-lecon.png',fullPage:true});
- await T_(p,'more');await p.click('[data-view=credits]').catch(()=>{});
+ await N(p,'reglages');await p.click('[data-view=credits]').catch(()=>{});
  ok(errs.length===0,'aucune erreur JS '+errs.join(' | '));await b.close();console.log(fails?fails+' échec(s)':'tout est bon')})();

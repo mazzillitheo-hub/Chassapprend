@@ -17,7 +17,7 @@ const VP=(process.env.VP||'375x667,390x844,412x860').split(',').map(s=>s.split('
  // un échantillon de questions de chaque sorte
  const ids=await p.evaluate(()=>{const A=__A(),pick=(f,k)=>A.ALL.concat(A.NALL).filter(f).sort((a,b)=>(a.id>b.id?1:-1)).filter((_,i,a)=>i%Math.max(1,Math.floor(a.length/k))===0).slice(0,k).map(q=>q.id);
    return [...pick(q=>!q.img&&!q.snd,40),...pick(q=>q.img&&!q.k,12),...pick(q=>q.k,12),...pick(q=>q.snd,10)]});
- await p.click('.today [data-run=mix]');await p.waitForTimeout(300);
+ await p.click('.rev');await p.waitForTimeout(300);
  for(const id of ids){for(const wrong of [false,true]){
    await p.evaluate(id=>{const L=__L();L.i=0;L.checked=false;L.pick=null;L.ans=[];L.rv=null;L.ids[0]=id;L.order[0]=__BY()[id].o.map((_,k)=>k);__R()},id);await p.waitForTimeout(60);
    let r=await vis('[data-next]');n++;if(!r.ok&&!wrong){bad.push(`${w}x${h} question ${id} : bouton à ${r.b}px / ${r.H}`)}

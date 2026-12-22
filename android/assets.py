@@ -2,13 +2,11 @@ import os, shutil, json, re, glob, sys
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B=R+'/android'
 SITE=R+'/site'; WWW=B+'/projet/assets/www'
-shutil.rmtree(WWW,ignore_errors=True); os.makedirs(WWW+'/fonts')
+shutil.rmtree(WWW,ignore_errors=True); os.makedirs(WWW)
 for f in os.listdir(SITE):
     if f=='index.html': continue
     p=SITE+'/'+f
     (shutil.copytree if os.path.isdir(p) else shutil.copy2)(p, WWW+'/'+f)
-# polices locales (Barlow / Barlow Condensed) déjà extraites dans android/polices
-for f in os.listdir(B+'/polices'): shutil.copy2(B+'/polices/'+f, WWW+'/fonts/')
 # page : squelette de l'artifact + correctifs propres à l'appli
 live=open(B+'/squelette-head.html').read()
 head=live[:live.index('<body>')+len('<body>')]
@@ -18,8 +16,6 @@ def rep(old,new,count=1):
     n=page.count(old)
     assert n==count, (old[:60], n)
     page=page.replace(old,new)
-rep('<link rel="preconnect" href="https://fonts.googleapis.com">\n','')
-rep('<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">','<link rel="stylesheet" href="fonts/fonts.css">')
 rep("async function preload(){\n  if(PRE.busy)return;","async function preload(){\n  if(window.__APK){PRE.done=PRE.total;PRE.run=false;paintPre();return}\n  if(PRE.busy)return;")
 rep("`Photos et sons préchargés : ${PRE.done}/${PRE.total}, tout fonctionne sans réseau.`","(window.__APK?`Les ${PRE.total} photos, schémas et sons sont dans l’application, tout fonctionne sans réseau.`:`Photos et sons préchargés : ${PRE.done}/${PRE.total}, tout fonctionne sans réseau.`)")
 rep("local:'Progression enregistrée dans ce navigateur.'","local:window.__APK?'Progression enregistrée sur ce téléphone.':'Progression enregistrée dans ce navigateur.'")

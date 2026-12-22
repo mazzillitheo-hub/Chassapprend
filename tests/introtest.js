@@ -22,7 +22,7 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  // 2) fin automatique et vraie durée
  ctx=await mk();p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));const t0=Date.now();await p.goto('https://n.test/');await p.waitForSelector('.intro');
  await p.waitForSelector('.intro',{state:'detached',timeout:4000});const dur=Date.now()-t0;ok(dur<3400,'l’intro se retire seule ('+dur+' ms après le chargement)');
- ok(await p.isVisible('.hello, .coach'),'l’accueil est là ensuite');await ctx.close();
+ ok(await p.isVisible('.home .rev'),'l’accueil est là ensuite');await ctx.close();
  // 3) un toucher la passe
  ctx=await mk();p=await ctx.newPage();await p.goto('https://n.test/');await p.waitForSelector('.intro');await p.waitForTimeout(150);await p.tap('.intro');await p.waitForSelector('.intro',{state:'detached',timeout:900});ok(true,'un toucher passe l’intro');await ctx.close();
  // 4) moins d'animations demandé : pas d'intro

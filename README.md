@@ -5,16 +5,20 @@ Appli de révision de l'examen du permis de chasser, à la manière de Duolingo 
 Elle fonctionne entièrement sans réseau, sur le web, sur Android et sur iPhone.
 
 <p>
-  <img src="docs/accueil.jpg" width="200" alt="Accueil : Hubert le sanglier, série du jour, quêtes du jour">
-  <img src="docs/bilan.jpg" width="200" alt="Bilan d'une série : XP, combos, coffre du jour, quêtes, badges">
-  <img src="docs/profil.jpg" width="200" alt="Profil : rang du sanglier, badges et garde-robe d'Hubert">
-  <img src="docs/question.jpg" width="200" alt="Question de reconnaissance : quel est ce canard ?">
-  <img src="docs/lecon-photos.jpg" width="200" alt="Leçon : fiches avec plusieurs photos par animal">
-  <img src="docs/lexique.jpg" width="200" alt="Mots à connaître expliqués pendant la série">
+  <img src="docs/accueil.jpg" width="200" alt="Accueil : Hubert dans sa clairière enneigée, bouton Réviser, niveau estimé">
+  <img src="docs/programme.jpg" width="200" alt="Programme : leçons à travailler et 5 thèmes illustrés">
+  <img src="docs/question.jpg" width="200" alt="Question de reconnaissance : une photo d'un bord à l'autre et quatre réponses">
+  <img src="docs/correction.jpg" width="200" alt="Correction : la bonne réponse et la réponse choisie, côte à côte">
+  <img src="docs/bilan.jpg" width="200" alt="Bilan d'une série : note, XP et points à retenir">
+  <img src="docs/profil.jpg" width="200" alt="Hubert : rang, quêtes du jour, garde-robe et badges">
 </p>
 
 ## Ce que fait l'appli
 
+- **Un accueil sur un seul écran** : Hubert dans son décor, un gros bouton « Réviser », le niveau estimé, quatre raccourcis (examen blanc, animaux, empreintes, erreurs) et l'objectif du jour. Il tient sans défiler du plus petit iPhone au grand écran.
+- **« Réviser » choisit les 10 questions** : d'abord les erreurs (40 % au plus), puis ce qui est sur le point d'être oublié et les leçons fragiles, puis du nouveau, sans enchaîner deux fois la même leçon. Une question ratée revient en fin de série. Avec une date d'examen (facultative), les révisions se resserrent à mesure qu'elle approche et l'appli conseille un rythme. Longueur réglable : 5, 10 ou 20.
+- **Un niveau estimé sur 10** : la note qu'on aurait aujourd'hui aux 10 questions, d'après la réussite par leçon et le temps passé depuis la dernière bonne réponse. Il baisse un peu quand on ne révise pas.
+- **Trois onglets** : Réviser, Programme (leçons à travailler, 5 thèmes, Nature à part) et Hubert (rang, quêtes, garde-robe, badges). Les réglages sont derrière la roue dentée.
 - **Hubert, la mascotte** : un sanglier qui réagit à chaque réponse (content, déçu, épaté par un combo), saute de joie en fin de série et s'endort quand ta série de jours est en danger. Il est aussi l'icône de l'appli. Son bandana orange fluo rappelle la tenue de sécurité des chasseurs. Il est dessiné en aplats, à la manière des applis de jeu : volumes par ombres et reflets (lumière venant d'en haut à gauche), crinière en éventail, touffes de poils sur les joues, groin éclairé par dessus, sabots fendus, défenses en croissant. Il cligne des yeux, remue les oreilles, s'écrase et s'étire quand il saute ; de profil, il hoche la tête et frétille de la queue en galopant.
 - **Des corrections pour comparer** : quand on se trompe, la photo de ce qu'on a choisi s'affiche à côté de la bonne réponse (cadres rouge et vert), pour les questions avec photo, les questions écrites et les cris. 51 photos libres de droits ont été ajoutées pour les animaux et plantes qui n'en avaient pas (`site/d-photos-choix.js`, scripts dans `nature/photos-choix/`).
 - **Photos agrandissables** : toucher une photo, en question ou en correction, l'ouvre en plein écran sans passer à la suite. Dans une correction, les deux photos s'ouvrent ensemble pour comparer ; un toucher en isole une, un autre zoome.
@@ -32,23 +36,20 @@ Elle fonctionne entièrement sans réseau, sur le web, sur Android et sur iPhone
 - **La garde-robe d'Hubert** : les glands achètent des accessoires (bonnet de Noël, nœud papillon, lunettes de soleil, casquette orange, couronne de chêne).
 - **Des animations et des sons courts** : barres qui se remplissent, confettis, coffre qui s'ouvre. Les sons peuvent se couper dans les réglages, et les animations suivent le réglage « réduire les animations » de l'appareil.
 
-- **Le programme officiel** : 5 thèmes, 27 leçons et 538 questions originales. Les thèmes sont Sécurité, Armes & munitions, Lois & règlements, Faune & habitats et La chasse. Les questions sont rédigées pour l'appli d'après le programme de l'OFB ; elles ne reprennent pas celles de l'appli officielle ChassExam de la FNC, qui reste un bon complément.
+- **Le programme officiel** : 5 thèmes, 28 leçons et 644 questions originales, dont une leçon sur les pièges et leurs 4 catégories, et des questions à l'envers. Les thèmes sont Sécurité, Armes & munitions, Lois & règlements, Faune & habitats et La chasse. Les questions sont rédigées pour l'appli d'après le programme de l'OFB ; elles ne reprennent pas celles de l'appli officielle ChassExam de la FNC, qui reste un bon complément.
 - **Des réponses qui ne se devinent pas** : les mauvaises réponses ont la même longueur et le même niveau de détail que la bonne, pour qu'on ne puisse pas trouver la réponse à sa seule longueur.
-- **Des séries de 10 questions** qui mélangent erreurs, révisions du jour et nouvelles questions. Une question ratée revient à la fin de la série, puis les jours suivants.
 - **Des examens blancs** comme le vrai : 10 questions, dont une éliminatoire.
 - **La reconnaissance des animaux** sur 47 espèces, avec au moins 5 photos différentes par animal. L'appli en tire une au hasard à chaque série, pour apprendre à reconnaître l'animal et pas une photo. On y trouve aussi le sexe et l'âge (brocard, chevrette, faisane, marcassin…) et le statut de chaque espèce : chassable, protégée ou ESOD.
 - **Des schémas d'empreintes** à l'échelle pour 18 animaux.
-- **Un lexique** de 218 mots techniques (banc national d'épreuve, souille, boutis, ACCA, marcescence…). Ils sont expliqués directement dans les corrigés.
+- **Un lexique** de 223 mots techniques (banc national d'épreuve, souille, boutis, ACCA, marcescence…). Ils sont expliqués directement dans les corrigés.
 - **Une progression** avec XP, jours de série, objectif du jour et questions maîtrisées. Elle est enregistrée sur l'appareil, et la remise à zéro demande une double confirmation.
-- **« Prêt pour l'examen »** : une jauge sur l'accueil estime ta préparation à partir de la maîtrise de chaque thème et de tes derniers examens blancs (une question éliminatoire ratée pèse lourd), et nomme ton point faible.
 - **Ta semaine** : les réponses des 7 derniers jours, avec la ligne de l'objectif du jour.
-- **Réglages** (onglet Plus) : objectif du jour (10, 15, 25 ou 40 questions, synchronisé entre appareils), thème automatique, clair ou sombre, et vibrations à chaque réponse sur téléphone.
-- **Quatre onglets en bas de l'écran** : Accueil (série du jour, leçon suivante, leçons à travailler, progression par thème), Leçons (« À travailler », puis le programme thème par thème et la Nature), S'entraîner (toutes les séries : points faibles, reconnaissance, examen blanc, par thème, Nature, répertoire) et Plus (chiffres, semaine, réglages, synchronisation, lexique, examen, crédits).
-- **« À travailler »** : les leçons où tu as des questions ratées en ce moment, avec « Corriger » pour une série ciblée sur la leçon.
+- **Réglages** (roue dentée) : objectif du jour (10, 15, 25 ou 40 questions), date d'examen, longueur des séries, thème, sons, vibrations, décor de Noël.
+- **« À travailler »** : les leçons où il reste des erreurs, ou dont la réussite passe sous 86 %, avec leur pourcentage et une série ciblée.
 - **Revenir en arrière pendant une série** : la flèche ‹ rouvre les questions déjà répondues avec leur corrigé ; depuis le bilan, « Revoir les questions ».
 - **Photo de l'animal après un cri** : le corrigé montre la photo de l'animal entendu (et celle de l'animal choisi en cas d'erreur).
-- **La synchronisation entre appareils** : onglet Plus, « Synchroniser ». On copie un code sur un appareil (site, Android ou iPhone) et on le colle sur l'autre. Les deux progressions sont fusionnées sans rien perdre : pour chaque question, la réponse la plus récente compte ; glands, badges, quêtes et garde-robe d'Hubert suivent aussi.
-- **Une partie Nature**, dans l'onglet Leçons, hors programme de l'examen : 11 leçons et 252 questions sur les arbres, les plantes (toxiques, comestibles, protégées), les champignons, la petite faune et les milieux. Elle compte 80 espèces avec 3 photos chacune et 33 cris et chants à reconnaître à l'oreille. On peut faire des séries Nature seule, à l'oreille, en photos, ou mêlées aux questions du permis. Sa progression est comptée à part, sans toucher aux 538 questions de l'examen.
+- **La synchronisation entre appareils** : Réglages, « Synchroniser ». On copie un code sur un appareil (site, Android ou iPhone) et on le colle sur l'autre. Les deux progressions sont fusionnées sans rien perdre : pour chaque question, la réponse la plus récente compte ; glands, badges, quêtes et garde-robe d'Hubert suivent aussi.
+- **Une partie Nature**, en bas de l'onglet Programme, hors programme de l'examen : 11 leçons et 252 questions sur les arbres, les plantes (toxiques, comestibles, protégées), les champignons, la petite faune et les milieux. Elle compte 80 espèces avec 3 photos chacune et 33 cris et chants à reconnaître à l'oreille. On peut faire des séries Nature seule, à l'oreille, en photos, ou mêlées aux questions du permis. Sa progression est comptée à part, sans toucher aux 644 questions de l'examen.
 - **Comparer après une erreur** : sur une photo ratée, la photo de l'animal choisi s'affiche à côté de la bonne ; sur un cri raté, les deux cris sont à écouter l'un après l'autre.
 - **Des cris sans autres oiseaux derrière** : le grand corbeau vient d'un enregistrement de la British Library (trois « krok » graves puis une série de « kraa »), avec le fond atténué entre les cris (`nature/sons/corbeau.sh`). Pour le coucou et la tourterelle des bois, les aigus où chantaient d'autres oiseaux sont coupés (réglages dans `nature/sons/sel.json`).
 - **Un thème clair ou sombre** qui suit le réglage du téléphone ou de l'ordinateur, sur le site, Android et iPhone.
@@ -61,11 +62,13 @@ Chaque couleur a un rôle, le même partout (thèmes clair et sombre) :
 
 | Rôle | Couleur | Exemples |
 |---|---|---|
-| Structure | vert forêt `#1d4d34`, vert action `#2c6a48` | en-tête, barre d'état, boutons |
+| Structure | vert forêt `#1b4a34`, vert action `#22694a` | boutons, onglet actif, progression acquise |
 | Marque | vert mousse `#7fae5b` | icône, démarrage, intro |
-| Action et progression | orange sécurité `#ff5f0f` | série du jour, barres de progression, bandana d'Hubert |
+| Action | orange du gilet fluo `#ff6a13` | « Réviser », avancée d'une série, bandana d'Hubert |
 | Récompenses | or `#f5b82e` | XP gagnés, combos, médailles, coffre |
 | Réussite / erreur | vert `--ok`, rouge `--ko` | réponses, quêtes terminées |
+
+Cinq tailles de texte (13, 15, 17, 22 et 32 px), en Rubik pour les titres et Figtree pour la lecture, deux polices libres (OFL) livrées dans `site/fonts/`. Les thèmes ont chacun leur illustration, dessinée en SVG comme Hubert.
 
 Les badges sont des pictogrammes dessinés (vert forêt sur médaille or), pas des emoji.
 
@@ -117,7 +120,9 @@ Les 476 photos (236 pour le permis, 240 pour la partie Nature) et les 33 sons vi
 
 L'auteur, la licence et le lien de chaque photo et de chaque son sont dans l'appli, page « Crédits photos et sons », et dans `site/d-especes.js`, `site/d-especes-plus.js`, `site/d-nature-photos.js` et `site/d-nature-sons.js`.
 
-Sur le site publié, les 33 sons sont regroupés dans un seul fichier (`nature/sons/snd_pack.py`) et les fichiers de questions `d-*.js` dans un seul `data-NN.js` (`publication/artbuild.py`), car une version d'artifact est limitée à 512 fichiers. Les applis Android et iPhone gardent un fichier par son et par thème.
+Au démarrage, l'appli ne charge plus aucune photo : elles arrivent ensuite en tâche de fond et restent en mémoire pour le hors ligne. Les 66 photos de comparaison sont dans `site/img/x/`.
+
+Sur le site publié, ces 66 photos sont regroupées dans un fichier (`publication/img_pack.py`), les 33 sons dans un autre (`nature/sons/snd_pack.py`) et les fichiers de questions `d-*.js` dans un seul `data-NN.js` (`publication/artbuild.py`), car une version d'artifact est limitée à 512 fichiers. Les applis Android et iPhone gardent un fichier par son et par thème.
 
 ## Avertissement
 
