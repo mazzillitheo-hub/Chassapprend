@@ -1,11 +1,11 @@
-// Animation d'ouverture : raccord avec l'accueil, fin automatique, passage au toucher, redessin pendant l'animation, tailles d'écran, réduction des animations
+require('./calm');// Animation d'ouverture : raccord avec l'accueil, fin automatique, passage au toucher, redessin pendant l'animation, tailles d'écran, réduction des animations
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 const WWW=process.env.WWW||'/home/claude/apkbuild/src/site',OUT=process.env.OUT||'/tmp/introtest';fs.mkdirSync(OUT,{recursive:true});
 const HEAD='<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}</style></head><body>';
 const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.svg':'image/svg+xml','.json':'application/json','.png':'image/png','.mp3':'audio/mpeg','.woff2':'font/woff2'};
 (async()=>{const b=await chromium.launch();let fails=0;const ok=(c,m)=>{console.log((c?'OK  ':'ÉCHEC ')+m);if(!c)fails++},errs=[];
- const mk=async(opts={},{force=true,noel=true}={})=>{const ctx=await b.newContext(Object.assign({viewport:{width:390,height:844},isMobile:true,hasTouch:true},opts));
-  await ctx.addInitScript(([f,n])=>{try{if(f)localStorage.setItem('chasse-intro','force');if(!n)localStorage.setItem('chasse-noel','off')}catch(e){}},[force,noel]);
+ const mk=async(opts={},{force=true,noel=true,live=true}={})=>{const ctx=await b.newContext(Object.assign({viewport:{width:390,height:844},isMobile:true,hasTouch:true},opts));
+  await ctx.addInitScript(([f,n,l])=>{try{if(!l)localStorage.setItem('chasse-live','off');if(f)localStorage.setItem('chasse-intro','force');if(!n)localStorage.setItem('chasse-noel','off')}catch(e){}},[force,noel,live]);
   await ctx.route('**/*',r=>{const u=new URL(r.request().url());if(u.host!=='n.test')return r.abort();
    const f=path.join(WWW,decodeURIComponent(u.pathname==='/'?'index.html':u.pathname));if(!fs.existsSync(f))return r.fulfill({status:404,body:''});
    let body=fs.readFileSync(f,f.endsWith('.html')?'utf8':undefined);if(f.endsWith('index.html'))body=HEAD+body.replace('let INTRO=null;','let INTRO=null;window.__stage=()=>introStage();window.__render=()=>render();window.__setI=x=>INTRO=x;')+'</body></html>';
@@ -13,7 +13,7 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  const clean=p=>p.evaluate(()=>!document.querySelector('.icv,.ilow')&&!document.documentElement.classList.contains('introing')&&[...document.querySelectorAll('.scn,.sheet,.tabbar,.sctop,.say')].every(e=>!e.style.transform));
  const CASES=[['noel-390x844',{},{}],['noel-360x640',{viewport:{width:360,height:640}},{}],['feuilles-412x860',{viewport:{width:412,height:860}},{noel:false}],['feuilles-sombre',{colorScheme:'dark'},{noel:false}],['noel-sombre',{colorScheme:'dark'},{}],['tablette',{viewport:{width:820,height:1180}},{}],['bureau',{viewport:{width:1280,height:800},isMobile:false},{}],['paysage',{viewport:{width:844,height:390}},{noel:false}]];
  // 1) images clés et raccord : la dernière image de l'animation doit être l'accueil lui-même
- for(const [n,o,k] of CASES){const [ctx,p]=await mk(Object.assign({},o),Object.assign({force:false},k));await p.goto('https://n.test/');await p.waitForSelector('.home .rev');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(250);
+ for(const [n,o,k] of CASES){const [ctx,p]=await mk(Object.assign({},o),Object.assign({force:false,live:false},k));await p.goto('https://n.test/');await p.waitForSelector('.home .rev');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(250);
   await p.addStyleTag({content:'body>.snow{display:none!important}'});await p.evaluate(()=>{window.ST=__stage();ST.seek(0)});
   for(const t of [.02,.5,.78,.95,1.36,1.62,2.1]){await p.evaluate(t=>ST.seek(t),t);const s=(await p.screenshot({path:`${OUT}/${n}-${t.toFixed(2)}.png`})).toString('base64');
    /* pas de trou entre le décor et le premier plan : sur une colonne dégagée, le sol garde sa couleur (version sans neige) */

@@ -18,7 +18,7 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  // une série pour atteindre l'objectif : cadeau du jour
  await p.click('[data-dismissgift]');await p.click('[data-tab=more]');await p.click('[data-goal="10"]');
  ok(await p.isVisible('[data-noel]'),cs+' : réglage « Décor de Noël »');await p.click('[data-tab=home]');
- await p.click('.today [data-run=mix]');await p.waitForTimeout(200);ok(!(await p.evaluate(()=>document.documentElement.classList.contains('snowing'))),cs+' : pas de neige pendant une série');
+ await p.click('.rev');await p.waitForTimeout(200);ok(!(await p.evaluate(()=>document.documentElement.classList.contains('snowing'))),cs+' : pas de neige pendant une série');
  for(let i=0;i<10;i++){const j=await p.evaluate(()=>{const L=__L();return __BY()[L.ids[L.i]].a});await p.click(`.opt[data-opt="${j}"]`);await p.click('[data-next]');await p.waitForTimeout(90);await p.click('[data-next]');await p.waitForTimeout(110)}
  await p.waitForTimeout(600);ok(/Ton cadeau du jour/.test(await p.textContent('.result')),cs+' : cadeau du jour au bilan');
  await p.click('.chestc [data-chest]');await p.waitForTimeout(1300);await p.screenshot({path:`${SH}/xmas-${cs}-cadeau.png`});await p.click('[data-ovclose]');

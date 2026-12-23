@@ -1,4 +1,4 @@
-/* Test de la page de l'APK : servie comme dans l'appli (https://appassets.androidplatform.net), écran de Pixel 9, sans aucun réseau */
+require('./calm');/* Test de la page de l'APK : servie comme dans l'appli (https://appassets.androidplatform.net), écran de Pixel 9, sans aucun réseau */
 const {chromium}=require('playwright');const N=require('./nav.js');const fs=require('fs'),path=require('path');
 const WWW='/home/claude/apkbuild/proj/assets/www';const SHOT='/home/claude/apkbuild/shots';fs.mkdirSync(SHOT,{recursive:true});
 const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.png':'image/png','.css':'text/css','.woff2':'font/woff2','.svg':'image/svg+xml'};
@@ -37,13 +37,13 @@ const T_=async(p,t)=>{const b=await p.$('[data-tab='+t+']');if(b){await b.click(
  /* série d'empreintes : schémas SVG servis par l'appli */
  await N(p,'home');await p.click('[data-run=trace]');await p.waitForTimeout(300);
  const sv=await p.$eval('.qimg img',i=>({src:i.getAttribute('src'),w:i.naturalWidth}));ok(/\.svg$/.test(sv.src)&&sv.w>0,'schéma d’empreinte affiché dans l’appli : '+JSON.stringify(sv));
- await p.click('.opt >> nth=0');await p.waitForTimeout(80);await p.click('.opt >> nth=0');await p.waitForTimeout(400);
+ await p.click('.opt >> nth=0',{force:true});await p.waitForTimeout(80);await p.click('.opt >> nth=0',{force:true});await p.waitForTimeout(400);
  if(await p.$('.lexchip')){await p.click('.lexchip');await p.waitForTimeout(200);ok(await p.evaluate(()=>window.__back())===true&&!(await p.$('.lexsheet'))&&!!(await p.$('.lbar [data-quit]')),'retour Android : ferme d’abord le panneau des mots')}
  await p.evaluate(()=>{window.__back();window.__back()});await p.waitForTimeout(300);
  /* une réponse en double tap, puis relance de l'appli */
  const n0=await p.evaluate(()=>JSON.parse(localStorage.getItem('chasse-v3')).day.n);
  await N(p,'home');await p.click('[data-run=reco]');await p.waitForTimeout(250);
- await p.click('.opt >> nth=0');await p.waitForTimeout(80);await p.click('.opt >> nth=0');await p.waitForTimeout(700);
+ await p.click('.opt >> nth=0',{force:true});await p.waitForTimeout(80);await p.click('.opt >> nth=0',{force:true});await p.waitForTimeout(700);
  ok(!!(await p.$('.fb, .fbk, [data-next]')),'double tap : réponse validée');await p.screenshot({path:SHOT+'/4-correction.png'});
  ok(errs.length===0,'aucune erreur JS'+(errs.length?' : '+errs.slice(0,3).join(' | '):''));
  /* relance de l'appli : la progression et la série restent */

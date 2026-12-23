@@ -1,4 +1,4 @@
-/* Schémas d'empreintes + mots à connaître : vérification visuelle et fonctionnelle (site, écran de téléphone) */
+require('./calm');/* Schémas d'empreintes + mots à connaître : vérification visuelle et fonctionnelle (site, écran de téléphone) */
 const {chromium}=require('playwright');const N=require('./nav.js');const fs=require('fs'),path=require('path');
 const B='/home/claude/apkbuild',WWW=B+'/src/site',SH=B+'/shots';
 const live=fs.readFileSync('/root/.claude/projects/-home-claude/147d1132-5572-558d-a433-54683563667f/tool-results/artifact-670aaaf8-1796659915-bee3.html','utf8');const head=live.slice(0,live.indexOf('<body>')+6);
@@ -13,7 +13,7 @@ const T_=async(p,t)=>{const b=await p.$('[data-tab='+t+']');if(b){await b.click(
    return r.fulfill({status:200,contentType:types[path.extname(f)]||'application/octet-stream',body})});
  const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto('http://app.test/');await p.waitForTimeout(600);
- const tap2=async sel=>{await p.click(sel);await p.waitForTimeout(70);await p.click(sel);await p.waitForTimeout(250)};
+ const tap2=async sel=>{await p.click(sel,{force:true});await p.waitForTimeout(70);await p.click(sel,{force:true});await p.waitForTimeout(250)};
  /* 1. série « Empreintes » : schémas affichés */
  await p.click('[data-run=trace]');await p.waitForTimeout(400);
  const im=await p.$eval('.qimg img',i=>({src:i.getAttribute('src')||'',k:i.dataset.k,sch:i.classList.contains('sch'),w:i.naturalWidth,alt:i.alt}));

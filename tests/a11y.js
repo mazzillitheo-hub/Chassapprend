@@ -1,4 +1,4 @@
-// Audit d’accessibilité (axe-core) de tous les écrans, en clair et en sombre, neuf et avec progression
+require('./calm');// Audit d’accessibilité (axe-core) de tous les écrans, en clair et en sombre, neuf et avec progression
 const S=require('./harness.js'),N=require('./nav.js'),fs=require('fs');const AXE=fs.readFileSync('/home/claude/.npm-global/lib/node_modules/axe-core/axe.min.js','utf8');
 const seed=JSON.parse(fs.readFileSync([__dirname+'/seed-test.json',__dirname+'/../android/seed.json'].find(f=>fs.existsSync(f)),'utf8')),all={};
 S(async({mk})=>{for(const dark of [false,true]){const p=await mk(412,860,{seed,dark});const W=()=>p.waitForTimeout(250);

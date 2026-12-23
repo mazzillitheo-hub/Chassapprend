@@ -1,4 +1,4 @@
-// Refonte 3.0 : accueil sur un écran, « Réviser », date d’examen, niveau estimé, programme, bilan, relecture, Nature à part
+require('./calm');// Refonte 3.0 : accueil sur un écran, « Réviser », date d’examen, niveau estimé, programme, bilan, relecture, Nature à part
 const S=require('./harness.js'),fs=require('fs');let fails=0;const ok=(c,m)=>{console.log((c?'OK  ':'ÉCHEC ')+m);if(!c)fails++};
 const seed=JSON.parse(fs.readFileSync(process.env.SEED||[__dirname+'/seed-test.json',__dirname+'/../android/seed.json'].find(f=>fs.existsSync(f)),'utf8'));
 S(async({mk})=>{const W=(p,t=160)=>p.waitForTimeout(t);

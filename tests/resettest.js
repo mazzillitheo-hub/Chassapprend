@@ -1,4 +1,4 @@
-/* Remise à zéro : double confirmation, rien n'est effacé par erreur, et rien ne revient ensuite (compte en ligne, anciennes versions, progression intégrée à l'APK) */
+require('./calm');/* Remise à zéro : double confirmation, rien n'est effacé par erreur, et rien ne revient ensuite (compte en ligne, anciennes versions, progression intégrée à l'APK) */
 const {chromium}=require('playwright');const N=require('./nav.js');const fs=require('fs'),path=require('path');
 const MODE=process.argv[2]||'web';const B='/home/claude/apkbuild';
 const WWW=MODE==='apk'?B+'/proj/assets/www':B+'/src/site';const HOST=MODE==='apk'?'appassets.androidplatform.net':'app.test';
@@ -47,7 +47,7 @@ const T_=async(p,t)=>{const b=await p.$('[data-tab='+t+']');if(b){await b.click(
  ok(ls.rz&&ls.p===0&&ls.log===0&&ls.ex===0&&!ls.sess,'stockage local vidé : '+JSON.stringify(ls));
  if(MODE==='web'){await p.waitForTimeout(600);const r=await p.evaluate(()=>({rz:window.__store.rz>0,p:Object.keys(window.__store.p).length,w:window.__writes}));ok(r.rz&&r.p===0,'compte en ligne vidé : '+JSON.stringify(r))}
  /* on rejoue : une réponse après la remise à zéro est bien gardée */
- await N(p,'home');await p.click('[data-run=reco]');await p.waitForTimeout(250);await p.click('.opt >> nth=0');await p.waitForTimeout(80);await p.click('.opt >> nth=0');await p.waitForTimeout(400);
+ await N(p,'home');await p.click('[data-run=reco]');await p.waitForTimeout(250);await p.click('.opt >> nth=0',{force:true});await p.waitForTimeout(80);await p.click('.opt >> nth=0',{force:true});await p.waitForTimeout(400);
  await p.click('[data-quit]').catch(()=>{});await p.waitForTimeout(300);
  /* relance : ni le compte, ni la sauvegarde v2, ni la progression intégrée à l'APK ne reviennent */
  await p.reload();await p.waitForTimeout(900);

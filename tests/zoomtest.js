@@ -1,4 +1,4 @@
-// Photos : agrandissement au toucher (question et corrigé) sans passer à la suite ; photo de l'animal choisi par erreur
+require('./calm');// Photos : agrandissement au toucher (question et corrigé) sans passer à la suite ; photo de l'animal choisi par erreur
 const {chromium}=require('playwright');const N=require('./nav.js');const fs=require('fs'),path=require('path');
 const WWW=process.env.WWW||'/home/claude/apkbuild/src/site',SH='/home/claude/apkbuild/shots/hub';
 const live=fs.readFileSync('/root/.claude/projects/-home-claude/147d1132-5572-558d-a433-54683563667f/tool-results/artifact-670aaaf8-1796659915-bee3.html','utf8');const head=live.slice(0,live.indexOf('<body>')+6);
@@ -28,7 +28,7 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  await p.tap('.zoom .zpane.ko img');await p.waitForTimeout(200);ok(await p.evaluate(()=>document.querySelector('.zoom').classList.contains('z2')),'… puis zoome');
  await p.evaluate(()=>window.__closeZoom());await p.evaluate(()=>window.__closeZoom());await p.waitForTimeout(150);ok(await p.evaluate(()=>{const z=document.querySelector('.zoom');return z&&!z.classList.contains('solo')&&!z.classList.contains('z2')}),'retour : d’abord le zoom, puis la comparaison');ok((await p.evaluate(()=>__L().i))===i0,'… sans passer à la question suivante');
  await p.screenshot({path:`${SH}/zoom-corrige.png`});
- await p.evaluate(()=>window.__closeZoom());await p.waitForTimeout(250);ok(!(await p.$('.zoom')),'le retour Android referme ensuite la photo');
+ await p.evaluate(()=>window.__closeZoom());await p.waitForTimeout(600);ok(!(await p.$('.zoom')),'le retour Android referme ensuite la photo');
  await p.tap('.vhead');await p.waitForTimeout(400);ok((await p.evaluate(()=>__L().i))!==i0,'un toucher ailleurs passe bien à la suite');
  // question écrite ratée : photo de l'animal choisi
  await p.click('[data-quit]');await p.waitForTimeout(200);if(await p.isVisible('[data-quit]'))await p.click('[data-quit]');

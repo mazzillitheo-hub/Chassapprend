@@ -1,4 +1,4 @@
-// Hubert et les bonus : série sans faute, combos, coffre du jour, quêtes, badges, rang, garde-robe ; captures clair/sombre
+require('./calm');// Hubert et les bonus : série sans faute, combos, coffre du jour, quêtes, badges, rang, garde-robe ; captures clair/sombre
 const {chromium}=require('playwright');const N=require('./nav.js');const fs=require('fs'),path=require('path');
 const WWW=process.env.WWW||'/home/claude/apkbuild/src/site',SH='/home/claude/apkbuild/shots/hub',CS=process.env.CS||'light';
 const live=fs.readFileSync('/root/.claude/projects/-home-claude/147d1132-5572-558d-a433-54683563667f/tool-results/artifact-670aaaf8-1796659915-bee3.html','utf8');const head=live.slice(0,live.indexOf('<body>')+6);
@@ -25,7 +25,7 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  const rt=(await p.textContent('.result')).replace(/\s+/g,' ');
  ok(/Sans faute/.test(rt),'bilan sans faute');
  ok(/\+140 XP|\+<b>140|140 XP/.test(rt)||/Combos \+20/.test(rt)&&/Sans faute \+20/.test(rt),'XP : 100 + combos 20 + sans faute 20 → '+(rt.match(/\+\d+ XP[^Q]{0,60}/)||[''])[0]);
- ok(await p.isVisible('.confetti'),'confettis');
+ ok(!!(await p.waitForSelector('.confetti',{timeout:5000}).catch(()=>null)),'confettis');
  ok(/Premiers pas/.test(rt)&&/Sans faute/.test(rt),'badges Premiers pas et Sans faute gagnés');
  ok(await p.isVisible('.chestc [data-chest]'),'coffre du jour proposé (objectif atteint)');
  await p.waitForTimeout(1200);await p.screenshot({path:`${SH}/${CS}-4-bilan.png`,fullPage:true});

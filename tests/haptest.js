@@ -1,4 +1,4 @@
-// Retour haptique : bon motif pour chaque action (via la passerelle Android simulée), Hubert qui grandit au passage de rang
+require('./calm');// Retour haptique : bon motif pour chaque action (via la passerelle Android simulée), Hubert qui grandit au passage de rang
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 const WWW=process.env.WWW||'/home/claude/apkbuild/src/site',SH='/home/claude/apkbuild/shots/hub';
 const live=fs.readFileSync('/root/.claude/projects/-home-claude/147d1132-5572-558d-a433-54683563667f/tool-results/artifact-670aaaf8-1796659915-bee3.html','utf8');const head=live.slice(0,live.indexOf('<body>')+6);
@@ -25,7 +25,7 @@ const types={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.
  ok(seq.slice(0,4).every(x=>x[0]==='ok'),'bonnes réponses : motif « bonne réponse »');
  ok(seq[4][0]==='combo','5e bonne réponse d’affilée : motif combo ('+seq[4]+')');
  console.log('  motifs pendant la série : '+seq.map(x=>x.join('+')).join(' '));
- await p.waitForTimeout(700);k=await kinds();ok(k.includes('level'),'passage de rang : motif « niveau » ('+k+')');
+ await p.waitForSelector('.evo.open',{timeout:8000}).catch(()=>{});k=await kinds();ok(k.includes('level'),'passage de rang : motif « niveau » ('+k+')');await p.click('.evo [data-ovclose]');await p.waitForTimeout(350);ok(!(await p.$('.evo')),'la grande scène du nouveau rang se referme');
  ok(await p.isVisible('.rkup .grow .old')&&/Hubert a grandi/.test(await p.textContent('.rkup')),'Hubert grandit : ancien et nouveau dessin côte à côte');
  ok(/Bête rousse/.test(await p.textContent('.rkup')),'nouveau rang : Bête rousse');
  await p.waitForTimeout(1500);await p.screenshot({path:`${SH}/rang-passe.png`});

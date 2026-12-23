@@ -1,4 +1,4 @@
-// Commandes à portée de pouce : le bouton principal doit être visible sans défiler (question, corrigé, leçon)
+require('./calm');// Commandes à portée de pouce : le bouton principal doit être visible sans défiler (question, corrigé, leçon)
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 const WWW=process.env.WWW||'/home/claude/apkbuild/src/site',SH='/home/claude/apkbuild/shots/reach';fs.mkdirSync(SH,{recursive:true});
 const live=fs.readFileSync('/root/.claude/projects/-home-claude/147d1132-5572-558d-a433-54683563667f/tool-results/artifact-670aaaf8-1796659915-bee3.html','utf8');const head=live.slice(0,live.indexOf('<body>')+6);
@@ -28,7 +28,7 @@ const VP=(process.env.VP||'375x667,390x844,412x860').split(',').map(s=>s.split('
  // leçons
  await p.goto('https://n.test/');await p.waitForTimeout(300);
  const ls=await p.evaluate(()=>__A().T.flatMap(t=>t.subs.map(s=>t.id+'.'+s.id)));
- for(const l of ls){await p.evaluate(l=>{const b=document.createElement('button');b.dataset.lesson=l;document.querySelector('#app,main').appendChild(b);b.click()},l);await p.waitForTimeout(60);
+ for(const l of ls){await p.evaluate(l=>{const b=document.createElement('button');b.dataset.lesson=l;document.querySelector('#app,main').appendChild(b);b.click()},l);await p.waitForTimeout(60);await p.$('main');
    const r=await vis('[data-run="sub"]');n++;if(!r.ok)bad.push(`${w}x${h} leçon ${l} : bouton à ${r.b}px / ${r.H}`)}
  if(errs.length)bad.push('erreurs JS '+errs.join(' | '));
  await ctx.close()}
